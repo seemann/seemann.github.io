@@ -17,7 +17,7 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <a class="skip button small pixel visuallyHidden" href="#main">Skip to content</a>
+    <a class="skip button small visuallyHidden" href="#main">Skip to content</a>
 
     <header class="sky">
       <pixel-sprite name="cloud" scale="8" class="deco cloud" style="top: 150px; right: 8%"></pixel-sprite>
@@ -53,7 +53,7 @@
               </ul>
             </nav>
             <pixel-theme>
-              <button type="button" class="button small pixel" aria-pressed="false">
+              <button type="button" class="button small" aria-pressed="false">
                 <pixel-sprite name="iconSun" scale="3" class="sun"></pixel-sprite>
                 <pixel-sprite name="iconMoon" scale="3" class="moon"></pixel-sprite>
                 <span>night mode<span aria-hidden="true">: <span data-state>off</span></span></span>
@@ -84,11 +84,11 @@
       <section id="about" aria-labelledby="aboutTitle">
         <h2 id="aboutTitle">About</h2>
         <div class="grid">
-          <div class="panel pixel">
+          <div class="panel">
             <h3 class="accent">design ⇄ code</h3>
             <p class="muted">I speak both languages. From Figma tokens to Storybook, I turn designs into component libraries that teams enjoy using.</p>
           </div>
-          <div class="panel pixel">
+          <div class="panel">
             <h3 class="accent">accessibility</h3>
             <p class="muted">Semantic HTML, keyboard first, tested with Playwright and real screen readers. WCAG is where I start, not where I stop.</p>
           </div>
@@ -101,38 +101,38 @@
       <section id="work" aria-labelledby="workTitle">
         <h2 id="workTitle">Work</h2>
         <ul class="grid" style="--gridMin: 16.875rem">
-          <li class="panel card pixel">
+          <li class="panel card">
             <span class="tag sideProject"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
             <h3>princss</h3>
             <p class="muted">A small and simple CSS starting point. No build step, light/dark, RTL and visible focus out of the box.</p>
             <p class="tech tiny accent">css · custom properties · @layer</p>
             <a class="accent" href="https://princss.manuelseemann.de/">princss.manuelseemann.de</a>
           </li>
-          <li class="panel card pixel">
+          <li class="panel card">
             <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
             <h3>Accessible component library</h3>
             <p class="muted">React library with Storybook and automated a11y tests.</p>
             <p class="tech tiny accent">react · ts · storybook · playwright</p>
           </li>
-          <li class="panel card pixel">
+          <li class="panel card">
             <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
             <h3>Corporate website</h3>
             <p class="muted">Content-driven site built on Astro islands.</p>
             <p class="tech tiny accent">astro · react · ts</p>
           </li>
-          <li class="panel card pixel">
+          <li class="panel card">
             <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
             <h3>Fund data visualization</h3>
             <p class="muted">Charts, performance and portfolio tables.</p>
             <p class="tech tiny accent">highcharts · ts</p>
           </li>
-          <li class="panel card pixel">
+          <li class="panel card">
             <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
             <h3>Content modeling &amp; BFF</h3>
             <p class="muted">Contentful schema migrations and a Node service for webhooks and search.</p>
             <p class="tech tiny accent">contentful · node · express</p>
           </li>
-          <li class="panel card pixel">
+          <li class="panel card">
             <span class="tag automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
             <h3>Style guide &amp; data viz</h3>
             <p class="muted">Style guide plus visualization of complex data and editorial content.</p>
@@ -143,7 +143,7 @@
 
       <section id="career" aria-labelledby="careerTitle">
         <h2 id="careerTitle">Career</h2>
-        <ol class="panel timeline pixel">
+        <ol class="panel timeline">
           <li><span class="when">2022–now</span><span class="what">Product Engineer <span class="muted">@ Accenture Song</span></span></li>
           <li><span class="when">2016–2022</span><span class="what">Product Engineer <span class="muted">@ SinnerSchrader</span></span></li>
           <li><span class="when">2014–2016</span><span class="what">Frontend Developer <span class="muted">@ n@work</span></span></li>
@@ -158,9 +158,9 @@
         <p class="muted">Always happy to chat about design systems, accessibility or cats. Grab a coffee and say hi.</p>
         <ul class="buttons">
           <!-- TODO: private e-mail and LinkedIn URL from Manuel -->
-          <li><a class="button strong pixel" href="#contact">[E-MAIL]</a></li>
-          <li><a class="button pixel" href="https://github.com/seemann">GitHub</a></li>
-          <li><a class="button pixel" href="#contact">LinkedIn</a></li>
+          <li><a class="button strong" href="#contact">[E-MAIL]</a></li>
+          <li><a class="button" href="https://github.com/seemann">GitHub</a></li>
+          <li><a class="button" href="#contact">LinkedIn</a></li>
         </ul>
       </section>
     </main>

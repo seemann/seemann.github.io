@@ -1,16 +1,23 @@
 /*
  * Game-style button: sand face, wooden frame, thick bottom edge.
- * Use on <button> or <a>. Add .pixel for the cut corners, .small for a smaller one.
+ * Use on <button> or <a>. Add .small for a smaller one.
+ * The frame is four shadows instead of a border, so the corners stay
+ * free and look like pixel steps. Margins keep room for the shadows.
  */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
   min-height: 3rem;
+  margin: 3px 3px 7px;
   padding: 0 var(--space5);
-  border: 3px solid var(--frame);
-  border-bottom-width: 7px;
+  border: 0;
   background: var(--trim);
+  box-shadow:
+    0 -3px 0 var(--frame),
+    0 7px 0 var(--frame),
+    -3px 0 0 var(--frame),
+    3px 0 0 var(--frame);
   color: var(--text);
   font: inherit;
   text-decoration: none;
@@ -23,8 +30,16 @@
 }
 
 .button:active {
-  border-bottom-width: 4px;
+  box-shadow:
+    0 -3px 0 var(--frame),
+    0 4px 0 var(--frame),
+    -3px 0 0 var(--frame),
+    3px 0 0 var(--frame);
   transform: translateY(3px);
+}
+
+.button:focus-visible {
+  outline-offset: 10px;
 }
 
 .button.small {

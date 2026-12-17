@@ -1,9 +1,17 @@
-/* Parchment panel in a wooden frame with a light inner trim. */
+/*
+ * Parchment panel in a wooden frame with a light inner trim.
+ * The frame is four shadows, so the corners stay free like pixel steps.
+ */
 .panel {
+  margin: 4px;
   padding: var(--space6) 1.625rem;
-  border: 4px solid var(--frame);
   background: var(--surface);
-  box-shadow: inset 0 0 0 4px var(--trim);
+  box-shadow:
+    0 -4px 0 var(--frame),
+    0 4px 0 var(--frame),
+    -4px 0 0 var(--frame),
+    4px 0 0 var(--frame),
+    inset 0 0 0 4px var(--trim);
   font-size: var(--textMd);
 }
 

@@ -1,4 +1,4 @@
-/* Project card. Builds on .panel: <li class="panel card pixel">. */
+/* Project card. Builds on .panel: <li class="panel card">. */
 .card {
   display: flex;
   flex-direction: column;
