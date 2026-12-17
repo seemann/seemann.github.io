@@ -14,10 +14,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-test('components page has no axe violations', async ({ page }) => {
-  await page.goto('/components.html');
-  await audit(page);
-});
+for (const path of ['/components.html', '/imprint.html', '/privacy.html']) {
+  test(`${path} has no axe violations`, async ({ page }) => {
+    await page.goto(path);
+    await audit(page);
+  });
+}
 
 test('night mode toggle switches the theme and remembers it', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });

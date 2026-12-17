@@ -47,6 +47,7 @@ Instructions for Claude when working in this repository.
 - `index.html`: all content as semantic HTML. The page must stay readable
   without JavaScript; JS only adds extras (night mode toggle, Mops).
 - `components.html`: mini style guide showing every component by day and night.
+- `imprint.html`, `privacy.html`: legal pages in German (required for a German site).
 - `src/styles/`: cascade layers `tokens, theme, base, layout, components, utilities`
   (order set in `main.css`).
   - `tokens.css`: raw values (`--colorMeadow700`, spacing, fonts).
