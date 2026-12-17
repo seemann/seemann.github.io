@@ -49,7 +49,8 @@ Instructions for Claude when working in this repository.
 - `components.html`: mini style guide showing every component by day and night.
 - `imprint.html`, `privacy.html`: legal pages in German (required for a German site).
 - `src/styles/`: cascade layers `tokens, theme, base, layout, components, utilities`
-  (order set in `main.css`).
+  (order set in `main.css`). Every page links `main.css` in `<head>`, not via
+  JS, so the dev server shows no flash of unstyled content.
   - `tokens.css`: raw values (`--colorMeadow700`, spacing, fonts).
   - `theme.css`: semantic tokens (`--accent`, `--frame`, `--surface`, ...) via
     `light-dark()`. Day/night follows the system; `data-theme="day|night"` on
