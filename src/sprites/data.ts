@@ -35,7 +35,7 @@ const scenePalette: Record<string, string> = {
   'K': '#DCCDB6'
 };
 
-export const mopsFrames = ['sit', 'blink', 'loaf', 'drowsy', 'sleep', 'stretch'] as const;
+export const mopsFrames = ['sit', 'blink', 'loaf', 'drowsy', 'sleep', 'stretch', 'walk1', 'walk2'] as const;
 export type MopsFrame = (typeof mopsFrames)[number];
 
 export const mops: Record<MopsFrame, Sprite> = {
@@ -159,6 +159,54 @@ export const mops: Record<MopsFrame, Sprite> = {
     'OWWWWWOBOWWWWWOO..........OBSSO...',
     'OWWWWWOBOWWWWWO...........OWWWO...',
     'OOOOOOOOOOOOOOO...........OOOOO...',
+  ] },
+  walk1: { palette: scenePalette, rows: [
+    '..O...........O...............',
+    '.OBO.........OBO..............',
+    '.OPBO.......OBPO..............',
+    'OBPPBOOOOOOOBPPBO.............',
+    'OBLLBBBBBBBBBLLBO.........OO..',
+    'OBLBBDBBDBBDBBLBO........ODBO.',
+    'OBBBBBBDBDBBBBBBO........OBO..',
+    'OBBEEBBBBBBBEEBBO........ODO..',
+    'OBBEGBBBBBBBEGBBOOOOOOOOOOBO..',
+    'OCCBBBBBPBBBBBCCOLLLLLLLLBBO..',
+    '.OBBBBBWWWBBBBBOBDBBDBBDBBBSO.',
+    '..OBBBWWWWWBBBODBBDBBDBBDBBSO.',
+    '...OOOOOOOOOOOBBBBBBBBBBBBSSO.',
+    '...OBBBBBBBBBBBBBBBBBBBBBBSSO.',
+    '...OBBBBBBBBBBBBBBBBBBBBBSSO..',
+    '...OOOOOOOOOOOOOOOOOOOOOOOO...',
+    '..OBBBO.OSSSO......OSSSOOBBBO.',
+    '..OBBBO.OSSSO......OSSSOOBBBO.',
+    '..OBBBO.OSSSO......OSSSOOBBBO.',
+    '..OBBBO.OSSSO......OSSSOOBBBO.',
+    '..OWWWO.OWWWO......OWWWOOWWWO.',
+    '..OOOOO.OOOOO......OOOOOOOOOO.',
+  ] },
+  walk2: { palette: scenePalette, rows: [
+    '..............................',
+    '..O...........O...............',
+    '.OBO.........OBO..............',
+    '.OPBO.......OBPO..............',
+    'OBPPBOOOOOOOBPPBO.............',
+    'OBLLBBBBBBBBBLLBO.........OO..',
+    'OBLBBDBBDBBDBBLBO........ODBO.',
+    'OBBBBBBDBDBBBBBBO........OBO..',
+    'OBBEEBBBBBBBEEBBO........ODO..',
+    'OBBEGBBBBBBBEGBBOOOOOOOOOOBO..',
+    'OCCBBBBBPBBBBBCCOLLLLLLLLBBO..',
+    '.OBBBBBWWWBBBBBOBDBBDBBDBBBSO.',
+    '..OBBBWWWWWBBBODBBDBBDBBDBBSO.',
+    '...OOOOOOOOOOOBBBBBBBBBBBBSSO.',
+    '...OBBBBBBBBBBBBBBBBBBBBBBSSO.',
+    '...OBBBBBBBBBBBBBBBBBBBBBSSO..',
+    '...OOOOOBBBOOOOOOOOOOBBBOOOSO.',
+    '....OSSOBBBO........OBBBOSSSO.',
+    '....OSSOBBBO........OBBBOSSSO.',
+    '....OSSOBBBO........OBBBOSSSO.',
+    '....OWWOWWWO........OWWWOWWWO.',
+    '....OOOOOOOO........OOOOOOOOO.',
   ] },
 };
 

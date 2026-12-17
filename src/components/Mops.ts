@@ -7,29 +7,42 @@ const sceneWidth = 50;
 const sceneHeight = 34;
 const scale = 6;
 const backdrop = spritePaths(sunflower, 1, 6) + spritePaths(crate, 14, 23);
-const frames = Object.fromEntries(
-  mopsFrames.map((f) => [f, spritePaths(mops[f], 13, 24 - mops[f].rows.length)]),
-) as Record<MopsFrame, string>;
+const catX = 13;
+const place = (f: MopsFrame) => spritePaths(mops[f], catX, 24 - mops[f].rows.length);
+// Turning around reuses the walk frames, mirrored in place on the crate.
+const mirror = (f: MopsFrame) =>
+  `<g transform="translate(${2 * catX + mops[f].rows[0].length} 0) scale(-1 1)">${place(f)}</g>`;
+const frames = {
+  ...Object.fromEntries(mopsFrames.map((f) => [f, place(f)])),
+  walk1Back: mirror('walk1'),
+  walk2Back: mirror('walk2'),
+} as Record<Frame, string>;
+type Frame = MopsFrame | 'walk1Back' | 'walk2Back';
+const lying: Frame[] = ['loaf', 'drowsy', 'sleep'];
 
 /** Frames with how long to hold each one, in ms. */
-type Steps = [MopsFrame, number][];
-const fallAsleep: Steps = [
-  ['sit', 1400], ['blink', 150], ['sit', 1100], ['blink', 150], ['sit', 600],
-  ['loaf', 1000], ['drowsy', 700], ['loaf', 250], ['drowsy', 900], ['sleep', 0],
+type Steps = [Frame, number][];
+const dozeOff: Steps = [['loaf', 1000], ['drowsy', 700], ['loaf', 250], ['drowsy', 900], ['sleep', 0]];
+const fallAsleep: Steps = [['sit', 1400], ['blink', 150], ['sit', 1100], ['blink', 150], ['sit', 600], ...dozeOff];
+// Like cats do before sleeping: get up, turn around once, lie down.
+const lieDown: Steps = [
+  ['walk1', 260], ['walk2', 260], ['walk1Back', 260], ['walk2Back', 260], ['walk1Back', 260], ['walk2Back', 260],
+  ['walk1', 260], ['walk2', 260], ...dozeOff,
 ];
-const wakeUp: Steps = [['drowsy', 400], ['loaf', 500], ['stretch', 1300], ['sit', 700], ['blink', 150], ['sit', 4000]];
+const wakeUp: Steps = [['drowsy', 400], ['loaf', 500], ['stretch', 1300], ['sit', 700], ['blink', 150], ['sit', 4000], ...lieDown];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
  * <pixel-mops>: Mops falls asleep after the page loads. Pressing the button
- * wakes Mops up for a stretch, then Mops dozes off again.
+ * while Mops lies wakes Mops up for a stretch; pressing it while Mops is up
+ * (or after a while on its own) Mops turns around once and lies down again.
  * With reduced motion there is no animation: the button switches between
  * sitting and sleeping.
  */
 export class Mops extends HTMLElement {
   #timers: number[] = [];
-  #frame: MopsFrame = 'sleep';
+  #frame: Frame = 'sleep';
   #button!: HTMLButtonElement;
   #cat!: SVGGElement;
   #zzz!: HTMLElement;
@@ -64,7 +77,7 @@ export class Mops extends HTMLElement {
       this.#show(this.#frame === 'sleep' ? 'sit' : 'sleep');
       return;
     }
-    this.#play([...wakeUp, ...fallAsleep]);
+    this.#play(lying.includes(this.#frame) ? wakeUp : lieDown);
   };
 
   #play(steps: Steps) {
@@ -81,7 +94,7 @@ export class Mops extends HTMLElement {
     this.#timers = [];
   }
 
-  #show(frame: MopsFrame) {
+  #show(frame: Frame) {
     this.#frame = frame;
     this.#cat.innerHTML = frames[frame];
     const asleep = frame === 'sleep';

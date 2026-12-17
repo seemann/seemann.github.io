@@ -43,6 +43,21 @@ test('Mops wakes up and falls asleep again', async ({ page }) => {
   await expect(page.getByRole('button', { name: /Mops, asleep/ })).toBeVisible();
 });
 
+test('Mops wakes up on a press and lies down again on the next', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  await page.clock.runFor(7000);
+  await page.getByRole('button', { name: /Mops, asleep/ }).click();
+  await page.clock.runFor(3200);
+  const awake = page.getByRole('button', { name: /Mops, awake/ });
+  await expect(awake).toBeVisible();
+  await awake.click();
+  await page.clock.runFor(1000);
+  await expect(awake).toBeVisible();
+  await page.clock.runFor(4000);
+  await expect(page.getByRole('button', { name: /Mops, asleep/ })).toBeVisible();
+});
+
 test('skip link moves focus to the main content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
