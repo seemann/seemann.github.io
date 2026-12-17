@@ -162,6 +162,15 @@
   color: var(--heroText);
 }
 
+/* Subpages and the style guide: a shorter intro without the big top gap. */
+.hero.compact {
+  padding-block: var(--space8) var(--space6);
+}
+
+.compact .intro {
+  margin: 0;
+}
+
 .greeting {
   margin-block-end: var(--space3);
   font-size: 1.125rem;
@@ -180,6 +189,11 @@
   background: linear-gradient(var(--grassTop) 0 10px, var(--grassBottom) 10px 16px, var(--soil, var(--bg)) 16px);
 }
 
+/* Footer grass: wooden soil instead of page background. */
+.grass.wood {
+  --soil: var(--wood);
+}
+
 /* Pixel tufts sticking up out of the grass. */
 .grass::before {
   content: '';
@@ -194,6 +208,10 @@
   flex-direction: column;
   gap: var(--space14);
   padding-block-start: var(--space6);
+}
+
+.grid.cards {
+  --gridMin: 16.875rem;
 }
 
 .grid {
