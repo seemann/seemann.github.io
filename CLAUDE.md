@@ -47,7 +47,7 @@ Instructions for Claude when working in this repository.
 - `index.html`: all content as semantic HTML. The page must stay readable
   without JavaScript; JS only adds extras (night mode toggle, Mops).
 - `components.html`: mini style guide showing every component by day and night.
-- `imprint.html`, `privacy.html`: legal pages in German (required for a German site).
+- `imprint.html`, `privacy.html`: legal notice (§ 5 DDG) and privacy policy, required for a German site.
 - `404.html`: served by GitHub Pages for unknown paths, with a sleeping Mops.
 - `public/og.png`: social preview (1200×630), a screenshot of the day hero.
   Retake it by hand when the hero changes.
