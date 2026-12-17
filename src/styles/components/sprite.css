@@ -1,0 +1,9 @@
+/* <pixel-sprite>: a small pixel image drawn from a character grid. */
+pixel-sprite {
+  display: inline-block;
+  line-height: 0;
+}
+
+pixel-sprite svg {
+  shape-rendering: crispEdges;
+}

@@ -1,0 +1,29 @@
+/* Industry label with a pixel icon. One modifier per industry. */
+.tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 3px 10px 3px 6px;
+  border: 2px solid var(--outline);
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.tag--finance {
+  --tag-bg: var(--color-gold-400);
+  --tag-fg: var(--color-bark-900);
+}
+
+.tag--automotive {
+  --tag-bg: var(--color-rust-700);
+  --tag-fg: var(--color-cream-50);
+}
+
+.tag--side-project {
+  --tag-bg: var(--color-meadow-700);
+  --tag-fg: var(--color-cream-50);
+}

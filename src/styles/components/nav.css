@@ -1,0 +1,21 @@
+/* Main navigation: plain text links without background. */
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-md);
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-size);
+  padding: 0 0.625rem;
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  text-decoration: underline;
+}

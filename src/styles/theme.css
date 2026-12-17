@@ -1,0 +1,47 @@
+/*
+ * Design tokens, level 2: meaning.
+ * Each token picks a raw value for day and night with light-dark().
+ * The day/night choice is color-scheme: it follows the system setting and
+ * is overridden by data-theme, which the night mode toggle sets on <html>.
+ * The tokens are declared again on every [data-theme] element, because
+ * browsers resolve light-dark() where the custom property is declared.
+ */
+:root {
+  color-scheme: light dark;
+}
+
+:root,
+[data-theme] {
+  --bg: light-dark(var(--color-wheat-100), var(--color-night-900));
+  --text: light-dark(var(--color-bark-900), var(--color-wheat-100));
+  --text-muted: light-dark(var(--color-bark-600), var(--color-parchment-300));
+  /* accent text is darker by day to keep 4.5:1 on the light ground */
+  --accent: light-dark(var(--color-meadow-700), var(--color-meadow-300));
+
+  --sky-top: light-dark(var(--color-sky-500), var(--color-night-sky-900));
+  --sky-bottom: light-dark(var(--color-sky-300), var(--color-night-sky-700));
+  --cloud: light-dark(var(--color-cloud), transparent);
+  --star: light-dark(transparent, var(--color-moonlight-100));
+  --grass-top: light-dark(var(--color-grass-400), var(--color-grass-night-600));
+  --grass-bottom: light-dark(var(--color-grass-500), var(--color-grass-night-700));
+
+  --hero-name: light-dark(var(--color-chestnut-800), var(--color-moonlight-100));
+  --hero-shadow: light-dark(var(--color-parchment-50), var(--color-wood-600));
+  --hero-text: light-dark(var(--color-ink-900), var(--color-wheat-100));
+
+  --surface: light-dark(var(--color-parchment-50), var(--color-night-800));
+  --frame: light-dark(var(--color-wood-700), var(--color-dusk-400));
+  --trim: light-dark(var(--color-sand-200), var(--color-dusk-600));
+  --wood: light-dark(var(--color-wood-700), var(--color-wood-600));
+  --on-wood: var(--color-cream-50);
+  --icon-sun: var(--color-wood-700);
+  --outline: var(--color-outline);
+}
+
+[data-theme='day'] {
+  color-scheme: light;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,95 @@
+/* Reset, typography and focus. Element selectors only, plus two utilities. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h2 {
+  margin-block-end: var(--space-5);
+  font-family: var(--font-pixel);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-style: dotted;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Pixel corners: cuts two steps off every corner. */
+.pixel-corners {
+  clip-path: polygon(
+    calc(var(--pixel) * 2) 0, calc(100% - var(--pixel) * 2) 0,
+    calc(100% - var(--pixel) * 2) var(--pixel), calc(100% - var(--pixel)) var(--pixel),
+    calc(100% - var(--pixel)) calc(var(--pixel) * 2), 100% calc(var(--pixel) * 2),
+    100% calc(100% - var(--pixel) * 2), calc(100% - var(--pixel)) calc(100% - var(--pixel) * 2),
+    calc(100% - var(--pixel)) calc(100% - var(--pixel)), calc(100% - var(--pixel) * 2) calc(100% - var(--pixel)),
+    calc(100% - var(--pixel) * 2) 100%, calc(var(--pixel) * 2) 100%,
+    calc(var(--pixel) * 2) calc(100% - var(--pixel)), var(--pixel) calc(100% - var(--pixel)),
+    var(--pixel) calc(100% - var(--pixel) * 2), 0 calc(100% - var(--pixel) * 2),
+    0 calc(var(--pixel) * 2), var(--pixel) calc(var(--pixel) * 2),
+    var(--pixel) var(--pixel), calc(var(--pixel) * 2) var(--pixel)
+  );
+}
+
+/* The clip-path would cut off an outside focus ring, so draw it inside. */
+.pixel-corners:focus-visible {
+  outline-offset: -11px;
+}
+
+.visually-hidden:not(:focus, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

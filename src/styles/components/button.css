@@ -1,0 +1,37 @@
+/*
+ * Game-style button: sand face, wooden frame, thick bottom edge.
+ * Use on <button> or <a>. Add .pixel-corners for the cut corners.
+ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 3px solid var(--frame);
+  border-bottom-width: 7px;
+  background: var(--trim);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+.btn:active {
+  border-bottom-width: 4px;
+  transform: translateY(3px);
+}
+
+.btn--strong {
+  font-weight: 700;
+}
+
+.btn--small {
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+}

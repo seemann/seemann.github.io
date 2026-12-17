@@ -1,0 +1,19 @@
+/* Cascade order: later layers win, regardless of selector specificity. */
+@layer tokens, theme, base, layout, components;
+
+@import './tokens.css' layer(tokens);
+@import './theme.css' layer(theme);
+@import './base.css' layer(base);
+/* Element defaults of <pixel-sprite>, low so layout classes can override them. */
+@import './components/sprite.css' layer(base);
+@import './layout.css' layer(layout);
+@import './components/button.css' layer(components);
+@import './components/panel.css' layer(components);
+@import './components/card.css' layer(components);
+@import './components/tag.css' layer(components);
+@import './components/timeline.css' layer(components);
+@import './components/nav.css' layer(components);
+@import './components/header.css' layer(components);
+@import './components/footer.css' layer(components);
+@import './components/mops.css' layer(components);
+@import './components/theme-toggle.css' layer(components);

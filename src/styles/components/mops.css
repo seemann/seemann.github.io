@@ -1,0 +1,50 @@
+/* <mops-cat>: Mops on a wooden crate, next to a sunflower. */
+mops-cat {
+  position: relative;
+  display: block;
+}
+
+.mops__button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.mops__scene {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
+
+.mops__zzz {
+  position: absolute;
+  top: -10px;
+  left: 76%;
+  font-family: var(--font-pixel);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  animation: zzz 2.4s steps(4) infinite;
+}
+
+@keyframes zzz {
+  from {
+    transform: translate(0, 6px);
+    opacity: 0.35;
+  }
+
+  to {
+    transform: translate(10px, -18px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mops__zzz {
+    animation: none;
+  }
+}

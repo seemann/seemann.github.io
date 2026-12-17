@@ -1,0 +1,43 @@
+/* Top bar: logo on the left, navigation and night mode on the right. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+}
+
+.site-header__logo {
+  display: block;
+  line-height: 0;
+}
+
+.site-header__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* Mobile: logo and night mode share a row, navigation goes full width below. */
+@media (max-width: 40rem) {
+  .site-header__tools {
+    display: contents;
+  }
+
+  .site-header .nav {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .site-header .nav__list {
+    justify-content: space-between;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-2);
+  left: var(--space-2);
+}

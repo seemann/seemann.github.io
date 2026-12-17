@@ -1,7 +1,177 @@
-<!DOCTYPE html>
-<html>
-<body>
-  <h1>seemann.github.io</h1>
-  <p>Someday it will be my personal website.</p>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manuel Seemann · Senior Frontend Developer</title>
+    <meta name="description" content="Senior Frontend Developer in Hamburg. I build the bridge between design and code, with accessibility built in." />
+    <meta name="theme-color" content="#5aaee6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply a stored night mode choice before the first paint to avoid a flash.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link btn btn--small visually-hidden" href="#main">Skip to content</a>
+
+    <header class="sky">
+      <pixel-sprite name="cloud" scale="8" class="sky__deco sky__deco--cloud" style="top: 150px; right: 8%"></pixel-sprite>
+      <pixel-sprite name="cloud" scale="5" class="sky__deco sky__deco--cloud sky__deco--wide" style="top: 270px; right: 30%"></pixel-sprite>
+      <pixel-sprite name="cloud" scale="5" class="sky__deco sky__deco--cloud sky__deco--wide" style="top: 110px; left: 3%"></pixel-sprite>
+      <pixel-sprite name="star" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 96px; left: 6%"></pixel-sprite>
+      <pixel-sprite name="star" scale="3" class="sky__deco sky__deco--star sky__deco--wide" style="top: 180px; left: 38%"></pixel-sprite>
+      <pixel-sprite name="star" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 120px; left: 44%"></pixel-sprite>
+      <pixel-sprite name="star" scale="3" class="sky__deco sky__deco--star" style="top: 140px; right: 6%"></pixel-sprite>
+      <pixel-sprite name="star" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 230px; right: 24%"></pixel-sprite>
+      <pixel-sprite name="star" scale="3" class="sky__deco sky__deco--star sky__deco--wide" style="top: 300px; left: 20%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 130px; left: 22%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 118px; right: 34%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 210px; left: 47%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 110px; right: 14%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 260px; left: 64%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 40px; left: 30%"></pixel-sprite>
+      <pixel-sprite name="spark" scale="4" class="sky__deco sky__deco--star sky__deco--wide" style="top: 190px; right: 3%"></pixel-sprite>
+      <pixel-sprite name="moon" scale="5" class="sky__deco sky__deco--star sky__deco--moon"></pixel-sprite>
+
+      <div class="container">
+        <div class="site-header">
+          <a class="site-header__logo" href="#top" aria-label="Manuel Seemann, back to top">
+            <pixel-sprite name="mops-head" scale="3"></pixel-sprite>
+          </a>
+          <div class="site-header__tools">
+            <nav class="nav" aria-label="Main">
+              <ul class="nav__list">
+                <li><a class="nav__link" href="#about">about</a></li>
+                <li><a class="nav__link" href="#work">work</a></li>
+                <li><a class="nav__link" href="#career">career</a></li>
+                <li><a class="nav__link" href="#contact">contact</a></li>
+              </ul>
+            </nav>
+            <theme-toggle>
+              <button type="button" class="btn btn--small pixel-corners" aria-pressed="false">
+                <pixel-sprite name="icon-sun" scale="3" class="theme-toggle__icon theme-toggle__icon--sun"></pixel-sprite>
+                <pixel-sprite name="icon-moon" scale="3" class="theme-toggle__icon theme-toggle__icon--moon"></pixel-sprite>
+                <span>night mode<span aria-hidden="true">: <span data-state>off</span></span></span>
+              </button>
+            </theme-toggle>
+          </div>
+        </div>
+
+        <div class="hero" id="top">
+          <div class="hero__text">
+            <p class="hero__greeting">hi there, I'm</p>
+            <h1 class="hero__name">Manuel Seemann</h1>
+            <p class="hero__lead">Senior Frontend Developer in Hamburg. I build the bridge between design and code, with accessibility built in.</p>
+            <p class="hero__more">14+ years of turning designs into calm, accessible component libraries and design systems with React and TypeScript.</p>
+          </div>
+          <mops-cat class="hero__cat"></mops-cat>
+        </div>
+      </div>
+
+      <pixel-sprite name="flower-yellow" scale="4" class="sky__deco" style="bottom: 30px; left: 6%"></pixel-sprite>
+      <pixel-sprite name="flower-pink" scale="4" class="sky__deco sky__deco--wide" style="bottom: 30px; left: 9%"></pixel-sprite>
+      <pixel-sprite name="flower-yellow" scale="4" class="sky__deco sky__deco--wide" style="bottom: 30px; left: 52%"></pixel-sprite>
+      <pixel-sprite name="flower-pink" scale="4" class="sky__deco sky__deco--wide" style="bottom: 30px; right: 4%"></pixel-sprite>
+      <div class="grass"></div>
+    </header>
+
+    <main id="main" class="container content" tabindex="-1">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="grid">
+          <div class="panel pixel-corners">
+            <h3 class="panel__title">design ⇄ code</h3>
+            <p class="panel__text">I speak both languages. From Figma tokens to Storybook, I turn designs into component libraries that teams enjoy using.</p>
+          </div>
+          <div class="panel pixel-corners">
+            <h3 class="panel__title">accessibility</h3>
+            <p class="panel__text">Semantic HTML, keyboard first, tested with Playwright and real screen readers. WCAG is where I start, not where I stop.</p>
+          </div>
+        </div>
+        <p class="stack-note">
+          <span class="visually-hidden">Tools I work with: </span>React · Angular · TypeScript · Astro · Storybook · Figma Tokens · Contentful · Highcharts · Playwright · Vitest
+        </p>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <ul class="grid" style="--grid-min: 16.875rem">
+          <li class="panel card pixel-corners">
+            <span class="tag tag--side-project"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
+            <h3>princss</h3>
+            <p class="card__text">A small and simple CSS starting point. No build step, light/dark, RTL and visible focus out of the box.</p>
+            <p class="card__tech">css · custom properties · @layer</p>
+            <a class="card__link" href="https://princss.manuelseemann.de/">princss.manuelseemann.de</a>
+          </li>
+          <li class="panel card pixel-corners">
+            <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <h3>Accessible component library</h3>
+            <p class="card__text">React library with Storybook and automated a11y tests.</p>
+            <p class="card__tech">react · ts · storybook · playwright</p>
+          </li>
+          <li class="panel card pixel-corners">
+            <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <h3>Corporate website</h3>
+            <p class="card__text">Content-driven site built on Astro islands.</p>
+            <p class="card__tech">astro · react · ts</p>
+          </li>
+          <li class="panel card pixel-corners">
+            <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <h3>Fund data visualization</h3>
+            <p class="card__text">Charts, performance and portfolio tables.</p>
+            <p class="card__tech">highcharts · ts</p>
+          </li>
+          <li class="panel card pixel-corners">
+            <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <h3>Content modeling &amp; BFF</h3>
+            <p class="card__text">Contentful schema migrations and a Node service for webhooks and search.</p>
+            <p class="card__tech">contentful · node · express</p>
+          </li>
+          <li class="panel card pixel-corners">
+            <span class="tag tag--automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
+            <h3>Style guide &amp; data viz</h3>
+            <p class="card__text">Style guide plus visualization of complex data and editorial content.</p>
+            <p class="card__tech">style guide · data viz</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="career" aria-labelledby="career-title">
+        <h2 id="career-title">Career</h2>
+        <ol class="panel timeline pixel-corners">
+          <li class="timeline__item"><span class="timeline__when">2022–now</span><span class="timeline__what">Product Engineer <span class="timeline__where">@ Accenture Song</span></span></li>
+          <li class="timeline__item"><span class="timeline__when">2016–2022</span><span class="timeline__what">Product Engineer <span class="timeline__where">@ SinnerSchrader</span></span></li>
+          <li class="timeline__item"><span class="timeline__when">2014–2016</span><span class="timeline__what">Frontend Developer <span class="timeline__where">@ n@work</span></span></li>
+          <li class="timeline__item"><span class="timeline__when">2012–2013</span><span class="timeline__what">Frontend Developer <span class="timeline__where">@ Lightwerk</span></span></li>
+          <li class="timeline__item"><span class="timeline__when">2010–2012</span><span class="timeline__what">Marketing Communication <span class="timeline__where">@ AfAK Kassel</span></span></li>
+          <li class="timeline__item"><span class="timeline__when">earlier</span><span class="timeline__what">Sociology &amp; Computer Science <span class="timeline__where">@ Uni Kassel</span></span></li>
+        </ol>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Say hi</h2>
+        <p>Always happy to chat about design systems, accessibility or cats. Grab a coffee and say hi.</p>
+        <ul class="button-row">
+          <!-- TODO: private e-mail and LinkedIn URL from Manuel -->
+          <li><a class="btn btn--strong pixel-corners" href="#contact">[E-MAIL]</a></li>
+          <li><a class="btn pixel-corners" href="https://github.com/seemann">GitHub</a></li>
+          <li><a class="btn pixel-corners" href="#contact">LinkedIn</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <div class="grass" style="--soil: var(--wood)"></div>
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© 2026 Manuel Seemann · made with coffee and a sleepy cat</p>
+        <!-- TODO: imprint and privacy pages (required for a German site) -->
+        <p>[IMPRINT] · [PRIVACY]</p>
+      </div>
+    </footer>
+  </body>
 </html>
