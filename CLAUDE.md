@@ -68,6 +68,6 @@ Instructions for Claude when working in this repository.
   `render.ts` turns them into SVG paths. `<pixel-mops>` renders its frames
   from it at runtime. Static sprites are SVG files in `src/images/`, written
   by `npm run sprites` (`scripts/sprites.ts`, also writes the favicon) and
-  committed. Single-color ones are CSS masks colored by theme tokens
+  committed; CI fails if they are out of date. Single-color ones are CSS masks colored by theme tokens
   (clouds, stars, moon, night mode icons); multi-color ones are `<img alt="">`.
 - Anything that moves must respect `prefers-reduced-motion`.

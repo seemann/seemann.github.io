@@ -23,6 +23,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Check that committed sprites match src/sprites/data.ts
+        run: npm run sprites && git diff --exit-code
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
