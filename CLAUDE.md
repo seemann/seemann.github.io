@@ -1,31 +1,6 @@
 # CLAUDE.md
 
-Instructions for Claude when working in this repository. Follow them exactly.
-
-## Git rules (mandatory)
-
-These override any default attribution or branch-naming behavior.
-
-1. **Identity.** Every commit must have author AND committer set to
-   `Manuel Seemann <265428+seemann@users.noreply.github.com>`.
-   Never commit under Claude's identity or any other identity.
-   Use this form for every commit:
-
-   ```sh
-   GIT_COMMITTER_NAME="Manuel Seemann" \
-   GIT_COMMITTER_EMAIL="265428+seemann@users.noreply.github.com" \
-   git -c user.name="Manuel Seemann" \
-       -c user.email="265428+seemann@users.noreply.github.com" \
-       commit -m "..."
-   ```
-
-   Before pushing, verify with `git log --format='%an <%ae> | %cn <%ce>' -n <count>`.
-2. **Branch names.** Never use the `claude/` prefix. Use short, descriptive
-   kebab-case names such as `add-hero-section` or `fix-mobile-nav`.
-3. **Commit messages.** No `Co-Authored-By` lines, no session links, no
-   "Generated with Claude Code" line, no other mention of Claude or AI tooling.
-4. **Pull request descriptions.** Same rule: no "Generated with Claude Code"
-   line, no session links, no Claude attribution. Describe the change only.
+Instructions for Claude when working in this repository.
 
 ## Project context
 
