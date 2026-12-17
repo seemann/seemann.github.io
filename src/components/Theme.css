@@ -1,28 +1,29 @@
-/* <pixel-theme>: only shown once its script runs, as it needs JavaScript. */
+/* <pixel-theme>: only visible once its script runs, as it needs JavaScript. */
 /* Imported by Theme.ts. */
 @layer components {
+  /* Keeps its space so nothing shifts when the script defines it. */
   pixel-theme:not(:defined) {
-    display: none;
+    visibility: hidden;
   }
 
-  .icon {
+  pixel-theme .icon {
     width: 21px;
     height: 21px;
     mask: var(--sprite) 0 0 / 100% 100%;
   }
 
-  .sun {
+  pixel-theme .sun {
     --sprite: url('../images/iconSun.svg');
     background: var(--iconSun);
   }
 
-  .moon {
+  pixel-theme .moon {
     --sprite: url('../images/iconMoon.svg');
     background: var(--text);
   }
 
-  [aria-pressed='true'] .sun,
-  [aria-pressed='false'] .moon {
+  pixel-theme [aria-pressed='true'] .sun,
+  pixel-theme [aria-pressed='false'] .moon {
     display: none;
   }
 }

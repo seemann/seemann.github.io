@@ -1,5 +1,5 @@
 /* <pixel-mops>: Mops on a wooden crate, next to a sunflower. */
-/* Imported by Mops.ts. */
+/* Imported by Mops.ts. The static scene image has the same size as the animated SVG, so nothing moves when the script takes over. */
 @layer components {
   pixel-mops {
     position: relative;
@@ -18,14 +18,15 @@
     cursor: pointer;
   }
 
-  pixel-mops svg {
+  pixel-mops svg,
+  pixel-mops img {
     display: block;
     width: 300px;
     max-width: 100%;
     height: auto;
   }
 
-  .zzz {
+  pixel-mops .zzz {
     position: absolute;
     top: -10px;
     left: 76%;
@@ -49,7 +50,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .zzz {
+    pixel-mops .zzz {
       animation: none;
     }
   }

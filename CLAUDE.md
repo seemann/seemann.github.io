@@ -29,7 +29,8 @@ Instructions for Claude when working in this repository.
 - Vite + vanilla TypeScript + native web components. No framework, no CSS
   preprocessor. Keep dev dependencies to Vite, TypeScript and Playwright with axe.
 - `npm run dev` (dev server), `npm run build` (`tsc` + build into `dist/`),
-  `npm test` (Playwright: axe on both themes, night mode toggle, Mops, skip link).
+  `npm test` (Playwright: axe on every page in both themes, page without
+  JS, no layout shift while loading, focus style, night mode toggle, Mops, skip link).
 - `.github/workflows/deploy.yml` builds and tests every PR and deploys `dist/`
   to GitHub Pages on push to `master`.
 
@@ -53,6 +54,12 @@ Instructions for Claude when working in this repository.
   the stored night mode choice before first paint. Shared file, no inline copies.
 - `public/og.png`: social preview (1200×630), a screenshot of the day hero.
   Retake it by hand when the hero changes.
+- `src/fonts/`: self-hosted WOFF2, preloaded in `<head>`. Subset once with fonttools
+  (not a dependency) to Latin, weights 400–700, without JetBrains Mono's code
+  ligatures (`calt`). To add characters, subset again from the upstream fonts:
+  `fonttools varLib.instancer <font> wght=400:700`, then `pyftsubset` with
+  `--unicodes=U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2190-2193,U+2122`,
+  `--layout-features=ccmp,locl,mark,mkmk` (Pixelify Sans: add `liga,kern`) and `--flavor=woff2`.
 - `src/styles/`: cascade layers `tokens, theme, base, layout, components, utilities`
   (order set in `main.css`). Every page links `main.css` in `<head>`, not via
   JS, so the dev server shows no flash of unstyled content.
@@ -73,7 +80,8 @@ Instructions for Claude when working in this repository.
   file linked in `<head>`.
 - `src/sprites/`: pixel art as character grids plus palettes (`data.ts`);
   `render.ts` turns them into SVG paths. `<pixel-mops>` renders its frames
-  from it at runtime. Static sprites are SVG files in `src/images/`, written
+  from it at runtime (scene layout in `scene.ts`). Until its script runs, and
+  without JS, it shows `src/images/mopsScene.svg` at the same size, so nothing shifts. Static sprites are SVG files in `src/images/`, written
   by `npm run sprites` (`scripts/sprites.ts`, also writes the favicon) and
   committed; CI fails if they are out of date. Single-color ones are CSS masks colored by theme tokens
   (clouds, stars, moon, night mode icons); multi-color ones are `<img alt="">`.

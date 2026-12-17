@@ -4,6 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import * as data from '../src/sprites/data.ts';
 import { spritePaths } from '../src/sprites/render.ts';
+import { backdrop, placeCat, sceneHeight, sceneWidth } from '../src/sprites/scene.ts';
 
 const files: Record<string, data.Sprite> = {
   cloud: data.cloud,
@@ -28,6 +29,11 @@ const svg = (sprite: data.Sprite, viewBox?: string) => {
 for (const [name, sprite] of Object.entries(files)) {
   writeFileSync(new URL(`../src/images/${name}.svg`, import.meta.url), svg(sprite));
 }
+// Mops asleep in the scene: shown in <pixel-mops> until its script takes over.
+writeFileSync(
+  new URL('../src/images/mopsScene.svg', import.meta.url),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sceneWidth} ${sceneHeight}" shape-rendering="crispEdges">${backdrop}${placeCat('sleep')}</svg>\n`,
+);
 // The favicon is the Mops head, centered in a square.
 writeFileSync(new URL('../public/favicon.svg', import.meta.url), svg(data.mopsHead, '0 -2 17 17'));
-console.log(`Wrote ${Object.keys(files).length} sprites and the favicon.`);
+console.log(`Wrote ${Object.keys(files).length} sprites, the Mops scene and the favicon.`);

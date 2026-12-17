@@ -1,14 +1,8 @@
 import './Mops.css';
-import { crate, mops, mopsFrames, sunflower, type MopsFrame } from '../sprites/data';
-import { spritePaths } from '../sprites/render';
+import { mops, mopsFrames, type MopsFrame } from '../sprites/data';
+import { backdrop, catX, placeCat as place, sceneHeight, sceneWidth } from '../sprites/scene';
 
-// Scene in sprite pixels: sunflower left, crate right, Mops sitting on the crate.
-const sceneWidth = 50;
-const sceneHeight = 34;
 const scale = 6;
-const backdrop = spritePaths(sunflower, 1, 6) + spritePaths(crate, 14, 23);
-const catX = 13;
-const place = (f: MopsFrame) => spritePaths(mops[f], catX, 24 - mops[f].rows.length);
 // Turning around reuses the walk frames, mirrored in place on the crate.
 const mirror = (f: MopsFrame) =>
   `<g transform="translate(${2 * catX + mops[f].rows[0].length} 0) scale(-1 1)">${place(f)}</g>`;
@@ -49,7 +43,7 @@ export class Mops extends HTMLElement {
 
   connectedCallback() {
     this.innerHTML = `
-      <button type="button" aria-label="Pixel cat Mops">
+      <button type="button" aria-label="Pixel cat Mops awake">
         <svg viewBox="0 0 ${sceneWidth} ${sceneHeight}" width="${sceneWidth * scale}" height="${sceneHeight * scale}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${backdrop}<g></g></svg>
       </button>
       <span class="zzz" aria-hidden="true">z</span>`;
@@ -99,7 +93,8 @@ export class Mops extends HTMLElement {
     this.#cat.innerHTML = frames[frame];
     const asleep = frame === 'sleep';
     this.#zzz.hidden = !asleep;
-    // Stable name; only the pressed state (awake) changes, so it is not re-announced per frame.
+    // Toggle: the name says what "pressed" means ("Pixel cat Mops awake, pressed").
+    // It stays stable and only the pressed state changes, so frames are not announced.
     this.#button.setAttribute('aria-pressed', String(!asleep));
   }
 }

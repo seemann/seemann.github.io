@@ -37,6 +37,14 @@
   --iconSun: var(--colorWood700);
   --outline: var(--colorOutline);
   --focus: light-dark(var(--colorBark900), var(--colorMoonlight100));
+
+  /* Industry labels: same by day and night */
+  --tagFinance: var(--colorGold400);
+  --onTagFinance: var(--colorBark900);
+  --tagAutomotive: var(--colorRust700);
+  --onTagAutomotive: var(--colorCream50);
+  --tagSideProject: var(--colorMeadow700);
+  --onTagSideProject: var(--colorCream50);
 }
 
 [data-theme='day'] {

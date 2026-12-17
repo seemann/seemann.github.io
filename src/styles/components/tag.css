@@ -13,17 +13,17 @@
   line-height: 1.6;
 }
 
-.finance {
-  --tagBg: var(--colorGold400);
-  --tagFg: var(--colorBark900);
+.tag.finance {
+  --tagBg: var(--tagFinance);
+  --tagFg: var(--onTagFinance);
 }
 
-.automotive {
-  --tagBg: var(--colorRust700);
-  --tagFg: var(--colorCream50);
+.tag.automotive {
+  --tagBg: var(--tagAutomotive);
+  --tagFg: var(--onTagAutomotive);
 }
 
-.sideProject {
-  --tagBg: var(--colorMeadow700);
-  --tagFg: var(--colorCream50);
+.tag.sideProject {
+  --tagBg: var(--tagSideProject);
+  --tagFg: var(--onTagSideProject);
 }

@@ -25,8 +25,16 @@ jobs:
       - run: npm ci
       - name: Check that committed sprites match src/sprites/data.ts
         run: npm run sprites && git diff --exit-code
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - id: playwrightCache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('package-lock.json') }}
+      - if: steps.playwrightCache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.playwrightCache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      # Builds dist/ (tsc + vite) and tests it; see webServer in playwright.config.ts.
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
         with:

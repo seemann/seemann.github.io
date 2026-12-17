@@ -15,11 +15,60 @@ for (const colorScheme of ['light', 'dark'] as const) {
 }
 
 for (const path of ['/components.html', '/imprint.html', '/privacy.html', '/404.html']) {
-  test(`${path} has no axe violations`, async ({ page }) => {
-    await page.goto(path);
-    await audit(page);
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${path} has no axe violations (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(path);
+      await audit(page);
+    });
+  }
+}
+
+test('home page is complete without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  for (const name of ['About', 'Work', 'Career', 'Say hi']) {
+    await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+  }
+  // Mops' scene is there as a static image; the night mode toggle needs JS and stays hidden.
+  await expect(page.locator('pixel-mops img')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'night mode' })).toBeHidden();
+  await context.close();
+});
+
+for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  test(`home page does not shift while loading (${viewport.width}px)`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      (window as unknown as { cls: number }).cls = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+          if (!entry.hadRecentInput) (window as unknown as { cls: number }).cls += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    const cls = await page.evaluate(() => (window as unknown as { cls: number }).cls);
+    expect(cls).toBeLessThan(0.02);
   });
 }
+
+test('focused links show the pixel cursor and a thick underline', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('link', { name: 'about' });
+  await link.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(link).toBeFocused();
+  const style = await link.evaluate((el) => ({
+    cursor: getComputedStyle(el, '::before').content,
+    underline: getComputedStyle(el).textDecorationLine,
+    thickness: getComputedStyle(el).textDecorationThickness,
+  }));
+  expect(style).toEqual({ cursor: '""', underline: 'underline', thickness: '3px' });
+});
 
 test('night mode toggle switches the theme and remembers it', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
@@ -40,7 +89,7 @@ test('night mode toggle switches the theme and remembers it', async ({ page }) =
 test('Mops wakes up and falls asleep again', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const mops = page.getByRole('button', { name: 'Pixel cat Mops' });
+  const mops = page.getByRole('button', { name: 'Pixel cat Mops awake' });
   await expect(mops).toHaveAttribute('aria-pressed', 'false');
   await mops.click();
   await expect(mops).toHaveAttribute('aria-pressed', 'true');
@@ -52,7 +101,7 @@ test('Mops wakes up on a press and lies down again on the next', async ({ page }
   await page.clock.install();
   await page.goto('/');
   await page.clock.runFor(7000);
-  const mops = page.getByRole('button', { name: 'Pixel cat Mops' });
+  const mops = page.getByRole('button', { name: 'Pixel cat Mops awake' });
   await expect(mops).toHaveAttribute('aria-pressed', 'false');
   await mops.click();
   await page.clock.runFor(3200);

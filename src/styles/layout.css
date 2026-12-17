@@ -8,6 +8,7 @@
 .sky {
   position: relative;
   overflow: hidden;
+  container-type: inline-size; /* clouds drift in cqw, the sky's width */
   padding-block-start: var(--space6);
   background: linear-gradient(var(--skyTop), var(--skyBottom) 300px);
 }
@@ -32,7 +33,11 @@
   mask: var(--sprite) 0 0 / 100% 100%;
 }
 
-/* Clouds drift across the sky in visible steps and come back around. */
+/*
+ * Clouds drift across the sky in visible steps and come back around.
+ * The animation moves them with transform (no layout per step) and pins
+ * left to 0; with reduced motion they stay at their inline left position.
+ */
 .cloud {
   --sprite: url('../images/cloud.svg');
   width: calc(12px * var(--scale));
@@ -43,11 +48,13 @@
 
 @keyframes drift {
   from {
-    left: -10%;
+    left: 0;
+    transform: translateX(-10cqw);
   }
 
   to {
-    left: 100%;
+    left: 0;
+    transform: translateX(100cqw);
   }
 }
 
