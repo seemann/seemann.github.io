@@ -7,33 +7,11 @@
     <meta name="description" content="This page does not exist." />
     <meta name="theme-color" content="#5aaee6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script>
-      // Apply a stored night mode choice before the first paint to avoid a flash.
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="/src/main.ts"></script>
-    <style>
-      /* Keep the footer at the bottom. */
-      body {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      /* Mops sits on the footer grass, however tall the window is. */
-      main {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-      }
-    </style>
   </head>
-  <body>
+  <body class="subpage notFound">
     <main class="sky">
       <span class="cloud" style="top: 120px; left: 70%; --scale: 6; animation-duration: 150s; animation-delay: -60s"></span>
       <span class="cloud wide" style="top: 220px; left: 10%; --scale: 4; animation-duration: 190s; animation-delay: -20s"></span>

@@ -10,4 +10,5 @@
 @import './components/card.css' layer(components);
 @import './components/tag.css' layer(components);
 @import './components/timeline.css' layer(components);
+@import './components/prose.css' layer(components);
 @import './utilities.css' layer(utilities);

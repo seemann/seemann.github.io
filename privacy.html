@@ -8,34 +8,11 @@
     <meta name="theme-color" content="#5aaee6" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script>
-      // Apply a stored night mode choice before the first paint to avoid a flash.
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="/src/main.ts"></script>
-    <style>
-      /* Keep the footer at the bottom on short pages. */
-      body {
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      main {
-        flex: 1;
-        width: 100%;
-      }
-
-      .panel h2:not(:first-child) {
-        margin-block-start: var(--space8);
-      }
-    </style>
   </head>
-  <body>
+  <body class="subpage">
     <header class="sky">
       <div class="container hero" style="padding-block: var(--space8) var(--space6)">
         <div class="intro" style="margin: 0">
@@ -48,7 +25,7 @@
     </header>
 
     <main class="container content">
-      <div class="panel">
+      <div class="panel prose">
         <h2>Controller</h2>
         <p>
           Manuel Seemann, Orchideenweg 4, 23564 Lübeck, Germany<br />

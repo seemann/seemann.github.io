@@ -16,13 +16,7 @@
     <meta property="og:image:alt" content="Manuel Seemann, Senior Frontend Developer. A pixel cat sleeps on a wooden crate under a blue sky." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script>
-      // Apply a stored night mode choice before the first paint to avoid a flash.
-      try {
-        const theme = localStorage.getItem('theme');
-        if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>

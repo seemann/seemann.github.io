@@ -49,6 +49,8 @@ Instructions for Claude when working in this repository.
 - `components.html`: mini style guide showing every component by day and night.
 - `imprint.html`, `privacy.html`: legal notice (§ 5 DDG) and privacy policy, required for a German site.
 - `404.html`: served by GitHub Pages for unknown paths, with a sleeping Mops.
+- `public/theme.js`: tiny blocking script in `<head>` of every page that applies
+  the stored night mode choice before first paint. Shared file, no inline copies.
 - `public/og.png`: social preview (1200×630), a screenshot of the day hero.
   Retake it by hand when the hero changes.
 - `src/styles/`: cascade layers `tokens, theme, base, layout, components, utilities`
@@ -59,7 +61,7 @@ Instructions for Claude when working in this repository.
     `light-dark()`. Day/night follows the system; `data-theme="day|night"` on
     any element overrides it. Components use only semantic tokens.
   - `components/*.css`: one file per component, flat class names on plain
-    HTML (`.button`, `.panel`, `.card`, `.tag`, `.timeline`). Variants are
+    HTML (`.button`, `.panel`, `.card`, `.tag`, `.timeline`, `.prose`). Variants are
     extra classes (`.button.small`, `.tag.finance`), not BEM modifiers.
   - `utilities.css`: single-purpose classes (`.muted`, `.accent`, `.small`,
     `.tiny`, `.strong`, `.visuallyHidden`) in the last layer.
