@@ -14,7 +14,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
-for (const path of ['/components.html', '/imprint.html', '/privacy.html']) {
+for (const path of ['/components.html', '/imprint.html', '/privacy.html', '/404.html']) {
   test(`${path} has no axe violations`, async ({ page }) => {
     await page.goto(path);
     await audit(page);

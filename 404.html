@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Manuel Seemann</title>
+    <meta name="description" content="This page does not exist." />
+    <meta name="theme-color" content="#5aaee6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply a stored night mode choice before the first paint to avoid a flash.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <style>
+      /* Keep the footer at the bottom. */
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Mops sits on the footer grass, however tall the window is. */
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sky">
+      <span class="cloud" style="top: 120px; left: 70%; --scale: 6; animation-duration: 150s; animation-delay: -60s"></span>
+      <span class="cloud wide" style="top: 220px; left: 10%; --scale: 4; animation-duration: 190s; animation-delay: -20s"></span>
+      <span class="star" style="top: 40px; right: 8%; --scale: 3; animation-delay: -1.2s"></span>
+      <span class="star wide" style="top: 160px; right: 18%; --scale: 4; animation-delay: -3.1s"></span>
+      <div class="container hero">
+        <div class="intro">
+          <p class="greeting">404</p>
+          <h1>Page not found</h1>
+          <p class="lead">Mops looked everywhere, but this page does not exist. Then Mops went back to sleep.</p>
+          <p><a href="/">Back to the start page</a></p>
+        </div>
+        <pixel-mops></pixel-mops>
+      </div>
+      <img class="flower" src="/src/images/flowerYellow.svg" alt="" width="20" height="28" style="bottom: 0; left: 6%" />
+      <img class="flower wide" src="/src/images/flowerPink.svg" alt="" width="20" height="28" style="bottom: 0; right: 4%" />
+    </main>
+
+    <div class="grass" style="--soil: var(--wood)"></div>
+    <footer class="footer tiny">
+      <div class="container">
+        <p>© 2026 Manuel Seemann · made with coffee and a sleepy cat</p>
+        <p><a href="/imprint.html" lang="de">Impressum</a> · <a href="/privacy.html" lang="de">Datenschutz</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
