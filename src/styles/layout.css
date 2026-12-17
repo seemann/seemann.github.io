@@ -79,7 +79,7 @@
   position: absolute;
   z-index: 1;
   top: var(--space2);
-  left: var(--space2);
+  left: var(--space6); /* room for the focus cursor */
 }
 
 .hero {

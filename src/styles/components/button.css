@@ -38,10 +38,6 @@
   transform: translateY(3px);
 }
 
-.button:focus-visible {
-  outline-offset: 10px;
-}
-
 .button.small {
   padding-inline: var(--space4);
 }

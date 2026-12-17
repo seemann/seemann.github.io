@@ -36,6 +36,7 @@
   --onWood: var(--colorCream50);
   --iconSun: var(--colorWood700);
   --outline: var(--colorOutline);
+  --focus: light-dark(var(--colorBark900), var(--colorMoonlight100));
 }
 
 [data-theme='day'] {
