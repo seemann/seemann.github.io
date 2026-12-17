@@ -1,0 +1,330 @@
+/* Page regions: sky with intro, grass strips, content column. */
+.container {
+  max-width: var(--pageWidth);
+  margin-inline: auto;
+  padding-inline: var(--pageGutter);
+}
+
+.sky {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size; /* clouds drift in cqw, the sky's width */
+  padding-block-start: var(--space6);
+  background: linear-gradient(var(--skyTop), var(--skyBottom) 300px);
+}
+
+/* Content paints above the decoration. */
+.sky > .container {
+  position: relative;
+}
+
+.cloud,
+.star,
+.spark,
+.crescent,
+.flower {
+  position: absolute;
+}
+
+/* Pixel sprites as masks, so their color comes from the theme. */
+.cloud,
+.star,
+.crescent {
+  mask: var(--sprite) 0 0 / 100% 100%;
+}
+
+/*
+ * Clouds drift across the sky in visible steps and come back around.
+ * The animation moves them with transform (no layout per step) and pins
+ * left to 0; with reduced motion they stay at their inline left position.
+ */
+.cloud {
+  --sprite: url('../images/cloud.svg');
+  width: calc(12px * var(--scale));
+  height: calc(3px * var(--scale));
+  background: var(--cloud);
+  animation: drift 160s steps(400) infinite;
+}
+
+@keyframes drift {
+  from {
+    left: 0;
+    transform: translateX(-10cqw);
+  }
+
+  to {
+    left: 0;
+    transform: translateX(100cqw);
+  }
+}
+
+/* Stars twinkle in three hard steps, each on its own beat. */
+.star,
+.spark {
+  background: var(--star);
+  animation: twinkle 5s steps(3, jump-none) infinite alternate;
+}
+
+.star {
+  --sprite: url('../images/star.svg');
+  width: calc(3px * var(--scale));
+  height: calc(3px * var(--scale));
+}
+
+.spark {
+  width: 4px;
+  height: 4px;
+}
+
+@keyframes twinkle {
+  60%,
+  to {
+    opacity: 1;
+  }
+
+  from {
+    opacity: 0.3;
+  }
+}
+
+.crescent {
+  --sprite: url('../images/moon.svg');
+  top: 96px;
+  right: 14%;
+  width: 40px;
+  height: 40px;
+  background: var(--star);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .star,
+  .spark {
+    animation: none;
+  }
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space3) var(--space6);
+}
+
+.logo {
+  display: block;
+  line-height: 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem; /* room for the focus cursor, as below */
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--textMd);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--targetSize);
+  padding: 0 0.625rem;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: var(--space2);
+  left: var(--space6); /* room for the focus cursor */
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space6) 2.5rem;
+  padding-block-start: 5.5rem;
+}
+
+.intro {
+  flex: 999 1 28.75rem;
+  min-width: 0;
+  max-width: 48.75rem;
+  margin-block-end: 2.25rem;
+  color: var(--heroText);
+}
+
+/* Subpages and the style guide: a shorter intro without the big top gap. */
+.hero.compact {
+  padding-block: var(--space8) var(--space6);
+}
+
+.compact .intro {
+  margin: 0;
+}
+
+.greeting {
+  margin-block-end: var(--space3);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--heroName);
+}
+
+.lead {
+  margin-block: 1.75rem var(--space4);
+  font-size: var(--textXl);
+  line-height: 1.6;
+}
+
+.grass {
+  height: 36px;
+  background: linear-gradient(var(--grassTop) 0 10px, var(--grassBottom) 10px 16px, var(--soil, var(--bg)) 16px);
+}
+
+/* Footer grass: wooden soil instead of page background. */
+.grass.wood {
+  --soil: var(--wood);
+}
+
+/* Pixel tufts sticking up out of the grass. */
+.grass::before {
+  content: '';
+  display: block;
+  height: 8px;
+  margin-block-start: -8px;
+  background: repeating-linear-gradient(90deg, transparent 0 20px, var(--grassTop) 20px 24px, transparent 24px 36px, var(--grassTop) 36px 44px, transparent 44px 64px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space14);
+  padding-block-start: var(--space6);
+}
+
+.grid.cards {
+  --gridMin: 16.875rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--gridMin, 16.25rem), 100%), 1fr));
+  gap: var(--space5);
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  margin-block-start: var(--space5);
+}
+
+.contact {
+  padding-block-end: var(--space16);
+}
+
+.contact h2 {
+  margin-block-end: var(--space3);
+}
+
+.contact p {
+  margin-block-end: 1.375rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space4) var(--space8);
+  padding: 0;
+  list-style: none;
+}
+
+/* Subpages: short content still pushes the footer to the bottom of the window. */
+.subpage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.subpage main {
+  flex: 1;
+  width: 100%;
+}
+
+/* 404: the text starts at the top like on the other pages, Mops stands on the
+   footer grass at the bottom, however tall the window is. */
+.notFound main {
+  display: flex;
+  flex-direction: column;
+}
+
+.notFound .hero {
+  flex: 1;
+  align-items: stretch;
+}
+
+.notFound .intro {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.notFound pixel-mops {
+  align-self: flex-end;
+}
+
+.footer {
+  background: var(--wood);
+  color: var(--onWood);
+}
+
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space3);
+  padding-block: var(--space1) 1.75rem;
+}
+
+/* Mobile: logo and night mode share a row, navigation goes full width below. */
+@media (max-width: 40rem) {
+  .tools {
+    display: contents;
+  }
+
+  .nav {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .nav ul {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .hero {
+    padding-block-start: 3rem;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .crescent {
+    top: 200px;
+    right: 10%;
+  }
+}

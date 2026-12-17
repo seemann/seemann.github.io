@@ -1,3 +1,9 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Build and test output
+node_modules/
+dist/
+test-results/
+playwright-report/

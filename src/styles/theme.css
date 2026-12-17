@@ -1,0 +1,56 @@
+/*
+ * Design tokens, level 2: meaning.
+ * Each token picks a raw value for day and night with light-dark().
+ * The day/night choice is color-scheme: it follows the system setting and
+ * is overridden by data-theme, which the night mode toggle sets on <html>.
+ * The tokens are declared again on every [data-theme] element, because
+ * browsers resolve light-dark() where the custom property is declared.
+ */
+:root {
+  color-scheme: light dark;
+}
+
+:root,
+[data-theme] {
+  --bg: light-dark(var(--colorWheat100), var(--colorNight900));
+  --text: light-dark(var(--colorBark900), var(--colorWheat100));
+  --textMuted: light-dark(var(--colorBark600), var(--colorParchment300));
+  /* accent text is darker by day to keep 4.5:1 on the light ground */
+  --accent: light-dark(var(--colorMeadow700), var(--colorMeadow300));
+
+  --skyTop: light-dark(var(--colorSky500), var(--colorNightSky900));
+  --skyBottom: light-dark(var(--colorSky300), var(--colorNightSky700));
+  --cloud: light-dark(var(--colorCloud), transparent);
+  --star: light-dark(transparent, var(--colorMoonlight100));
+  --grassTop: light-dark(var(--colorGrass400), var(--colorGrassNight600));
+  --grassBottom: light-dark(var(--colorGrass500), var(--colorGrassNight700));
+
+  --heroName: light-dark(var(--colorChestnut800), var(--colorMoonlight100));
+  --heroShadow: light-dark(var(--colorParchment50), var(--colorWood600));
+  --heroText: light-dark(var(--colorInk900), var(--colorWheat100));
+
+  --surface: light-dark(var(--colorParchment50), var(--colorNight800));
+  --frame: light-dark(var(--colorWood700), var(--colorDusk400));
+  --trim: light-dark(var(--colorSand200), var(--colorDusk600));
+  --wood: light-dark(var(--colorWood700), var(--colorWood600));
+  --onWood: var(--colorCream50);
+  --iconSun: var(--colorWood700);
+  --outline: var(--colorOutline);
+  --focus: light-dark(var(--colorBark900), var(--colorMoonlight100));
+
+  /* Industry labels: same by day and night */
+  --tagFinance: var(--colorGold400);
+  --onTagFinance: var(--colorBark900);
+  --tagAutomotive: var(--colorRust700);
+  --onTagAutomotive: var(--colorCream50);
+  --tagSideProject: var(--colorMeadow700);
+  --onTagSideProject: var(--colorCream50);
+}
+
+[data-theme='day'] {
+  color-scheme: light;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+}

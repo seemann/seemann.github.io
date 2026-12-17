@@ -1,0 +1,18 @@
+/* Project card. Builds on .panel: <li class="panel card">. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space2);
+  padding: 1.375rem var(--space6);
+  font-size: var(--textSm);
+}
+
+.card h3,
+.card h4 {
+  margin: 0;
+}
+
+/* The tech line sits at the bottom, so cards in a row line up. */
+.tech {
+  margin-block-start: auto;
+}

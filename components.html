@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Components · Manuel Seemann</title>
+    <meta name="description" content="The components of manuelseemann.de, by day and by night." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/src/fonts/pixelifySans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/jetbrainsMono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="module" src="/src/main.ts"></script>
+    <style>
+      .guide {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+      }
+
+      .mode {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space8);
+        padding: var(--space8) var(--pageGutter);
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .mode h3 {
+        margin-block-end: var(--space3);
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space4);
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+        gap: var(--space2);
+        padding: 0;
+        list-style: none;
+      }
+
+      .swatches li::before {
+        content: '';
+        display: block;
+        height: 2.5rem;
+        border: 2px solid var(--frame);
+        background: var(--swatch);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="sky">
+      <div class="container hero compact">
+        <div class="intro">
+          <p class="greeting">manuelseemann.de</p>
+          <h1>Components</h1>
+          <p class="lead">The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move.</p>
+          <p><a href="/">Back to the site</a></p>
+        </div>
+      </div>
+      <div class="grass"></div>
+    </header>
+
+    <main class="guide">
+      <!-- The same block twice: data-theme switches every semantic token below it. -->
+      <div class="mode" data-theme="day" role="region" aria-labelledby="dayTitle">
+        <h2 id="dayTitle">Day</h2>
+        <section>
+          <h3 class="small muted">Semantic colors</h3>
+          <ul class="swatches tiny">
+            <li style="--swatch: var(--bg)">--bg</li>
+            <li style="--swatch: var(--surface)">--surface</li>
+            <li style="--swatch: var(--text)">--text</li>
+            <li style="--swatch: var(--textMuted)">--textMuted</li>
+            <li style="--swatch: var(--accent)">--accent</li>
+            <li style="--swatch: var(--frame)">--frame</li>
+            <li style="--swatch: var(--trim)">--trim</li>
+            <li style="--swatch: var(--wood)">--wood</li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="small muted">Button · .button</h3>
+          <div class="row">
+            <button type="button" class="button">Button</button>
+            <a class="button strong" href="#dayTitle">Strong link</a>
+            <button type="button" class="button small">Small</button>
+          </div>
+        </section>
+        <section>
+          <h3 class="small muted">Tag · .tag</h3>
+          <div class="row">
+            <span class="tag sideProject"><img src="/src/images/sprout.svg" alt="" width="18" height="14" />side project</span>
+            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+            <span class="tag automotive"><img src="/src/images/car.svg" alt="" width="20" height="14" />automotive</span>
+          </div>
+        </section>
+        <section>
+          <h3 class="small muted">Panel · .panel</h3>
+          <div class="panel">
+            <h4 class="accent">panel title</h4>
+            <p class="muted">Parchment in a wooden frame, with a light inner trim.</p>
+          </div>
+        </section>
+        <section>
+          <h3 class="small muted">Card · .panel.card</h3>
+          <ul class="grid">
+            <li class="panel card">
+              <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+              <h4>Project title</h4>
+              <p class="muted">One or two sentences about the project.</p>
+              <p class="tech tiny accent">react · ts</p>
+              <a class="accent" href="#dayTitle">optional link</a>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="small muted">Timeline · .panel.timeline</h3>
+          <ol class="panel timeline">
+            <li><span class="when">2022–now</span><span class="what">Role <span class="muted">@ Company</span></span></li>
+            <li><span class="when">2016–2022</span><span class="what">Role <span class="muted">@ Company</span></span></li>
+          </ol>
+        </section>
+        <section>
+          <h3 class="small muted">Sprites · src/images</h3>
+          <div class="row">
+            <img src="/src/images/mopsHead.svg" alt="" width="51" height="39" />
+            <img src="/src/images/flowerYellow.svg" alt="" width="20" height="28" />
+            <img src="/src/images/flowerPink.svg" alt="" width="20" height="28" />
+            <span class="icon sun"></span>
+            <span class="icon moon"></span>
+            <span class="star" style="position: static; --scale: 4"></span>
+          </div>
+        </section>
+      </div>
+      <div class="mode" data-theme="night" role="region" aria-labelledby="nightTitle">
+        <h2 id="nightTitle">Night</h2>
+        <section>
+          <h3 class="small muted">Semantic colors</h3>
+          <ul class="swatches tiny">
+            <li style="--swatch: var(--bg)">--bg</li>
+            <li style="--swatch: var(--surface)">--surface</li>
+            <li style="--swatch: var(--text)">--text</li>
+            <li style="--swatch: var(--textMuted)">--textMuted</li>
+            <li style="--swatch: var(--accent)">--accent</li>
+            <li style="--swatch: var(--frame)">--frame</li>
+            <li style="--swatch: var(--trim)">--trim</li>
+            <li style="--swatch: var(--wood)">--wood</li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="small muted">Button · .button</h3>
+          <div class="row">
+            <button type="button" class="button">Button</button>
+            <a class="button strong" href="#nightTitle">Strong link</a>
+            <button type="button" class="button small">Small</button>
+          </div>
+        </section>
+        <section>
+          <h3 class="small muted">Tag · .tag</h3>
+          <div class="row">
+            <span class="tag sideProject"><img src="/src/images/sprout.svg" alt="" width="18" height="14" />side project</span>
+            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+            <span class="tag automotive"><img src="/src/images/car.svg" alt="" width="20" height="14" />automotive</span>
+          </div>
+        </section>
+        <section>
+          <h3 class="small muted">Panel · .panel</h3>
+          <div class="panel">
+            <h4 class="accent">panel title</h4>
+            <p class="muted">Parchment in a wooden frame, with a light inner trim.</p>
+          </div>
+        </section>
+        <section>
+          <h3 class="small muted">Card · .panel.card</h3>
+          <ul class="grid">
+            <li class="panel card">
+              <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+              <h4>Project title</h4>
+              <p class="muted">One or two sentences about the project.</p>
+              <p class="tech tiny accent">react · ts</p>
+              <a class="accent" href="#nightTitle">optional link</a>
+            </li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="small muted">Timeline · .panel.timeline</h3>
+          <ol class="panel timeline">
+            <li><span class="when">2022–now</span><span class="what">Role <span class="muted">@ Company</span></span></li>
+            <li><span class="when">2016–2022</span><span class="what">Role <span class="muted">@ Company</span></span></li>
+          </ol>
+        </section>
+        <section>
+          <h3 class="small muted">Sprites · src/images</h3>
+          <div class="row">
+            <img src="/src/images/mopsHead.svg" alt="" width="51" height="39" />
+            <img src="/src/images/flowerYellow.svg" alt="" width="20" height="28" />
+            <img src="/src/images/flowerPink.svg" alt="" width="20" height="28" />
+            <span class="icon sun"></span>
+            <span class="icon moon"></span>
+            <span class="star" style="position: static; --scale: 4"></span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

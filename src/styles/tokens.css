@@ -1,0 +1,86 @@
+/*
+ * Design tokens, level 1: raw values.
+ * Named by what they are, not where they are used. Components never read
+ * these directly; they use the semantic tokens from theme.css.
+ */
+@font-face {
+  font-family: 'Pixelify Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/pixelifySans.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/jetbrainsMono.woff2') format('woff2');
+}
+
+:root {
+  /* Day sky and meadow */
+  --colorSky500: #5aaee6;
+  --colorSky300: #a8dcf7;
+  --colorCloud: #ffffff;
+  --colorGrass400: #7bae52;
+  --colorGrass500: #5c8a3e;
+  --colorMeadow700: #477030;
+
+  /* Earth, wood and paper */
+  --colorWheat100: #f3e6cc;
+  --colorParchment50: #fff8ea;
+  --colorCream50: #fff4de;
+  --colorSand200: #ebd3a8;
+  --colorWood700: #6b4429;
+  --colorWood600: #7a4e2d;
+  --colorChestnut800: #5a3418;
+  --colorBark900: #3b2a1e;
+  --colorBark600: #66503f;
+  --colorInk900: #1f2a44;
+  --colorOutline: #2a211c;
+
+  /* Night */
+  --colorNightSky900: #14182a;
+  --colorNightSky700: #2b3152;
+  --colorNight900: #1e2236;
+  --colorNight800: #2c2f45;
+  --colorDusk600: #4a4466;
+  --colorDusk400: #6b73a6;
+  --colorMoonlight100: #ffe7b0;
+  --colorParchment300: #cdbea6;
+  --colorMeadow300: #8fc163;
+  --colorGrassNight600: #3f6b3a;
+  --colorGrassNight700: #2f5530;
+
+  /* Industry labels */
+  --colorGold400: #e8b83a;
+  --colorRust700: #a63d28;
+
+  /* Typography */
+  --fontPixel: 'Pixelify Sans', ui-monospace, monospace;
+  --fontMono: 'JetBrains Mono', ui-monospace, monospace;
+  --textXs: 0.8125rem; /* 13px */
+  --textSm: 0.875rem; /* 14px */
+  --textMd: 0.9375rem; /* 15px */
+  --textBase: 1rem;
+  --textLg: 1.0625rem; /* 17px */
+  --textXl: 1.25rem;
+  --text2xl: 1.875rem;
+  --textHero: clamp(2.75rem, 7vw, 4.75rem);
+
+  /* Spacing and sizes */
+  --space1: 0.25rem;
+  --space2: 0.5rem;
+  --space3: 0.75rem;
+  --space4: 1rem;
+  --space5: 1.25rem;
+  --space6: 1.5rem;
+  --space8: 2rem;
+  --space14: 3.5rem;
+  --space16: 4rem;
+  --pageWidth: 65rem;
+  --pageGutter: clamp(1.5rem, 5vw, 3rem); /* at least the width of the focus cursor */
+  --targetSize: 2.75rem; /* 44px, larger than WCAG 2.5.8 asks for */
+}

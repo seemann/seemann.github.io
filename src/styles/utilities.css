@@ -1,0 +1,61 @@
+/* Single-purpose classes. In the last layer, so they win over components. */
+.muted {
+  color: var(--textMuted);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.small {
+  font-size: var(--textSm);
+}
+
+.tiny {
+  font-size: var(--textXs);
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.visuallyHidden:not(:focus, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * Links and buttons: a pixel cursor in front plus a thick underline,
+ * like the selection in a game menu. In this last layer so components
+ * that remove underlines cannot hide it.
+ */
+:is(a, button):focus-visible {
+  position: relative;
+  outline: none;
+  text-decoration: underline 3px solid;
+  text-underline-offset: 5px;
+}
+
+:is(a, button):focus-visible::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--cursorLeft, -1.125rem);
+  width: 12px;
+  height: 20px;
+  margin-block-start: -10px;
+  background: var(--focus);
+  clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 8px 12px, 8px 16px, 4px 16px, 4px 20px, 0 20px);
+}
+
+/* Forced colors drop the cursor's background, so fall back to an outline. */
+@media (forced-colors: active) {
+  :is(a, button):focus-visible {
+    outline: 3px solid CanvasText;
+    outline-offset: 3px;
+  }
+}
