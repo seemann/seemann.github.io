@@ -83,5 +83,4 @@
   --pageWidth: 65rem;
   --pageGutter: clamp(1.25rem, 5vw, 3rem);
   --targetSize: 2.75rem; /* 44px, larger than WCAG 2.5.8 asks for */
-  --pixel: 3px; /* one step of the pixel corners */
 }
