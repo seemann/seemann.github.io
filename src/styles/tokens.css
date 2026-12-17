@@ -81,6 +81,6 @@
   --space14: 3.5rem;
   --space16: 4rem;
   --pageWidth: 65rem;
-  --pageGutter: clamp(1.25rem, 5vw, 3rem);
+  --pageGutter: clamp(1.5rem, 5vw, 3rem); /* at least the width of the focus cursor */
   --targetSize: 2.75rem; /* 44px, larger than WCAG 2.5.8 asks for */
 }

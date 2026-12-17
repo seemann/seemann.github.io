@@ -44,7 +44,7 @@
   content: '';
   position: absolute;
   top: 50%;
-  left: -1.125rem;
+  left: var(--cursorLeft, -1.125rem);
   width: 12px;
   height: 20px;
   margin-block-start: -10px;

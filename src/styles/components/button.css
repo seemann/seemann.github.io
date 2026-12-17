@@ -22,6 +22,7 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
+  --cursorLeft: -1.5rem; /* keeps the focus cursor clear of the frame */
 }
 
 .button:hover {

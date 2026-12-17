@@ -51,13 +51,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
+  gap: 1.75rem; /* room for the focus cursor, as below */
 }
 
 .nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
+  gap: var(--space6);
   padding: 0;
   list-style: none;
   font-size: var(--textMd);
@@ -160,7 +160,7 @@
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space4);
+  gap: var(--space4) var(--space8);
   padding: 0;
   list-style: none;
 }
@@ -191,6 +191,7 @@
 
   .nav ul {
     justify-content: space-between;
+    gap: 0;
   }
 
   .hero {
