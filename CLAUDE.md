@@ -19,6 +19,7 @@ Instructions for Claude when working in this repository.
 - **Clients:** name only the industry (e.g. automotive, finance, telco, energy),
   never client or brand names.
 - **Contact data:** never put the Accenture work email address on the site.
-- Keep the site accessible (semantic HTML, keyboard navigation, sufficient
-  contrast); accessibility is one of Manuel's core skills.
-- Communicate with Manuel in German; code, comments and commit messages in English.
+- **Accessibility:** meet WCAG 2.2 AA. Use semantic HTML, full keyboard
+  navigation with visible focus, and a contrast ratio of at least 4.5:1 for text.
+  Accessibility is one of Manuel's core skills, so the site must be exemplary here.
+- Write code, comments and commit messages in English.
