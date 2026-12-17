@@ -18,6 +18,14 @@
     cursor: pointer;
   }
 
+  /* Stacked under the text (up to the width where the hero wraps): the artwork
+     sits left of the scene's center, so shift the box by 5% to center the artwork. */
+  @media (max-width: 55.5rem) {
+    pixel-mops {
+      translate: 5%;
+    }
+  }
+
   pixel-mops svg,
   pixel-mops img {
     display: block;

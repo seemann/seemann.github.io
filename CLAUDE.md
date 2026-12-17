@@ -52,6 +52,8 @@ Instructions for Claude when working in this repository.
 - `404.html`: served by GitHub Pages for unknown paths, with a sleeping Mops.
 - `public/theme.js`: tiny blocking script in `<head>` of every page that applies
   the stored night mode choice before first paint. Shared file, no inline copies.
+- `public/robots.txt`, `public/sitemap.xml`: crawl hints. Only the start page is listed;
+  the legal pages are `noindex`. `index.html` has a canonical link and JSON-LD (`Person`).
 - `public/og.png`: social preview (1200×630), a screenshot of the day hero.
   Retake it by hand when the hero changes.
 - `src/fonts/`: self-hosted WOFF2, preloaded in `<head>`. Subset once with fonttools

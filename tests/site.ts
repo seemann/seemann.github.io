@@ -121,3 +121,32 @@ test('skip link moves focus to the main content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
+
+test('search engine files are consistent', async ({ page, request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toMatch(/^Sitemap: https:\/\/www\.manuelseemann\.de\/sitemap\.xml$/m);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const listed = [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  expect(listed).toEqual(['/']);
+
+  // The start page names itself as canonical and describes its owner as JSON-LD.
+  await page.goto('/');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://www.manuelseemann.de/');
+  const person = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '');
+  expect(person).toMatchObject({ '@type': 'Person', name: 'Manuel Seemann' });
+
+  // Pages that are not listed stay out of search results.
+  for (const path of ['/imprint.html', '/privacy.html']) {
+    await page.goto(path);
+    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+  }
+});
+
+test('Mops is centered on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const box = await page.locator('pixel-mops').boundingBox();
+  // The artwork (sunflower to crate) spans pixel 1 to 44 of the scene's 50 pixels.
+  const middle = box!.x + (box!.width * (1 + 44)) / 2 / 50;
+  expect(Math.abs(middle - 195)).toBeLessThan(3);
+});
