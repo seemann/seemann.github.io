@@ -265,11 +265,25 @@
   width: 100%;
 }
 
-/* 404: Mops stands on the footer grass, however tall the window is. */
+/* 404: the text starts at the top like on the other pages, Mops stands on the
+   footer grass at the bottom, however tall the window is. */
 .notFound main {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+}
+
+.notFound .hero {
+  flex: 1;
+  align-items: stretch;
+}
+
+.notFound .intro {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.notFound pixel-mops {
+  align-self: flex-end;
 }
 
 .footer {
