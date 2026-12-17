@@ -1,0 +1,12 @@
+/* <pixel-sprite>: a small pixel image drawn from a character grid. */
+/* Imported by Sprite.ts. Low layer so layout classes can override it. */
+@layer base {
+  pixel-sprite {
+    display: inline-block;
+    line-height: 0;
+  }
+
+  pixel-sprite svg {
+    shape-rendering: crispEdges;
+  }
+}

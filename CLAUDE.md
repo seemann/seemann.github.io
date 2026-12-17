@@ -62,6 +62,9 @@ Instructions for Claude when working in this repository.
 - `src/components/`: web components only where JS is needed, one class per
   file named like the class: `Sprite.ts` (`<pixel-sprite>`), `Mops.ts`
   (`<pixel-mops>`), `Theme.ts` (`<pixel-theme>`).
+  Each has its CSS next to it (`Mops.css`), imported by the TS file and
+  wrapped in `@layer components` itself. Vite still bundles all CSS into one
+  file linked in `<head>`.
 - `src/sprites/`: pixel art as character grids plus palettes; `render.ts`
   turns them into SVG paths. Register a sprite in `index.ts` to use it as
   `<pixel-sprite name="...">` (sprite names in camelCase).

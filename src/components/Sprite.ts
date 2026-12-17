@@ -1,3 +1,4 @@
+import './Sprite.css';
 import { sprites, type SpriteName } from '../sprites';
 import { spriteSvg } from '../sprites/render';
 

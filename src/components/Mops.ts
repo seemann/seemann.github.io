@@ -1,3 +1,4 @@
+import './Mops.css';
 import { crate, mops, mopsFrames, sunflower, type MopsFrame } from '../sprites/data';
 import { spritePaths } from '../sprites/render';
 
