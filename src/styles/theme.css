@@ -12,30 +12,30 @@
 
 :root,
 [data-theme] {
-  --bg: light-dark(var(--color-wheat-100), var(--color-night-900));
-  --text: light-dark(var(--color-bark-900), var(--color-wheat-100));
-  --text-muted: light-dark(var(--color-bark-600), var(--color-parchment-300));
+  --bg: light-dark(var(--colorWheat100), var(--colorNight900));
+  --text: light-dark(var(--colorBark900), var(--colorWheat100));
+  --textMuted: light-dark(var(--colorBark600), var(--colorParchment300));
   /* accent text is darker by day to keep 4.5:1 on the light ground */
-  --accent: light-dark(var(--color-meadow-700), var(--color-meadow-300));
+  --accent: light-dark(var(--colorMeadow700), var(--colorMeadow300));
 
-  --sky-top: light-dark(var(--color-sky-500), var(--color-night-sky-900));
-  --sky-bottom: light-dark(var(--color-sky-300), var(--color-night-sky-700));
-  --cloud: light-dark(var(--color-cloud), transparent);
-  --star: light-dark(transparent, var(--color-moonlight-100));
-  --grass-top: light-dark(var(--color-grass-400), var(--color-grass-night-600));
-  --grass-bottom: light-dark(var(--color-grass-500), var(--color-grass-night-700));
+  --skyTop: light-dark(var(--colorSky500), var(--colorNightSky900));
+  --skyBottom: light-dark(var(--colorSky300), var(--colorNightSky700));
+  --cloud: light-dark(var(--colorCloud), transparent);
+  --star: light-dark(transparent, var(--colorMoonlight100));
+  --grassTop: light-dark(var(--colorGrass400), var(--colorGrassNight600));
+  --grassBottom: light-dark(var(--colorGrass500), var(--colorGrassNight700));
 
-  --hero-name: light-dark(var(--color-chestnut-800), var(--color-moonlight-100));
-  --hero-shadow: light-dark(var(--color-parchment-50), var(--color-wood-600));
-  --hero-text: light-dark(var(--color-ink-900), var(--color-wheat-100));
+  --heroName: light-dark(var(--colorChestnut800), var(--colorMoonlight100));
+  --heroShadow: light-dark(var(--colorParchment50), var(--colorWood600));
+  --heroText: light-dark(var(--colorInk900), var(--colorWheat100));
 
-  --surface: light-dark(var(--color-parchment-50), var(--color-night-800));
-  --frame: light-dark(var(--color-wood-700), var(--color-dusk-400));
-  --trim: light-dark(var(--color-sand-200), var(--color-dusk-600));
-  --wood: light-dark(var(--color-wood-700), var(--color-wood-600));
-  --on-wood: var(--color-cream-50);
-  --icon-sun: var(--color-wood-700);
-  --outline: var(--color-outline);
+  --surface: light-dark(var(--colorParchment50), var(--colorNight800));
+  --frame: light-dark(var(--colorWood700), var(--colorDusk400));
+  --trim: light-dark(var(--colorSand200), var(--colorDusk600));
+  --wood: light-dark(var(--colorWood700), var(--colorWood600));
+  --onWood: var(--colorCream50);
+  --iconSun: var(--colorWood700);
+  --outline: var(--colorOutline);
 }
 
 [data-theme='day'] {

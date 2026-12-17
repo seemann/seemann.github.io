@@ -1,4 +1,4 @@
-/* Industry label with a pixel icon. One modifier per industry. */
+/* Industry label with a pixel icon. One extra class per industry. */
 .tag {
   align-self: flex-start;
   display: inline-flex;
@@ -6,24 +6,24 @@
   gap: 0.375rem;
   padding: 3px 10px 3px 6px;
   border: 2px solid var(--outline);
-  background: var(--tag-bg);
-  color: var(--tag-fg);
-  font-size: var(--text-xs);
+  background: var(--tagBg);
+  color: var(--tagFg);
+  font-size: var(--textXs);
   font-weight: 700;
   line-height: 1.6;
 }
 
-.tag--finance {
-  --tag-bg: var(--color-gold-400);
-  --tag-fg: var(--color-bark-900);
+.finance {
+  --tagBg: var(--colorGold400);
+  --tagFg: var(--colorBark900);
 }
 
-.tag--automotive {
-  --tag-bg: var(--color-rust-700);
-  --tag-fg: var(--color-cream-50);
+.automotive {
+  --tagBg: var(--colorRust700);
+  --tagFg: var(--colorCream50);
 }
 
-.tag--side-project {
-  --tag-bg: var(--color-meadow-700);
-  --tag-fg: var(--color-cream-50);
+.sideProject {
+  --tagBg: var(--colorMeadow700);
+  --tagFg: var(--colorCream50);
 }

@@ -14,54 +14,51 @@
         grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
       }
 
-      .guide__theme {
+      .mode {
         display: flex;
         flex-direction: column;
-        gap: var(--space-8);
-        padding: var(--space-8) var(--page-gutter);
+        gap: var(--space8);
+        padding: var(--space8) var(--pageGutter);
         background: var(--bg);
         color: var(--text);
       }
 
-      .guide__theme > section > h3 {
-        margin-block-end: var(--space-3);
-        font-size: var(--text-sm);
-        color: var(--text-muted);
+      .mode h3 {
+        margin-block-end: var(--space3);
       }
 
-      .guide__row {
+      .row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: var(--space-4);
+        gap: var(--space4);
       }
 
-      .guide__swatches {
+      .swatches {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-        gap: var(--space-2);
+        gap: var(--space2);
         padding: 0;
         list-style: none;
-        font-size: var(--text-xs);
       }
 
-      .guide__swatches li::before {
+      .swatches li::before {
         content: '';
         display: block;
         height: 2.5rem;
-        border: 2px solid var(--outline);
+        border: 2px solid var(--frame);
         background: var(--swatch);
       }
     </style>
   </head>
   <body>
     <header class="sky">
-      <div class="container hero" style="padding-block: var(--space-8) var(--space-6)">
-        <div class="hero__text" style="margin: 0">
-          <p class="hero__greeting">manuelseemann.de</p>
-          <h1 class="hero__name">Components</h1>
-          <p class="hero__lead">The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move.</p>
-          <p class="hero__more"><a href="/">Back to the site</a></p>
+      <div class="container hero" style="padding-block: var(--space8) var(--space6)">
+        <div class="intro" style="margin: 0">
+          <p class="greeting">manuelseemann.de</p>
+          <h1>Components</h1>
+          <p class="lead">The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move.</p>
+          <p><a href="/">Back to the site</a></p>
         </div>
       </div>
       <div class="grass"></div>
@@ -69,15 +66,15 @@
 
     <main class="guide">
       <!-- The same block twice: data-theme switches every semantic token below it. -->
-      <div class="guide__theme" data-theme="day" role="region" aria-labelledby="day-title">
-        <h2 id="day-title">Day</h2>
+      <div class="mode" data-theme="day" role="region" aria-labelledby="dayTitle">
+        <h2 id="dayTitle">Day</h2>
         <section>
-          <h3>Semantic colors</h3>
-          <ul class="guide__swatches">
+          <h3 class="small muted">Semantic colors</h3>
+          <ul class="swatches tiny">
             <li style="--swatch: var(--bg)">--bg</li>
             <li style="--swatch: var(--surface)">--surface</li>
             <li style="--swatch: var(--text)">--text</li>
-            <li style="--swatch: var(--text-muted)">--text-muted</li>
+            <li style="--swatch: var(--textMuted)">--textMuted</li>
             <li style="--swatch: var(--accent)">--accent</li>
             <li style="--swatch: var(--frame)">--frame</li>
             <li style="--swatch: var(--trim)">--trim</li>
@@ -85,67 +82,67 @@
           </ul>
         </section>
         <section>
-          <h3>Button · .btn</h3>
-          <div class="guide__row">
-            <button type="button" class="btn pixel-corners">Button</button>
-            <a class="btn btn--strong pixel-corners" href="#day-title">Strong link</a>
-            <button type="button" class="btn btn--small pixel-corners">Small</button>
+          <h3 class="small muted">Button · .button</h3>
+          <div class="row">
+            <button type="button" class="button pixel">Button</button>
+            <a class="button strong pixel" href="#dayTitle">Strong link</a>
+            <button type="button" class="button small pixel">Small</button>
           </div>
         </section>
         <section>
-          <h3>Tag · .tag</h3>
-          <div class="guide__row">
-            <span class="tag tag--side-project"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
-            <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
-            <span class="tag tag--automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
+          <h3 class="small muted">Tag · .tag</h3>
+          <div class="row">
+            <span class="tag sideProject"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
+            <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <span class="tag automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
           </div>
         </section>
         <section>
-          <h3>Panel · .panel</h3>
-          <div class="panel pixel-corners">
-            <h4 class="panel__title">panel title</h4>
-            <p class="panel__text">Parchment in a wooden frame, with a light inner trim.</p>
+          <h3 class="small muted">Panel · .panel</h3>
+          <div class="panel pixel">
+            <h4 class="accent">panel title</h4>
+            <p class="muted">Parchment in a wooden frame, with a light inner trim.</p>
           </div>
         </section>
         <section>
-          <h3>Card · .panel.card</h3>
+          <h3 class="small muted">Card · .panel.card</h3>
           <ul class="grid">
-            <li class="panel card pixel-corners">
-              <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <li class="panel card pixel">
+              <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
               <h4>Project title</h4>
-              <p class="card__text">One or two sentences about the project.</p>
-              <p class="card__tech">react · ts</p>
-              <a class="card__link" href="#day-title">optional link</a>
+              <p class="muted">One or two sentences about the project.</p>
+              <p class="tech tiny accent">react · ts</p>
+              <a class="accent" href="#dayTitle">optional link</a>
             </li>
           </ul>
         </section>
         <section>
-          <h3>Timeline · .panel.timeline</h3>
-          <ol class="panel timeline pixel-corners">
-            <li class="timeline__item"><span class="timeline__when">2022–now</span><span class="timeline__what">Role <span class="timeline__where">@ Company</span></span></li>
-            <li class="timeline__item"><span class="timeline__when">2016–2022</span><span class="timeline__what">Role <span class="timeline__where">@ Company</span></span></li>
+          <h3 class="small muted">Timeline · .panel.timeline</h3>
+          <ol class="panel timeline pixel">
+            <li><span class="when">2022–now</span><span class="what">Role <span class="muted">@ Company</span></span></li>
+            <li><span class="when">2016–2022</span><span class="what">Role <span class="muted">@ Company</span></span></li>
           </ol>
         </section>
         <section>
-          <h3>Sprites · &lt;pixel-sprite&gt;</h3>
-          <div class="guide__row">
-            <pixel-sprite name="mops-head" scale="3"></pixel-sprite>
-            <pixel-sprite name="flower-yellow" scale="4"></pixel-sprite>
-            <pixel-sprite name="flower-pink" scale="4"></pixel-sprite>
-            <pixel-sprite name="icon-sun" scale="3" style="color: var(--icon-sun)"></pixel-sprite>
-            <pixel-sprite name="icon-moon" scale="3"></pixel-sprite>
+          <h3 class="small muted">Sprites · &lt;pixel-sprite&gt;</h3>
+          <div class="row">
+            <pixel-sprite name="mopsHead" scale="3"></pixel-sprite>
+            <pixel-sprite name="flowerYellow" scale="4"></pixel-sprite>
+            <pixel-sprite name="flowerPink" scale="4"></pixel-sprite>
+            <pixel-sprite name="iconSun" scale="3" class="sun"></pixel-sprite>
+            <pixel-sprite name="iconMoon" scale="3"></pixel-sprite>
           </div>
         </section>
       </div>
-      <div class="guide__theme" data-theme="night" role="region" aria-labelledby="night-title">
-        <h2 id="night-title">Night</h2>
+      <div class="mode" data-theme="night" role="region" aria-labelledby="nightTitle">
+        <h2 id="nightTitle">Night</h2>
         <section>
-          <h3>Semantic colors</h3>
-          <ul class="guide__swatches">
+          <h3 class="small muted">Semantic colors</h3>
+          <ul class="swatches tiny">
             <li style="--swatch: var(--bg)">--bg</li>
             <li style="--swatch: var(--surface)">--surface</li>
             <li style="--swatch: var(--text)">--text</li>
-            <li style="--swatch: var(--text-muted)">--text-muted</li>
+            <li style="--swatch: var(--textMuted)">--textMuted</li>
             <li style="--swatch: var(--accent)">--accent</li>
             <li style="--swatch: var(--frame)">--frame</li>
             <li style="--swatch: var(--trim)">--trim</li>
@@ -153,55 +150,55 @@
           </ul>
         </section>
         <section>
-          <h3>Button · .btn</h3>
-          <div class="guide__row">
-            <button type="button" class="btn pixel-corners">Button</button>
-            <a class="btn btn--strong pixel-corners" href="#night-title">Strong link</a>
-            <button type="button" class="btn btn--small pixel-corners">Small</button>
+          <h3 class="small muted">Button · .button</h3>
+          <div class="row">
+            <button type="button" class="button pixel">Button</button>
+            <a class="button strong pixel" href="#nightTitle">Strong link</a>
+            <button type="button" class="button small pixel">Small</button>
           </div>
         </section>
         <section>
-          <h3>Tag · .tag</h3>
-          <div class="guide__row">
-            <span class="tag tag--side-project"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
-            <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
-            <span class="tag tag--automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
+          <h3 class="small muted">Tag · .tag</h3>
+          <div class="row">
+            <span class="tag sideProject"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
+            <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <span class="tag automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
           </div>
         </section>
         <section>
-          <h3>Panel · .panel</h3>
-          <div class="panel pixel-corners">
-            <h4 class="panel__title">panel title</h4>
-            <p class="panel__text">Parchment in a wooden frame, with a light inner trim.</p>
+          <h3 class="small muted">Panel · .panel</h3>
+          <div class="panel pixel">
+            <h4 class="accent">panel title</h4>
+            <p class="muted">Parchment in a wooden frame, with a light inner trim.</p>
           </div>
         </section>
         <section>
-          <h3>Card · .panel.card</h3>
+          <h3 class="small muted">Card · .panel.card</h3>
           <ul class="grid">
-            <li class="panel card pixel-corners">
-              <span class="tag tag--finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <li class="panel card pixel">
+              <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
               <h4>Project title</h4>
-              <p class="card__text">One or two sentences about the project.</p>
-              <p class="card__tech">react · ts</p>
-              <a class="card__link" href="#night-title">optional link</a>
+              <p class="muted">One or two sentences about the project.</p>
+              <p class="tech tiny accent">react · ts</p>
+              <a class="accent" href="#nightTitle">optional link</a>
             </li>
           </ul>
         </section>
         <section>
-          <h3>Timeline · .panel.timeline</h3>
-          <ol class="panel timeline pixel-corners">
-            <li class="timeline__item"><span class="timeline__when">2022–now</span><span class="timeline__what">Role <span class="timeline__where">@ Company</span></span></li>
-            <li class="timeline__item"><span class="timeline__when">2016–2022</span><span class="timeline__what">Role <span class="timeline__where">@ Company</span></span></li>
+          <h3 class="small muted">Timeline · .panel.timeline</h3>
+          <ol class="panel timeline pixel">
+            <li><span class="when">2022–now</span><span class="what">Role <span class="muted">@ Company</span></span></li>
+            <li><span class="when">2016–2022</span><span class="what">Role <span class="muted">@ Company</span></span></li>
           </ol>
         </section>
         <section>
-          <h3>Sprites · &lt;pixel-sprite&gt;</h3>
-          <div class="guide__row">
-            <pixel-sprite name="mops-head" scale="3"></pixel-sprite>
-            <pixel-sprite name="flower-yellow" scale="4"></pixel-sprite>
-            <pixel-sprite name="flower-pink" scale="4"></pixel-sprite>
-            <pixel-sprite name="icon-sun" scale="3" style="color: var(--icon-sun)"></pixel-sprite>
-            <pixel-sprite name="icon-moon" scale="3"></pixel-sprite>
+          <h3 class="small muted">Sprites · &lt;pixel-sprite&gt;</h3>
+          <div class="row">
+            <pixel-sprite name="mopsHead" scale="3"></pixel-sprite>
+            <pixel-sprite name="flowerYellow" scale="4"></pixel-sprite>
+            <pixel-sprite name="flowerPink" scale="4"></pixel-sprite>
+            <pixel-sprite name="iconSun" scale="3" class="sun"></pixel-sprite>
+            <pixel-sprite name="iconMoon" scale="3"></pixel-sprite>
           </div>
         </section>
       </div>

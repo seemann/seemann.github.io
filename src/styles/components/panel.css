@@ -1,17 +1,13 @@
 /* Parchment panel in a wooden frame with a light inner trim. */
 .panel {
-  padding: var(--space-6) 1.625rem;
+  padding: var(--space6) 1.625rem;
   border: 4px solid var(--frame);
   background: var(--surface);
   box-shadow: inset 0 0 0 4px var(--trim);
+  font-size: var(--textMd);
 }
 
-.panel__title {
-  margin-block-end: var(--space-2);
-  color: var(--accent);
-}
-
-.panel__text {
-  font-size: var(--text-md);
-  color: var(--text-muted);
+.panel h3,
+.panel h4 {
+  margin-block-end: var(--space2);
 }

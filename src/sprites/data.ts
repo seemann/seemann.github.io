@@ -7,7 +7,7 @@ export interface Sprite {
 }
 
 /** Colors of Mops, the crate and the sunflower. */
-const SCENE: Record<string, string> = {
+const scenePalette: Record<string, string> = {
   'O': '#2A211C',
   'B': '#7E6957',
   'L': '#94806C',
@@ -35,11 +35,11 @@ const SCENE: Record<string, string> = {
   'K': '#DCCDB6'
 };
 
-export const MOPS_FRAMES = ['sit', 'blink', 'loaf', 'drowsy', 'sleep', 'stretch'] as const;
-export type MopsFrame = (typeof MOPS_FRAMES)[number];
+export const mopsFrames = ['sit', 'blink', 'loaf', 'drowsy', 'sleep', 'stretch'] as const;
+export type MopsFrame = (typeof mopsFrames)[number];
 
-export const MOPS: Record<MopsFrame, Sprite> = {
-  sit: { palette: SCENE, rows: [
+export const mops: Record<MopsFrame, Sprite> = {
+  sit: { palette: scenePalette, rows: [
     '..O...........O........',
     '.OBO.........OBO.......',
     '.OPBO.......OBPO.......',
@@ -62,7 +62,7 @@ export const MOPS: Record<MopsFrame, Sprite> = {
     '..OWWWOBDBBDBBDBBBBOO..',
     '...OOOOOOOOOOOOOOOOO...',
   ] },
-  blink: { palette: SCENE, rows: [
+  blink: { palette: scenePalette, rows: [
     '..O...........O........',
     '.OBO.........OBO.......',
     '.OPBO.......OBPO.......',
@@ -85,7 +85,7 @@ export const MOPS: Record<MopsFrame, Sprite> = {
     '..OWWWOBDBBDBBDBBBBOO..',
     '...OOOOOOOOOOOOOOOOO...',
   ] },
-  loaf: { palette: SCENE, rows: [
+  loaf: { palette: scenePalette, rows: [
     '............................',
     '............................',
     '..O...........OOOOOOOO......',
@@ -103,7 +103,7 @@ export const MOPS: Record<MopsFrame, Sprite> = {
     '..OOOOOOOOOOOOBBDBBDBBSO....',
     '...OOOOOOOOOOOOOOOOOOOO.....',
   ] },
-  drowsy: { palette: SCENE, rows: [
+  drowsy: { palette: scenePalette, rows: [
     '............................',
     '............................',
     '..O...........OOOOOOOO......',
@@ -121,7 +121,7 @@ export const MOPS: Record<MopsFrame, Sprite> = {
     '..OOOOOOOOOOOOBBDBBDBBSO....',
     '...OOOOOOOOOOOOOOOOOOOO.....',
   ] },
-  sleep: { palette: SCENE, rows: [
+  sleep: { palette: scenePalette, rows: [
     '............................',
     '............................',
     '..............OOOOOOOO......',
@@ -139,7 +139,7 @@ export const MOPS: Record<MopsFrame, Sprite> = {
     '..OBBBWWWWWBBBOBDBBDBBSO....',
     '...OOOOOOOOOOOOOOOOOOOO.....',
   ] },
-  stretch: { palette: SCENE, rows: [
+  stretch: { palette: scenePalette, rows: [
     '.............................OO...',
     '............................ODO...',
     '............................OBO...',
@@ -162,7 +162,7 @@ export const MOPS: Record<MopsFrame, Sprite> = {
   ] },
 };
 
-export const CRATE: Sprite = { palette: SCENE, rows: [
+export const crate: Sprite = { palette: scenePalette, rows: [
     'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO',
     'OJJJJJJJJJJJJJJJJJJJJJJJJJJJJO',
     'ONNNNNNNNNNNNNNNNNNNNNNNNNNNNO',
@@ -176,7 +176,7 @@ export const CRATE: Sprite = { palette: SCENE, rows: [
     'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO',
   ] };
 
-export const SUNFLOWER: Sprite = { palette: SCENE, rows: [
+export const sunflower: Sprite = { palette: scenePalette, rows: [
     '....AAAA....',
     '..AAFFFFAA..',
     '.AFFHFFHFFA.',
@@ -207,7 +207,7 @@ export const SUNFLOWER: Sprite = { palette: SCENE, rows: [
     '.....XUX....',
   ] };
 
-export const MOPS_HEAD: Sprite = { palette: SCENE, rows: [
+export const mopsHead: Sprite = { palette: scenePalette, rows: [
     '..O...........O..',
     '.OBO.........OBO.',
     '.OPBO.......OBPO.',
@@ -223,7 +223,7 @@ export const MOPS_HEAD: Sprite = { palette: SCENE, rows: [
     '...OOOOOOOOOOO...',
   ] };
 
-const ICONS: Record<string, string> = {
+const iconPalette: Record<string, string> = {
   'O': '#2A211C',
   'Y': '#F6D365',
   'Z': '#C98A1B',
@@ -234,7 +234,7 @@ const ICONS: Record<string, string> = {
   'U': '#6FA34A'
 };
 
-export const COIN: Sprite = { palette: ICONS, rows: [
+export const coin: Sprite = { palette: iconPalette, rows: [
     '..OOOO..',
     '.OYYYYO.',
     'OYYZYYZO',
@@ -245,7 +245,7 @@ export const COIN: Sprite = { palette: ICONS, rows: [
     '..OOOO..',
   ] };
 
-export const CAR: Sprite = { palette: ICONS, rows: [
+export const car: Sprite = { palette: iconPalette, rows: [
     '..OOOOOO..',
     '.OBBORBBO.',
     'ORRRRRRRRO',
@@ -255,7 +255,7 @@ export const CAR: Sprite = { palette: ICONS, rows: [
     '..O....O..',
   ] };
 
-export const SPROUT: Sprite = { palette: ICONS, rows: [
+export const sprout: Sprite = { palette: iconPalette, rows: [
     '.OO...OO.',
     'OVVO.OUVO',
     'OUVVOVVUO',
@@ -266,24 +266,24 @@ export const SPROUT: Sprite = { palette: ICONS, rows: [
   ] };
 
 /** Single-color sprites. They take the CSS text color, so a theme can recolor them. */
-const MONO: Record<string, string> = { O: 'currentColor' };
+const monoPalette: Record<string, string> = { O: 'currentColor' };
 
-export const CLOUD: Sprite = { palette: MONO, rows: ['...OOOO.....', '.OOOOOOOO...', 'OOOOOOOOOOOO'] };
-export const STAR: Sprite = { palette: MONO, rows: ['.O.', 'OOO', '.O.'] };
-export const SPARK: Sprite = { palette: MONO, rows: ['O'] };
-export const MOON: Sprite = {
-  palette: MONO,
+export const cloud: Sprite = { palette: monoPalette, rows: ['...OOOO.....', '.OOOOOOOO...', 'OOOOOOOOOOOO'] };
+export const star: Sprite = { palette: monoPalette, rows: ['.O.', 'OOO', '.O.'] };
+export const spark: Sprite = { palette: monoPalette, rows: ['O'] };
+export const moon: Sprite = {
+  palette: monoPalette,
   rows: ['..OOOO..', '.OOO....', 'OOO.....', 'OOO.....', 'OOO.....', 'OOO.....', '.OOO....', '..OOOO..'],
 };
-export const ICON_SUN: Sprite = {
-  palette: MONO,
+export const iconSun: Sprite = {
+  palette: monoPalette,
   rows: ['...O...', '.O...O.', '..OOO..', 'O.OOO.O', '..OOO..', '.O...O.', '...O...'],
 };
-export const ICON_MOON: Sprite = {
-  palette: MONO,
+export const iconMoon: Sprite = {
+  palette: monoPalette,
   rows: ['..OOO..', '.OO....', 'OO.....', 'OO.....', 'OO.....', '.OO....', '..OOO..'],
 };
 
-const FLOWER_ROWS = ['..P..', '.PCP.', '..P..', '..U..', '.UU..', '..UU.', '..U..'];
-export const FLOWER_YELLOW: Sprite = { palette: { P: '#F2B544', C: '#FFF4DE', U: '#4E7D34' }, rows: FLOWER_ROWS };
-export const FLOWER_PINK: Sprite = { palette: { P: '#E8A6AC', C: '#FFF4DE', U: '#4E7D34' }, rows: FLOWER_ROWS };
+const flowerRows = ['..P..', '.PCP.', '..P..', '..U..', '.UU..', '..UU.', '..U..'];
+export const flowerYellow: Sprite = { palette: { P: '#F2B544', C: '#FFF4DE', U: '#4E7D34' }, rows: flowerRows };
+export const flowerPink: Sprite = { palette: { P: '#E8A6AC', C: '#FFF4DE', U: '#4E7D34' }, rows: flowerRows };

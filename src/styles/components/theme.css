@@ -1,0 +1,13 @@
+/* <pixel-theme>: only shown once its script runs, as it needs JavaScript. */
+pixel-theme:not(:defined) {
+  display: none;
+}
+
+.sun {
+  color: var(--iconSun);
+}
+
+[aria-pressed='true'] .sun,
+[aria-pressed='false'] .moon {
+  display: none;
+}

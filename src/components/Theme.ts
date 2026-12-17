@@ -1,12 +1,12 @@
 /**
- * <theme-toggle> wraps a <button>. Switches between day and night by setting
+ * <pixel-theme> wraps a <button>. Switches between day and night by setting
  * data-theme on <html> and remembers the choice. Without a stored choice the
  * page follows the system setting (see theme.css).
  */
-const KEY = 'theme';
+const storageKey = 'theme';
 const systemNight = matchMedia('(prefers-color-scheme: dark)');
 
-export class ThemeToggle extends HTMLElement {
+export class Theme extends HTMLElement {
   #button!: HTMLButtonElement;
   #state!: HTMLElement;
 
@@ -32,7 +32,7 @@ export class ThemeToggle extends HTMLElement {
     const theme = this.#isNight() ? 'day' : 'night';
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem(KEY, theme);
+      localStorage.setItem(storageKey, theme);
     } catch {
       // Storage can be blocked; the toggle still works for this visit.
     }
@@ -46,4 +46,4 @@ export class ThemeToggle extends HTMLElement {
   };
 }
 
-customElements.define('theme-toggle', ThemeToggle);
+customElements.define('pixel-theme', Theme);

@@ -1,15 +1,15 @@
 /* Page regions: sky with intro, grass strips, content column. */
 .container {
-  max-width: var(--page-width);
+  max-width: var(--pageWidth);
   margin-inline: auto;
-  padding-inline: var(--page-gutter);
+  padding-inline: var(--pageGutter);
 }
 
 .sky {
   position: relative;
   overflow: hidden;
-  padding-block-start: var(--space-6);
-  background: linear-gradient(var(--sky-top), var(--sky-bottom) 300px);
+  padding-block-start: var(--space6);
+  background: linear-gradient(var(--skyTop), var(--skyBottom) 300px);
 }
 
 /* Content paints above the decoration. */
@@ -17,17 +17,69 @@
   position: relative;
 }
 
-.sky__deco {
+.deco {
   position: absolute;
-  line-height: 0;
 }
 
-.sky__deco--cloud {
+.cloud {
   color: var(--cloud);
 }
 
-.sky__deco--star {
+.star {
   color: var(--star);
+}
+
+.deco.moon {
+  top: 96px;
+  right: 14%;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space3) var(--space6);
+}
+
+.logo {
+  display: block;
+  line-height: 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--textMd);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--targetSize);
+  padding: 0 0.625rem;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: var(--space2);
+  left: var(--space2);
 }
 
 .hero {
@@ -35,54 +87,34 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-6) 2.5rem;
+  gap: var(--space6) 2.5rem;
   padding-block-start: 5.5rem;
 }
 
-.hero__text {
+.intro {
   flex: 999 1 28.75rem;
   min-width: 0;
   max-width: 48.75rem;
   margin-block-end: 2.25rem;
+  color: var(--heroText);
 }
 
-.hero__greeting {
-  margin-block-end: var(--space-3);
+.greeting {
+  margin-block-end: var(--space3);
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--hero-name);
+  color: var(--heroName);
 }
 
-.hero__name {
-  font-family: var(--font-pixel);
-  font-size: var(--text-hero);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--hero-name);
-  text-shadow: 4px 4px 0 var(--hero-shadow);
-}
-
-.hero__lead {
-  margin-block-start: 1.75rem;
-  font-size: var(--text-xl);
+.lead {
+  margin-block: 1.75rem var(--space4);
+  font-size: var(--textXl);
   line-height: 1.6;
-  color: var(--hero-text);
-}
-
-.hero__more {
-  margin-block-start: var(--space-4);
-  color: var(--hero-text);
-}
-
-.hero__cat {
-  flex: 0 0 auto;
-  max-width: 100%;
-  margin: 0 auto -6px;
 }
 
 .grass {
   height: 36px;
-  background: linear-gradient(var(--grass-top) 0 10px, var(--grass-bottom) 10px 16px, var(--soil, var(--bg)) 16px);
+  background: linear-gradient(var(--grassTop) 0 10px, var(--grassBottom) 10px 16px, var(--soil, var(--bg)) 16px);
 }
 
 /* Pixel tufts sticking up out of the grass. */
@@ -91,68 +123,85 @@
   display: block;
   height: 8px;
   margin-block-start: -8px;
-  background: repeating-linear-gradient(90deg, transparent 0 20px, var(--grass-top) 20px 24px, transparent 24px 36px, var(--grass-top) 36px 44px, transparent 44px 64px);
+  background: repeating-linear-gradient(90deg, transparent 0 20px, var(--grassTop) 20px 24px, transparent 24px 36px, var(--grassTop) 36px 44px, transparent 44px 64px);
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-14);
-  padding-block-start: var(--space-6);
+  gap: var(--space14);
+  padding-block-start: var(--space6);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min, 16.25rem), 100%), 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--gridMin, 16.25rem), 100%), 1fr));
+  gap: var(--space5);
   padding: 0;
   list-style: none;
 }
 
-.stack-note {
-  margin-block-start: var(--space-5);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+.note {
+  margin-block-start: var(--space5);
 }
 
 .contact {
-  padding-block-end: var(--space-16);
+  padding-block-end: var(--space16);
 }
 
 .contact h2 {
-  margin-block-end: var(--space-3);
+  margin-block-end: var(--space3);
 }
 
 .contact p {
   margin-block-end: 1.375rem;
-  color: var(--text-muted);
 }
 
-.button-row {
+.buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space4);
   padding: 0;
   list-style: none;
 }
 
+.footer {
+  background: var(--wood);
+  color: var(--onWood);
+}
+
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space3);
+  padding-block: var(--space1) 1.75rem;
+}
+
+/* Mobile: logo and night mode share a row, navigation goes full width below. */
 @media (max-width: 40rem) {
+  .tools {
+    display: contents;
+  }
+
+  .nav {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .nav ul {
+    justify-content: space-between;
+  }
+
   .hero {
     padding-block-start: 3rem;
   }
 
-  .sky__deco--wide {
+  .wide {
     display: none;
   }
-}
 
-.sky__deco--moon {
-  top: 96px;
-  right: 14%;
-}
-
-@media (max-width: 40rem) {
-  .sky__deco--moon {
+  .deco.moon {
     top: 200px;
     right: 10%;
   }

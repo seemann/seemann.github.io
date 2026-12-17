@@ -1,30 +1,27 @@
 /* Career list: period on the left, role and place on the right. Builds on .panel. */
 .timeline {
-  padding: var(--space-5) 1.75rem;
+  padding: var(--space5) 1.75rem;
   list-style: none;
+  font-size: var(--textBase);
 }
 
-.timeline__item {
+.timeline li {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-6);
-  padding-block: var(--space-2);
+  gap: 0 var(--space6);
+  padding-block: var(--space2);
   border-bottom: 2px dashed var(--trim);
 }
 
-.timeline__item:last-child {
+.timeline li:last-child {
   border-bottom: 0;
 }
 
-.timeline__when {
+.when {
   flex: 0 0 8.125rem;
   color: var(--accent);
 }
 
-.timeline__what {
+.what {
   flex: 1 1 18.75rem;
-}
-
-.timeline__where {
-  color: var(--text-muted);
 }

@@ -1,0 +1,29 @@
+/* Single-purpose classes. In the last layer, so they win over components. */
+.muted {
+  color: var(--textMuted);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.small {
+  font-size: var(--textSm);
+}
+
+.tiny {
+  font-size: var(--textXs);
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.visuallyHidden:not(:focus, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

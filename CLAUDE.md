@@ -33,23 +33,36 @@ Instructions for Claude when working in this repository.
 - `.github/workflows/deploy.yml` builds and tests every PR and deploys `dist/`
   to GitHub Pages on push to `master`.
 
+## Naming
+
+- camelCase everywhere: files, CSS classes, custom properties (`--colorMeadow700`,
+  `--textMuted`), ids, sprite names, TS constants. Class files in PascalCase.
+- No `-`, `_` or `.` to join words. CSS stays simple and flat: no BEM.
+- Exceptions only where the platform or a tool requires them: custom element
+  tags (`pixel-` prefix), `data-*`/`aria-*` attributes, `<meta name>` values,
+  file extensions, `vite.config.ts`, `playwright.config.ts`, `package-lock.json`.
+
 ## Structure
 
 - `index.html`: all content as semantic HTML. The page must stay readable
   without JavaScript; JS only adds extras (night mode toggle, Mops animation,
   pixel sprites).
 - `components.html`: mini style guide showing every component by day and night.
-- `src/styles/`: cascade layers `tokens, theme, base, layout, components`
+- `src/styles/`: cascade layers `tokens, theme, base, layout, components, utilities`
   (order set in `main.css`).
-  - `tokens.css`: raw values (`--color-meadow-700`, spacing, fonts).
+  - `tokens.css`: raw values (`--colorMeadow700`, spacing, fonts).
   - `theme.css`: semantic tokens (`--accent`, `--frame`, `--surface`, ...) via
     `light-dark()`. Day/night follows the system; `data-theme="day|night"` on
     any element overrides it. Components use only semantic tokens.
-  - `components/*.css`: one file per component, BEM-style classes on plain HTML
-    (`.btn`, `.panel`, `.card`, `.tag`, `.timeline`, ...).
-- `src/components/`: web components only where JS is needed:
-  `<pixel-sprite>`, `<mops-cat>`, `<theme-toggle>`.
+  - `components/*.css`: one file per component, flat class names on plain
+    HTML (`.button`, `.panel`, `.card`, `.tag`, `.timeline`). Variants are
+    extra classes (`.button.small`, `.tag.finance`), not BEM modifiers.
+  - `utilities.css`: single-purpose classes (`.muted`, `.accent`, `.small`,
+    `.tiny`, `.strong`, `.visuallyHidden`) in the last layer.
+- `src/components/`: web components only where JS is needed, one class per
+  file named like the class: `Sprite.ts` (`<pixel-sprite>`), `Mops.ts`
+  (`<pixel-mops>`), `Theme.ts` (`<pixel-theme>`).
 - `src/sprites/`: pixel art as character grids plus palettes; `render.ts`
   turns them into SVG paths. Register a sprite in `index.ts` to use it as
-  `<pixel-sprite name="...">`.
+  `<pixel-sprite name="...">` (sprite names in camelCase).
 - Anything that moves must respect `prefers-reduced-motion`.

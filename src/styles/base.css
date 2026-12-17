@@ -1,4 +1,4 @@
-/* Reset, typography and focus. Element selectors only, plus two utilities. */
+/* Reset, typography, focus, pixel corners. */
 *,
 *::before,
 *::after {
@@ -7,7 +7,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--space-6);
+  scroll-padding-top: var(--space6);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -20,8 +20,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--text-base);
+  font-family: var(--fontMono);
+  font-size: var(--textBase);
   line-height: 1.75;
   -webkit-text-size-adjust: 100%;
 }
@@ -37,15 +37,26 @@ ol {
 }
 
 h2 {
-  margin-block-end: var(--space-5);
-  font-family: var(--font-pixel);
-  font-size: var(--text-2xl);
+  margin-block-end: var(--space5);
+  font-family: var(--fontPixel);
+  font-size: var(--text2xl);
   font-weight: 500;
   line-height: 1.3;
 }
 
-h3 {
-  font-size: var(--text-lg);
+/* The page has one h1: the big pixel name in the intro. */
+h1 {
+  font-family: var(--fontPixel);
+  font-size: var(--textHero);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--heroName);
+  text-shadow: 4px 4px 0 var(--heroShadow);
+}
+
+h3,
+h4 {
+  font-size: var(--textLg);
   line-height: 1.4;
 }
 
@@ -65,7 +76,7 @@ a:hover {
 }
 
 /* Pixel corners: cuts two steps off every corner. */
-.pixel-corners {
+.pixel {
   clip-path: polygon(
     calc(var(--pixel) * 2) 0, calc(100% - var(--pixel) * 2) 0,
     calc(100% - var(--pixel) * 2) var(--pixel), calc(100% - var(--pixel)) var(--pixel),
@@ -81,15 +92,6 @@ a:hover {
 }
 
 /* The clip-path would cut off an outside focus ring, so draw it inside. */
-.pixel-corners:focus-visible {
+.pixel:focus-visible {
   outline-offset: -11px;
-}
-
-.visually-hidden:not(:focus, :active) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

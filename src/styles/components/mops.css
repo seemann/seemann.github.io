@@ -1,10 +1,13 @@
-/* <mops-cat>: Mops on a wooden crate, next to a sunflower. */
-mops-cat {
+/* <pixel-mops>: Mops on a wooden crate, next to a sunflower. */
+pixel-mops {
   position: relative;
   display: block;
+  flex: 0 0 auto;
+  max-width: 100%;
+  margin: 0 auto -6px;
 }
 
-.mops__button {
+pixel-mops button {
   display: block;
   max-width: 100%;
   padding: 0;
@@ -13,18 +16,18 @@ mops-cat {
   cursor: pointer;
 }
 
-.mops__scene {
+pixel-mops svg {
   display: block;
   width: 300px;
   max-width: 100%;
   height: auto;
 }
 
-.mops__zzz {
+.zzz {
   position: absolute;
   top: -10px;
   left: 76%;
-  font-family: var(--font-pixel);
+  font-family: var(--fontPixel);
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--accent);
@@ -44,7 +47,7 @@ mops-cat {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mops__zzz {
+  .zzz {
     animation: none;
   }
 }

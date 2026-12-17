@@ -8,7 +8,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url('../fonts/pixelify-sans.woff2') format('woff2');
+  src: url('../fonts/pixelifySans.woff2') format('woff2');
 }
 
 @font-face {
@@ -16,75 +16,72 @@
   font-style: normal;
   font-weight: 100 800;
   font-display: swap;
-  src: url('../fonts/jetbrains-mono.woff2') format('woff2');
+  src: url('../fonts/jetbrainsMono.woff2') format('woff2');
 }
 
 :root {
   /* Day sky and meadow */
-  --color-sky-500: #5aaee6;
-  --color-sky-300: #a8dcf7;
-  --color-cloud: #ffffff;
-  --color-grass-400: #7bae52;
-  --color-grass-500: #5c8a3e;
-  --color-meadow-700: #477030;
-  --color-leaf-700: #4e7d34;
+  --colorSky500: #5aaee6;
+  --colorSky300: #a8dcf7;
+  --colorCloud: #ffffff;
+  --colorGrass400: #7bae52;
+  --colorGrass500: #5c8a3e;
+  --colorMeadow700: #477030;
 
   /* Earth, wood and paper */
-  --color-wheat-100: #f3e6cc;
-  --color-parchment-50: #fff8ea;
-  --color-cream-50: #fff4de;
-  --color-sand-200: #ebd3a8;
-  --color-wood-700: #6b4429;
-  --color-wood-600: #7a4e2d;
-  --color-chestnut-800: #5a3418;
-  --color-bark-900: #3b2a1e;
-  --color-bark-600: #66503f;
-  --color-ink-900: #1f2a44;
-  --color-outline: #2a211c;
+  --colorWheat100: #f3e6cc;
+  --colorParchment50: #fff8ea;
+  --colorCream50: #fff4de;
+  --colorSand200: #ebd3a8;
+  --colorWood700: #6b4429;
+  --colorWood600: #7a4e2d;
+  --colorChestnut800: #5a3418;
+  --colorBark900: #3b2a1e;
+  --colorBark600: #66503f;
+  --colorInk900: #1f2a44;
+  --colorOutline: #2a211c;
 
   /* Night */
-  --color-night-sky-900: #14182a;
-  --color-night-sky-700: #2b3152;
-  --color-night-900: #1e2236;
-  --color-night-800: #2c2f45;
-  --color-dusk-600: #4a4466;
-  --color-dusk-400: #6b73a6;
-  --color-moonlight-100: #ffe7b0;
-  --color-parchment-300: #cdbea6;
-  --color-meadow-300: #8fc163;
-  --color-grass-night-600: #3f6b3a;
-  --color-grass-night-700: #2f5530;
+  --colorNightSky900: #14182a;
+  --colorNightSky700: #2b3152;
+  --colorNight900: #1e2236;
+  --colorNight800: #2c2f45;
+  --colorDusk600: #4a4466;
+  --colorDusk400: #6b73a6;
+  --colorMoonlight100: #ffe7b0;
+  --colorParchment300: #cdbea6;
+  --colorMeadow300: #8fc163;
+  --colorGrassNight600: #3f6b3a;
+  --colorGrassNight700: #2f5530;
 
-  /* Industry labels and flowers */
-  --color-gold-400: #e8b83a;
-  --color-rust-700: #a63d28;
-  --color-marigold-400: #f2b544;
-  --color-rose-300: #e8a6ac;
+  /* Industry labels */
+  --colorGold400: #e8b83a;
+  --colorRust700: #a63d28;
 
   /* Typography */
-  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --text-xs: 0.8125rem; /* 13px */
-  --text-sm: 0.875rem; /* 14px */
-  --text-md: 0.9375rem; /* 15px */
-  --text-base: 1rem;
-  --text-lg: 1.0625rem; /* 17px */
-  --text-xl: 1.25rem;
-  --text-2xl: 1.875rem;
-  --text-hero: clamp(2.75rem, 7vw, 4.75rem);
+  --fontPixel: 'Pixelify Sans', ui-monospace, monospace;
+  --fontMono: 'JetBrains Mono', ui-monospace, monospace;
+  --textXs: 0.8125rem; /* 13px */
+  --textSm: 0.875rem; /* 14px */
+  --textMd: 0.9375rem; /* 15px */
+  --textBase: 1rem;
+  --textLg: 1.0625rem; /* 17px */
+  --textXl: 1.25rem;
+  --text2xl: 1.875rem;
+  --textHero: clamp(2.75rem, 7vw, 4.75rem);
 
   /* Spacing and sizes */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-14: 3.5rem;
-  --space-16: 4rem;
-  --page-width: 65rem;
-  --page-gutter: clamp(1.25rem, 5vw, 3rem);
-  --target-size: 2.75rem; /* 44px, larger than WCAG 2.5.8 asks for */
+  --space1: 0.25rem;
+  --space2: 0.5rem;
+  --space3: 0.75rem;
+  --space4: 1rem;
+  --space5: 1.25rem;
+  --space6: 1.5rem;
+  --space8: 2rem;
+  --space14: 3.5rem;
+  --space16: 4rem;
+  --pageWidth: 65rem;
+  --pageGutter: clamp(1.25rem, 5vw, 3rem);
+  --targetSize: 2.75rem; /* 44px, larger than WCAG 2.5.8 asks for */
   --pixel: 3px; /* one step of the pixel corners */
 }

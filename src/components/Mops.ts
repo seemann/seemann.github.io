@@ -1,32 +1,32 @@
-import { CRATE, MOPS, MOPS_FRAMES, SUNFLOWER, type MopsFrame } from '../sprites/data';
+import { crate, mops, mopsFrames, sunflower, type MopsFrame } from '../sprites/data';
 import { spritePaths } from '../sprites/render';
 
 // Scene in sprite pixels: sunflower left, crate right, Mops sitting on the crate.
-const SCENE_W = 50;
-const SCENE_H = 34;
-const SCALE = 6;
-const BACKDROP = spritePaths(SUNFLOWER, 1, 6) + spritePaths(CRATE, 14, 23);
-const FRAMES = Object.fromEntries(
-  MOPS_FRAMES.map((f) => [f, spritePaths(MOPS[f], 13, 24 - MOPS[f].rows.length)]),
+const sceneWidth = 50;
+const sceneHeight = 34;
+const scale = 6;
+const backdrop = spritePaths(sunflower, 1, 6) + spritePaths(crate, 14, 23);
+const frames = Object.fromEntries(
+  mopsFrames.map((f) => [f, spritePaths(mops[f], 13, 24 - mops[f].rows.length)]),
 ) as Record<MopsFrame, string>;
 
 /** Frames with how long to hold each one, in ms. */
 type Steps = [MopsFrame, number][];
-const FALL_ASLEEP: Steps = [
+const fallAsleep: Steps = [
   ['sit', 1400], ['blink', 150], ['sit', 1100], ['blink', 150], ['sit', 600],
   ['loaf', 1000], ['drowsy', 700], ['loaf', 250], ['drowsy', 900], ['sleep', 0],
 ];
-const WAKE_UP: Steps = [['drowsy', 400], ['loaf', 500], ['stretch', 1300], ['sit', 700], ['blink', 150], ['sit', 4000]];
+const wakeUp: Steps = [['drowsy', 400], ['loaf', 500], ['stretch', 1300], ['sit', 700], ['blink', 150], ['sit', 4000]];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
- * <mops-cat>: Mops falls asleep after the page loads. Pressing the button
+ * <pixel-mops>: Mops falls asleep after the page loads. Pressing the button
  * wakes Mops up for a stretch, then Mops dozes off again.
  * With reduced motion there is no animation: the button switches between
  * sitting and sleeping.
  */
-export class MopsCat extends HTMLElement {
+export class Mops extends HTMLElement {
   #timers: number[] = [];
   #frame: MopsFrame = 'sleep';
   #button!: HTMLButtonElement;
@@ -35,13 +35,13 @@ export class MopsCat extends HTMLElement {
 
   connectedCallback() {
     this.innerHTML = `
-      <button type="button" class="mops__button">
-        <svg class="mops__scene" viewBox="0 0 ${SCENE_W} ${SCENE_H}" width="${SCENE_W * SCALE}" height="${SCENE_H * SCALE}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${BACKDROP}<g></g></svg>
+      <button type="button">
+        <svg viewBox="0 0 ${sceneWidth} ${sceneHeight}" width="${sceneWidth * scale}" height="${sceneHeight * scale}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${backdrop}<g></g></svg>
       </button>
-      <span class="mops__zzz" aria-hidden="true">z</span>`;
+      <span class="zzz" aria-hidden="true">z</span>`;
     this.#button = this.querySelector('button')!;
     this.#cat = this.querySelector('g')!;
-    this.#zzz = this.querySelector('.mops__zzz')!;
+    this.#zzz = this.querySelector('.zzz')!;
     this.#button.addEventListener('click', this.#wake);
     reducedMotion.addEventListener('change', this.#reset);
     this.#reset();
@@ -55,7 +55,7 @@ export class MopsCat extends HTMLElement {
   #reset = () => {
     this.#stop();
     if (reducedMotion.matches) this.#show('sleep');
-    else this.#play(FALL_ASLEEP);
+    else this.#play(fallAsleep);
   };
 
   #wake = () => {
@@ -63,7 +63,7 @@ export class MopsCat extends HTMLElement {
       this.#show(this.#frame === 'sleep' ? 'sit' : 'sleep');
       return;
     }
-    this.#play([...WAKE_UP, ...FALL_ASLEEP]);
+    this.#play([...wakeUp, ...fallAsleep]);
   };
 
   #play(steps: Steps) {
@@ -82,11 +82,11 @@ export class MopsCat extends HTMLElement {
 
   #show(frame: MopsFrame) {
     this.#frame = frame;
-    this.#cat.innerHTML = FRAMES[frame];
+    this.#cat.innerHTML = frames[frame];
     const asleep = frame === 'sleep';
     this.#zzz.hidden = !asleep;
     this.#button.setAttribute('aria-label', asleep ? 'Pixel cat Mops, asleep. Wake Mops up' : 'Pixel cat Mops, awake. Pet Mops');
   }
 }
 
-customElements.define('mops-cat', MopsCat);
+customElements.define('pixel-mops', Mops);
