@@ -23,12 +23,3 @@ export function spritePaths({ rows, palette }: Sprite, dx = 0, dy = 0): string {
   });
   return [...byColor].map(([color, d]) => `<path fill="${color}" d="${d.join('')}"/>`).join('');
 }
-
-export const spriteWidth = (s: Sprite) => Math.max(...s.rows.map((r) => r.length));
-
-/** A decorative SVG, `scale` screen pixels per sprite pixel. */
-export function spriteSvg(s: Sprite, scale: number): string {
-  const w = spriteWidth(s);
-  const h = s.rows.length;
-  return `<svg viewBox="0 0 ${w} ${h}" width="${w * scale}" height="${h * scale}" aria-hidden="true" focusable="false">${spritePaths(s)}</svg>`;
-}

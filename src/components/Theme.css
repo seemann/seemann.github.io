@@ -5,8 +5,20 @@
     display: none;
   }
 
+  .icon {
+    width: 21px;
+    height: 21px;
+    mask: var(--sprite) 0 0 / 100% 100%;
+  }
+
   .sun {
-    color: var(--iconSun);
+    --sprite: url('../images/iconSun.svg');
+    background: var(--iconSun);
+  }
+
+  .moon {
+    --sprite: url('../images/iconMoon.svg');
+    background: var(--text);
   }
 
   [aria-pressed='true'] .sun,

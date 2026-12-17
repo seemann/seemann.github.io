@@ -20,28 +20,29 @@
     <a class="skip button small visuallyHidden" href="#main">Skip to content</a>
 
     <header class="sky">
-      <pixel-sprite name="cloud" scale="8" class="deco cloud" style="top: 150px; right: 8%"></pixel-sprite>
-      <pixel-sprite name="cloud" scale="5" class="deco cloud wide" style="top: 270px; right: 30%"></pixel-sprite>
-      <pixel-sprite name="cloud" scale="5" class="deco cloud wide" style="top: 110px; left: 3%"></pixel-sprite>
-      <pixel-sprite name="star" scale="4" class="deco star wide" style="top: 96px; left: 6%"></pixel-sprite>
-      <pixel-sprite name="star" scale="3" class="deco star wide" style="top: 180px; left: 38%"></pixel-sprite>
-      <pixel-sprite name="star" scale="4" class="deco star wide" style="top: 120px; left: 44%"></pixel-sprite>
-      <pixel-sprite name="star" scale="3" class="deco star" style="top: 140px; right: 6%"></pixel-sprite>
-      <pixel-sprite name="star" scale="4" class="deco star wide" style="top: 230px; right: 24%"></pixel-sprite>
-      <pixel-sprite name="star" scale="3" class="deco star wide" style="top: 300px; left: 20%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 130px; left: 22%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 118px; right: 34%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 210px; left: 47%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 110px; right: 14%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 260px; left: 64%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 40px; left: 30%"></pixel-sprite>
-      <pixel-sprite name="spark" scale="4" class="deco star wide" style="top: 190px; right: 3%"></pixel-sprite>
-      <pixel-sprite name="moon" scale="5" class="deco star moon"></pixel-sprite>
+      <!-- Sky decoration: empty spans drawn by CSS (see layout.css). -->
+      <span class="cloud" style="top: 150px; left: 84%; --scale: 8; animation-duration: 140s; animation-delay: -110s"></span>
+      <span class="cloud wide" style="top: 270px; left: 64%; --scale: 5; animation-duration: 200s; animation-delay: -150s"></span>
+      <span class="cloud wide" style="top: 110px; left: 3%; --scale: 5; animation-duration: 170s; animation-delay: -22s"></span>
+      <span class="star wide" style="top: 96px; left: 6%; --scale: 4; animation-delay: -0.4s"></span>
+      <span class="star wide" style="top: 180px; left: 38%; --scale: 3; animation-delay: -2.1s"></span>
+      <span class="star wide" style="top: 120px; left: 44%; --scale: 4; animation-delay: -3.3s"></span>
+      <span class="star" style="top: 140px; right: 6%; --scale: 3; animation-delay: -1.2s"></span>
+      <span class="star wide" style="top: 230px; right: 24%; --scale: 4; animation-delay: -4.6s"></span>
+      <span class="star wide" style="top: 300px; left: 20%; --scale: 3; animation-delay: -2.8s"></span>
+      <span class="spark wide" style="top: 130px; left: 22%; animation-delay: -1.7s"></span>
+      <span class="spark wide" style="top: 118px; right: 34%; animation-delay: -3.9s"></span>
+      <span class="spark wide" style="top: 210px; left: 47%; animation-delay: -0.9s"></span>
+      <span class="spark wide" style="top: 110px; right: 14%; animation-delay: -4.2s"></span>
+      <span class="spark wide" style="top: 260px; left: 64%; animation-delay: -2.4s"></span>
+      <span class="spark wide" style="top: 40px; left: 30%; animation-delay: -3.1s"></span>
+      <span class="spark wide" style="top: 190px; right: 3%; animation-delay: -0.2s"></span>
+      <span class="crescent"></span>
 
       <div class="container">
         <div class="topbar">
-          <a class="logo" href="#top" aria-label="Manuel Seemann, back to top">
-            <pixel-sprite name="mopsHead" scale="3"></pixel-sprite>
+          <a class="logo" href="#top">
+            <img src="/src/images/mopsHead.svg" alt="Manuel Seemann, back to top" width="51" height="39" />
           </a>
           <div class="tools">
             <nav class="nav" aria-label="Main">
@@ -54,8 +55,8 @@
             </nav>
             <pixel-theme>
               <button type="button" class="button small" aria-pressed="false">
-                <pixel-sprite name="iconSun" scale="3" class="sun"></pixel-sprite>
-                <pixel-sprite name="iconMoon" scale="3" class="moon"></pixel-sprite>
+                <span class="icon sun"></span>
+                <span class="icon moon"></span>
                 <span>night mode<span aria-hidden="true">: <span data-state>off</span></span></span>
               </button>
             </pixel-theme>
@@ -73,10 +74,10 @@
         </div>
       </div>
 
-      <pixel-sprite name="flowerYellow" scale="4" class="deco" style="bottom: 30px; left: 6%"></pixel-sprite>
-      <pixel-sprite name="flowerPink" scale="4" class="deco wide" style="bottom: 30px; left: 9%"></pixel-sprite>
-      <pixel-sprite name="flowerYellow" scale="4" class="deco wide" style="bottom: 30px; left: 52%"></pixel-sprite>
-      <pixel-sprite name="flowerPink" scale="4" class="deco wide" style="bottom: 30px; right: 4%"></pixel-sprite>
+      <img class="flower" src="/src/images/flowerYellow.svg" alt="" width="20" height="28" style="bottom: 30px; left: 6%" />
+      <img class="flower wide" src="/src/images/flowerPink.svg" alt="" width="20" height="28" style="bottom: 30px; left: 9%" />
+      <img class="flower wide" src="/src/images/flowerYellow.svg" alt="" width="20" height="28" style="bottom: 30px; left: 52%" />
+      <img class="flower wide" src="/src/images/flowerPink.svg" alt="" width="20" height="28" style="bottom: 30px; right: 4%" />
       <div class="grass"></div>
     </header>
 
@@ -102,38 +103,38 @@
         <h2 id="workTitle">Work</h2>
         <ul class="grid" style="--gridMin: 16.875rem">
           <li class="panel card">
-            <span class="tag sideProject"><pixel-sprite name="sprout" scale="2"></pixel-sprite>side project</span>
+            <span class="tag sideProject"><img src="/src/images/sprout.svg" alt="" width="18" height="14" />side project</span>
             <h3>princss</h3>
             <p class="muted">A small and simple CSS starting point. No build step, light/dark, RTL and visible focus out of the box.</p>
             <p class="tech tiny accent">css · custom properties · @layer</p>
             <a class="accent" href="https://princss.manuelseemann.de/">princss.manuelseemann.de</a>
           </li>
           <li class="panel card">
-            <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
             <h3>Accessible component library</h3>
             <p class="muted">React library with Storybook and automated a11y tests.</p>
             <p class="tech tiny accent">react · ts · storybook · playwright</p>
           </li>
           <li class="panel card">
-            <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
             <h3>Corporate website</h3>
             <p class="muted">Content-driven site built on Astro islands.</p>
             <p class="tech tiny accent">astro · react · ts</p>
           </li>
           <li class="panel card">
-            <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
             <h3>Fund data visualization</h3>
             <p class="muted">Charts, performance and portfolio tables.</p>
             <p class="tech tiny accent">highcharts · ts</p>
           </li>
           <li class="panel card">
-            <span class="tag finance"><pixel-sprite name="coin" scale="2"></pixel-sprite>finance</span>
+            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
             <h3>Content modeling &amp; BFF</h3>
             <p class="muted">Contentful schema migrations and a Node service for webhooks and search.</p>
             <p class="tech tiny accent">contentful · node · express</p>
           </li>
           <li class="panel card">
-            <span class="tag automotive"><pixel-sprite name="car" scale="2"></pixel-sprite>automotive</span>
+            <span class="tag automotive"><img src="/src/images/car.svg" alt="" width="20" height="14" />automotive</span>
             <h3>Style guide &amp; data viz</h3>
             <p class="muted">Style guide plus visualization of complex data and editorial content.</p>
             <p class="tech tiny accent">style guide · data viz</p>

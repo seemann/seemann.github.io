@@ -45,8 +45,7 @@ Instructions for Claude when working in this repository.
 ## Structure
 
 - `index.html`: all content as semantic HTML. The page must stay readable
-  without JavaScript; JS only adds extras (night mode toggle, Mops animation,
-  pixel sprites).
+  without JavaScript; JS only adds extras (night mode toggle, Mops).
 - `components.html`: mini style guide showing every component by day and night.
 - `src/styles/`: cascade layers `tokens, theme, base, layout, components, utilities`
   (order set in `main.css`).
@@ -60,12 +59,15 @@ Instructions for Claude when working in this repository.
   - `utilities.css`: single-purpose classes (`.muted`, `.accent`, `.small`,
     `.tiny`, `.strong`, `.visuallyHidden`) in the last layer.
 - `src/components/`: web components only where JS is needed, one class per
-  file named like the class: `Sprite.ts` (`<pixel-sprite>`), `Mops.ts`
-  (`<pixel-mops>`), `Theme.ts` (`<pixel-theme>`).
+  file named like the class: `Mops.ts` (`<pixel-mops>`), `Theme.ts`
+  (`<pixel-theme>`).
   Each has its CSS next to it (`Mops.css`), imported by the TS file and
   wrapped in `@layer components` itself. Vite still bundles all CSS into one
   file linked in `<head>`.
-- `src/sprites/`: pixel art as character grids plus palettes; `render.ts`
-  turns them into SVG paths. Register a sprite in `index.ts` to use it as
-  `<pixel-sprite name="...">` (sprite names in camelCase).
+- `src/sprites/`: pixel art as character grids plus palettes (`data.ts`);
+  `render.ts` turns them into SVG paths. `<pixel-mops>` renders its frames
+  from it at runtime. Static sprites are SVG files in `src/images/`, written
+  by `npm run sprites` (`scripts/sprites.ts`, also writes the favicon) and
+  committed. Single-color ones are CSS masks colored by theme tokens
+  (clouds, stars, moon, night mode icons); multi-color ones are `<img alt="">`.
 - Anything that moves must respect `prefers-reduced-motion`.

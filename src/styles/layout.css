@@ -17,21 +17,84 @@
   position: relative;
 }
 
-.deco {
+.cloud,
+.star,
+.spark,
+.crescent,
+.flower {
   position: absolute;
 }
 
+/* Pixel sprites as masks, so their color comes from the theme. */
+.cloud,
+.star,
+.crescent {
+  mask: var(--sprite) 0 0 / 100% 100%;
+}
+
+/* Clouds drift across the sky in visible steps and come back around. */
 .cloud {
-  color: var(--cloud);
+  --sprite: url('../images/cloud.svg');
+  width: calc(12px * var(--scale));
+  height: calc(3px * var(--scale));
+  background: var(--cloud);
+  animation: drift 160s steps(400) infinite;
+}
+
+@keyframes drift {
+  from {
+    left: -10%;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* Stars twinkle in three hard steps, each on its own beat. */
+.star,
+.spark {
+  background: var(--star);
+  animation: twinkle 5s steps(3, jump-none) infinite alternate;
 }
 
 .star {
-  color: var(--star);
+  --sprite: url('../images/star.svg');
+  width: calc(3px * var(--scale));
+  height: calc(3px * var(--scale));
 }
 
-.deco.moon {
+.spark {
+  width: 4px;
+  height: 4px;
+}
+
+@keyframes twinkle {
+  60%,
+  to {
+    opacity: 1;
+  }
+
+  from {
+    opacity: 0.3;
+  }
+}
+
+.crescent {
+  --sprite: url('../images/moon.svg');
   top: 96px;
   right: 14%;
+  width: 40px;
+  height: 40px;
+  background: var(--star);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .star,
+  .spark {
+    animation: none;
+  }
 }
 
 .topbar {
@@ -202,7 +265,7 @@
     display: none;
   }
 
-  .deco.moon {
+  .crescent {
     top: 200px;
     right: 10%;
   }

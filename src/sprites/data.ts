@@ -318,7 +318,6 @@ const monoPalette: Record<string, string> = { O: 'currentColor' };
 
 export const cloud: Sprite = { palette: monoPalette, rows: ['...OOOO.....', '.OOOOOOOO...', 'OOOOOOOOOOOO'] };
 export const star: Sprite = { palette: monoPalette, rows: ['.O.', 'OOO', '.O.'] };
-export const spark: Sprite = { palette: monoPalette, rows: ['O'] };
 export const moon: Sprite = {
   palette: monoPalette,
   rows: ['..OOOO..', '.OOO....', 'OOO.....', 'OOO.....', 'OOO.....', 'OOO.....', '.OOO....', '..OOOO..'],
