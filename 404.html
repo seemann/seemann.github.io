@@ -11,7 +11,7 @@
       // Apply a stored night mode choice before the first paint to avoid a flash.
       try {
         const theme = localStorage.getItem('theme');
-        if (theme) document.documentElement.dataset.theme = theme;
+        if (theme === 'day' || theme === 'night') document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
     <link rel="stylesheet" href="/src/styles/main.css" />

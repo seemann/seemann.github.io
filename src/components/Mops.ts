@@ -49,7 +49,7 @@ export class Mops extends HTMLElement {
 
   connectedCallback() {
     this.innerHTML = `
-      <button type="button">
+      <button type="button" aria-label="Pixel cat Mops">
         <svg viewBox="0 0 ${sceneWidth} ${sceneHeight}" width="${sceneWidth * scale}" height="${sceneHeight * scale}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${backdrop}<g></g></svg>
       </button>
       <span class="zzz" aria-hidden="true">z</span>`;
@@ -99,7 +99,8 @@ export class Mops extends HTMLElement {
     this.#cat.innerHTML = frames[frame];
     const asleep = frame === 'sleep';
     this.#zzz.hidden = !asleep;
-    this.#button.setAttribute('aria-label', asleep ? 'Pixel cat Mops, asleep. Wake Mops up' : 'Pixel cat Mops, awake. Pet Mops');
+    // Stable name; only the pressed state (awake) changes, so it is not re-announced per frame.
+    this.#button.setAttribute('aria-pressed', String(!asleep));
   }
 }
 

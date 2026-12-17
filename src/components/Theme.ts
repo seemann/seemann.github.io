@@ -26,7 +26,8 @@ export class Theme extends HTMLElement {
 
   #isNight = () => {
     const chosen = document.documentElement.dataset.theme;
-    return chosen ? chosen === 'night' : systemNight.matches;
+    // Ignore anything but the two known values (e.g. a stale value in storage).
+    return chosen === 'night' || chosen === 'day' ? chosen === 'night' : systemNight.matches;
   };
 
   #toggle = () => {
