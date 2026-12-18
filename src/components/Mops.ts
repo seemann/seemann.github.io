@@ -1,8 +1,11 @@
 import './Mops.css';
 import { mops, mopsFrames, type MopsFrame } from '../sprites/data';
-import { backdrop, catX, placeCat as place, sceneHeight, sceneWidth } from '../sprites/scene';
+import { placeCat, sceneHeight, sceneWidth, summer, winter } from '../sprites/scene';
 
 const scale = 6;
+// theme.js sets the season before this module runs.
+const { catX, backdrop } = document.documentElement.dataset.season === 'winter' ? winter : summer;
+const place = (f: MopsFrame) => placeCat(f, catX);
 // Turning around reuses the walk frames, mirrored in place on the crate.
 const mirror = (f: MopsFrame) =>
   `<g transform="translate(${2 * catX + mops[f].rows[0].length} 0) scale(-1 1)">${place(f)}</g>`;

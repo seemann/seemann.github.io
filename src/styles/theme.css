@@ -47,6 +47,18 @@
   --onTagSideProject: var(--colorCream50);
 }
 
+/*
+ * Winter, set by theme.js from December to February: snow instead of grass.
+ * The top of the sky stays, so the browser bar colors still match.
+ */
+[data-season='winter'],
+[data-season='winter'] [data-theme] {
+  --skyBottom: light-dark(var(--colorWinterSky200), var(--colorNightSky700));
+  --grassTop: light-dark(var(--colorSnow50), var(--colorSnowNight300));
+  --grassBottom: light-dark(var(--colorSnow300), var(--colorSnowNight500));
+  --flake: light-dark(var(--colorCloud), var(--colorSnowNight200));
+}
+
 /* "only" keeps Safari's adaptive dark mode from darkening the chosen day theme
    when the system is dark; plain "light" does not opt out. */
 [data-theme='day'] {
