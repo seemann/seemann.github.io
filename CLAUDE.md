@@ -50,6 +50,8 @@ Instructions for Claude when working in this repository.
   `tokens.css` holds raw values, `theme.css` holds meaning (`--accent`, `--frame`)
   via `light-dark()`. **Components use only semantic tokens.** One file per
   component in `components/`, flat classes on plain HTML.
+- **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
+  never with margins that meet a neighbor's or a parent's margin.
 - **Web components** only where JS is needed (`Mops.ts`, `Theme.ts`), one class per
   file, CSS next to it, scoped to the element and wrapped in `@layer components`.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes

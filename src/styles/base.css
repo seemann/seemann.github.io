@@ -26,6 +26,35 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/*
+ * Rubber band at the page edges (Safari): show sky above the page and wood
+ * below it. Safari fills that area with the root background color, so <html>
+ * switches color halfway down the scroll, and <body> paints the page as an
+ * image, because Safari would take a body background-color instead.
+ * Pages too short to scroll and browsers without scroll timelines show --bg.
+ */
+@supports (animation-timeline: scroll()) {
+  html {
+    background-color: var(--bg);
+    animation: overscroll steps(2, jump-none) both;
+    animation-timeline: scroll(root);
+  }
+
+  body {
+    background: linear-gradient(var(--bg), var(--bg));
+  }
+}
+
+@keyframes overscroll {
+  from {
+    background-color: var(--skyTop);
+  }
+
+  to {
+    background-color: var(--wood);
+  }
+}
+
 h1,
 h2,
 h3,
@@ -49,6 +78,7 @@ h1 {
   font-family: var(--fontPixel);
   font-size: var(--textHero);
   font-weight: 700;
+  margin-block-end: 1.75rem;
   line-height: 1;
   color: var(--heroName);
   text-shadow: 4px 4px 0 var(--heroShadow);
