@@ -28,6 +28,14 @@
   --colorGrass500: #5c8a3e;
   --colorMeadow700: #477030;
 
+  /* Winter */
+  --colorWinterSky200: #d4e8f5;
+  --colorSnow50: #f7fafc;
+  --colorSnow300: #c6d6e6;
+  --colorSnowNight200: #dfe6f5;
+  --colorSnowNight300: #c9d3ea;
+  --colorSnowNight500: #8e9cc4;
+
   /* Earth, wood and paper */
   --colorWheat100: #f3e6cc;
   --colorParchment50: #fff8ea;
