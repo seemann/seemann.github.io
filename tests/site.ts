@@ -86,6 +86,16 @@ test('night mode toggle switches the theme and remembers it', async ({ page }) =
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('night mode toggle switches to day when the system is dark', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'night mode' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'day');
+});
+
 test('Mops wakes up and falls asleep again', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -118,6 +128,8 @@ test('skip link moves focus to the main content', async ({ page }) => {
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await expect(skip).toBeFocused();
+  // The skip link floats above the page and pushes nothing down.
+  expect((await page.locator('header').boundingBox())!.y).toBe(0);
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
