@@ -37,6 +37,13 @@ export class Theme extends HTMLElement {
     for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
       meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
     }
+    // Safari 26 ignores theme-color and reads the bar color from the page only
+    // when it scrolls, so scroll 1px away and back over two frames.
+    const y = scrollY;
+    requestAnimationFrame(() => {
+      scrollTo({ top: y > 0 ? y - 1 : y + 1, behavior: 'instant' });
+      requestAnimationFrame(() => scrollTo({ top: y, behavior: 'instant' }));
+    });
     try {
       localStorage.setItem(storageKey, theme);
     } catch {
