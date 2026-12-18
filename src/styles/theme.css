@@ -47,8 +47,10 @@
   --onTagSideProject: var(--colorCream50);
 }
 
+/* "only" keeps Safari's adaptive dark mode from darkening the chosen day theme
+   when the system is dark; plain "light" does not opt out. */
 [data-theme='day'] {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 [data-theme='night'] {
