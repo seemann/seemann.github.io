@@ -99,7 +99,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cloud,
   .star,
-  .spark {
+  .spark,
+  .sky::before {
     animation: none;
   }
 }
@@ -201,6 +202,38 @@
   background:
     repeating-linear-gradient(90deg, transparent 0 20px, var(--grassTop) 20px 24px, transparent 24px 36px, var(--grassTop) 36px 44px, transparent 44px 64px) 0 0 / 100% 8px no-repeat,
     linear-gradient(transparent 8px, var(--grassTop) 8px 18px, var(--grassBottom) 18px);
+}
+
+/* Winter: the tufts become wider snow drifts, flowers are under the snow. */
+[data-season='winter'] .grass {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 16px, var(--grassTop) 16px 40px, transparent 40px 56px, var(--grassTop) 56px 72px, transparent 72px 96px) 0 4px / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--grassTop) 22px 34px, transparent 34px 96px) 0 0 / 100% 4px no-repeat,
+    linear-gradient(transparent 8px, var(--grassTop) 8px 18px, var(--grassBottom) 18px);
+}
+
+[data-season='winter'] .flower {
+  display: none;
+}
+
+/*
+ * Snowfall: two layers of the same pixel flake tile at different sizes fall
+ * at different speeds. One pseudo-element, so no markup on any page.
+ */
+[data-season='winter'] .sky::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 24px; /* not into the snow strip */
+  background: var(--flake);
+  mask: url('../images/snowfall.svg') 0 0 / 280px 280px, url('../images/snowfall.svg') 110px 60px / 420px 420px;
+  animation: snow 20s steps(120) infinite;
+  pointer-events: none;
+}
+
+@keyframes snow {
+  to {
+    mask-position: 0 280px, 140px 480px;
+  }
 }
 
 .content {

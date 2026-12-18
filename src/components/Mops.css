@@ -24,6 +24,21 @@
     pixel-mops {
       translate: 5%;
     }
+
+    /* The winter artwork (snowman to crate) is almost centered already. */
+    [data-season='winter'] pixel-mops {
+      translate: 1%;
+    }
+  }
+
+  /* Without JavaScript there is no season: the summer scene shows. */
+  pixel-mops .winter,
+  [data-season='winter'] pixel-mops .summer {
+    display: none;
+  }
+
+  [data-season='winter'] pixel-mops .winter {
+    display: block;
   }
 
   pixel-mops svg,
@@ -43,6 +58,11 @@
     font-weight: 700;
     color: var(--accent);
     animation: zzz 2.4s steps(4) infinite;
+  }
+
+  /* Mops lies 5 pixels further right in winter. */
+  [data-season='winter'] pixel-mops .zzz {
+    left: 88%;
   }
 
   @keyframes zzz {

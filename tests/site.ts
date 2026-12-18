@@ -14,6 +14,25 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+for (const path of ['/?season=winter', '/404.html?season=winter']) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${path} has no axe violations (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(path);
+      await audit(page);
+    });
+  }
+}
+
+test('the season follows the date', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-15T12:00:00'));
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-season', 'winter');
+  await page.clock.setFixedTime(new Date('2027-07-15T12:00:00'));
+  await page.goto('/');
+  await expect(page.locator('html')).not.toHaveAttribute('data-season');
+});
+
 for (const path of ['/components.html', '/imprint.html', '/privacy.html', '/404.html']) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} has no axe violations (${colorScheme})`, async ({ page }) => {
@@ -32,7 +51,7 @@ test('home page is complete without JavaScript', async ({ browser }) => {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
   }
   // Mops' scene is there as a static image; the night mode toggle needs JS and stays hidden.
-  await expect(page.locator('pixel-mops img')).toBeVisible();
+  await expect(page.locator('pixel-mops img.summer')).toBeVisible();
   await expect(page.getByRole('button', { name: 'night mode' })).toBeHidden();
   await context.close();
 });
@@ -156,11 +175,13 @@ test('search engine files are consistent', async ({ page, request }) => {
   }
 });
 
-test('Mops is centered on narrow screens', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  const box = await page.locator('pixel-mops').boundingBox();
-  // The artwork (sunflower to crate) spans pixel 1 to 44 of the scene's 50 pixels.
-  const middle = box!.x + (box!.width * (1 + 44)) / 2 / 50;
-  expect(Math.abs(middle - 195)).toBeLessThan(3);
-});
+// The artwork spans these pixels of the scene's 50: sunflower to crate, snowman to crate.
+for (const [season, left, right] of [['summer', 1, 44], ['winter', 0, 49]] as const) {
+  test(`Mops is centered on narrow screens (${season})`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/?season=${season}`);
+    const box = await page.locator('pixel-mops').boundingBox();
+    const middle = box!.x + (box!.width * (left + right)) / 2 / 50;
+    expect(Math.abs(middle - 195)).toBeLessThan(3);
+  });
+}

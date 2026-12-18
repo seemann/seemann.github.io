@@ -255,6 +255,63 @@ export const sunflower: Sprite = { palette: scenePalette, rows: [
     '.....XUX....',
   ] };
 
+/** Winter scene: snowman instead of the sunflower, snow and a blanket on the crate. */
+const winterPalette: Record<string, string> = {
+  ...scenePalette,
+  'z': '#F7FAFC',
+  'y': '#C6D6E6',
+  'k': '#E8822E',
+  'j': '#B85A1C',
+  'g': '#5C8A3E',
+  'h': '#3F6B2E',
+  'r': '#B8453A',
+  'q': '#7E2E28',
+};
+
+export const snowman: Sprite = { palette: winterPalette, rows: [
+    '...OOOOOO....',
+    '...OEEEEO....',
+    '...OrrrrO....',
+    '.OOOOOOOOOO..',
+    '..OzzzzzzO...',
+    '..OzEzzEzO...',
+    '..Ozzzkkkkj..',
+    '..OyzzzzzyO..',
+    '..OgggggggO..',
+    '.OOgghOOOOO..',
+    'MOzghzzzzyO..',
+    '.MOghzEzzzyOM',
+    '..IghzzzzyOM.',
+    '..OghzEzzzyO.',
+    '..OzzzzzzyyO.',
+    '.OOOOOOOOOOO.',
+    'OzzzzzzzzzzyO',
+    'OzzzzEzzzzzyO',
+    'OzzzzzzzzzzyO',
+    'OzzzzEzzzzyyO',
+    'OyzzzzzzzzyyO',
+    'OyyzzzzzzyyyO',
+    '.OyyyyyyyyyO.',
+    '..OOOOOOOOO..',
+  ] };
+
+export const snowCap: Sprite = { palette: winterPalette, rows: [
+    '.....zzz..........zzzzz.......',
+    '.zzzzzzzzz....zzzzzzzzzzzzzzz.',
+    'zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz',
+    'yzzyyzzzyzzzyyzzzyzzzzyyzzzzzy',
+    '.y...y.......y......yy....y...',
+  ] };
+
+export const blanket: Sprite = { palette: winterPalette, rows: [
+    'OOOOOOOOOOOOOOOOOO',
+    'OrrWrrqrrWrrqrrWrO',
+    'OqqWqqqqqWqqqqqWqO',
+    'OrrWrrqrrWrrqrrWrO',
+    'OOOOOOOOOOOOOOOOOO',
+    '.W.W.W.W.W.W.W.W..',
+  ] };
+
 export const mopsHead: Sprite = { palette: scenePalette, rows: [
     '..O...........O..',
     '.OBO.........OBO.',
