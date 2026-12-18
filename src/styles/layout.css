@@ -191,30 +191,23 @@
   line-height: 1.6;
 }
 
+/*
+ * Grass strip: a row of pixel tufts on top of two grass bands. The tuft row
+ * reaches 8px up into the element above, so the strip itself takes 16px.
+ */
 .grass {
-  height: 36px;
-  background: linear-gradient(var(--grassTop) 0 10px, var(--grassBottom) 10px 16px, var(--soil, var(--bg)) 16px);
-}
-
-/* Footer grass: wooden soil instead of page background. */
-.grass.wood {
-  --soil: var(--wood);
-}
-
-/* Pixel tufts sticking up out of the grass. */
-.grass::before {
-  content: '';
-  display: block;
-  height: 8px;
+  height: 24px;
   margin-block-start: -8px;
-  background: repeating-linear-gradient(90deg, transparent 0 20px, var(--grassTop) 20px 24px, transparent 24px 36px, var(--grassTop) 36px 44px, transparent 44px 64px);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 20px, var(--grassTop) 20px 24px, transparent 24px 36px, var(--grassTop) 36px 44px, transparent 44px 64px) 0 0 / 100% 8px no-repeat,
+    linear-gradient(transparent 8px, var(--grassTop) 8px 18px, var(--grassBottom) 18px);
 }
 
 .content {
   display: flex;
   flex-direction: column;
   gap: var(--space14);
-  padding-block-start: var(--space6);
+  padding-block-start: 2.75rem;
 }
 
 .grid.cards {
@@ -296,7 +289,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space3);
-  padding-block: var(--space1) 1.75rem;
+  padding-block: var(--space6) 1.75rem;
 }
 
 /* Mobile: logo and night mode share a row, navigation goes full width below. */
