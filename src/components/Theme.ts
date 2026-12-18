@@ -33,6 +33,10 @@ export class Theme extends HTMLElement {
   #toggle = () => {
     const theme = this.#isNight() ? 'day' : 'night';
     document.documentElement.dataset.theme = theme;
+    // Browser bar color, as in theme.js: the top of the sky by day and by night.
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
+    }
     try {
       localStorage.setItem(storageKey, theme);
     } catch {

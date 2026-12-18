@@ -80,9 +80,11 @@ test('night mode toggle switches the theme and remembers it', async ({ page }) =
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#14182a');
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#14182a');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
 });
 
