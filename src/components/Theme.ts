@@ -37,12 +37,6 @@ export class Theme extends HTMLElement {
     for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
       meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
     }
-    // Experiment: Safari 26 ignores theme-color and keeps the bar color it read
-    // on load, but re-reads it for fixed elements at the edges. Show one briefly.
-    const probe = document.createElement('div');
-    probe.style.cssText = 'position:fixed;inset:0 0 auto;height:2px;background:var(--skyTop);pointer-events:none';
-    document.body.append(probe);
-    setTimeout(() => probe.remove(), 600);
     try {
       localStorage.setItem(storageKey, theme);
     } catch {
