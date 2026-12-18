@@ -186,7 +186,7 @@
 }
 
 .lead {
-  margin-block: 1.75rem var(--space4);
+  margin-block-end: var(--space4);
   font-size: var(--textXl);
   line-height: 1.6;
 }

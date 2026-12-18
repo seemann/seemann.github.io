@@ -78,7 +78,7 @@ h1 {
   font-family: var(--fontPixel);
   font-size: var(--textHero);
   font-weight: 700;
-  margin-block-end: var(--space6);
+  margin-block-end: 1.75rem;
   line-height: 1;
   color: var(--heroName);
   text-shadow: 4px 4px 0 var(--heroShadow);
