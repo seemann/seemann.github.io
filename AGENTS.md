@@ -14,8 +14,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 ## Working agreements
 
-- **Design is decided together with Manuel.** Do not choose layout, colors,
-  typography or visual style on your own. Propose options and ask before
+- **Design is decided together with the site owner.** Do not choose layout,
+  colors, typography or visual style on your own. Propose options and ask before
   implementing design decisions. Code, tests and fixes that keep the current
   design need no approval.
 - **Clients:** name only the industry (e.g. automotive, finance), never client or brand names.
@@ -90,11 +90,11 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **New page:** add it to `input` in `vite.config.ts` and to `subpages` in
   `tests/site.ts` (axe and `noindex` checks), and give it
   `<meta name="robots" content="noindex" />`. To have it indexed instead, ask
-  the site owner, then list it in `sitemap.xml` and in the expected list of the "search
-  engine files" test.
+  the site owner, then list it in `sitemap.xml` and in the expected list of the
+  "search engine files" test.
 - **Sprite change:** edit `src/sprites/data.ts`, run `npm run sprites`, commit the
   generated SVGs.
-- **Hero change:** tell Manuel that `public/og.png` needs a new screenshot.
+- **Hero change:** tell the site owner that `public/og.png` needs a new screenshot.
 
 ## Done means
 
