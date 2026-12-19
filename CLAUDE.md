@@ -28,8 +28,8 @@ Instructions for Claude when working in this repository.
   preprocessor. Dev dependencies stay Vite, TypeScript and Playwright with axe.
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
   every page in both themes, page without JS, layout shift, focus, Mops, night mode).
-- `.github/workflows/deploy.yml` builds and tests every PR and deploys `dist/` on
-  push to `master`.
+- `.github/workflows/ci.yml` builds and tests every PR; `deploy.yml` runs it on
+  push to `master` and then deploys `dist/`.
 
 ## Naming
 
