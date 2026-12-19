@@ -1,0 +1,74 @@
+# Decisions
+
+Why the site is built the way it is, newest last. The rules themselves are in
+[`AGENTS.md`](../../AGENTS.md); this file keeps the reasons, so agents and people can
+judge new cases instead of guessing. One entry per decision; when a decision
+changes, edit its entry and say what it replaced.
+
+Each entry has a **Why:**, and a **Trade-off:** where the decision costs
+something.
+
+## No framework: Vite, vanilla TypeScript, native web components (#3)
+
+**Why:** The content is static and must be complete without JavaScript; only the
+night mode toggle and Mops need script. A framework would add dependencies and
+hydration for two small widgets.
+
+## Naming: camelCase everywhere
+
+**Why:** One naming style across CSS and code, so names can be searched and
+reused without translating between conventions.
+**Trade-off:** kebab-case is the CSS norm. `data-*` attributes stay kebab-case,
+as HTML requires.
+
+## CSS: flat, no BEM
+
+**Why:** Scoping comes from cascade layers, a CSS file next to each component,
+and nesting. BEM's long names would add noise to a small site.
+
+## Two token levels with `light-dark()`
+
+**Why:** `tokens.css` holds raw values and `theme.css` gives them meaning for day
+and night, so components never pick a color per theme.
+**Trade-off:** The semantic tokens are declared again on every `[data-theme]`
+element, because browsers resolve `light-dark()` where the custom property is
+declared, not where it is used.
+
+## The day theme uses `color-scheme: only light` (#7)
+
+**Why:** Plain `light` does not stop Safari's adaptive dark mode from darkening
+the chosen day theme when the system is dark; `only light` does.
+
+## `public/theme.js` runs before first paint
+
+**Why:** Applying the stored night mode and the season before the first paint
+avoids a flash of the wrong theme.
+**Why a shared file, not inline:** One source for every HTML page and for
+`Theme.ts` (`applyTheme`), cached across pages, and compatible with a CSP
+without `unsafe-inline`.
+**Trade-off:** One small render-blocking request.
+
+## Sprites are character grids, generated SVGs are committed
+
+**Why:** One source in `src/sprites/data.ts` feeds both the static SVGs and Mops,
+who is drawn at runtime. The static scene shows Mops asleep, so the page is
+complete without JavaScript.
+**Trade-off:** Generated files live in the repo. CI regenerates them and fails on
+a diff, so they never drift from the grids.
+
+## Winter theme from December to February (#6)
+
+**Why:** The season follows the date; `?season=winter` or `?season=summer`
+overrides it so the theme can be previewed and tested on any day.
+
+## CI and deploy are separate workflows (#9)
+
+**Why:** `ci.yml` builds and tests every pull request; `deploy.yml` calls it on
+`master` and then deploys. That way pull requests show no skipped deploy job.
+
+## No agent attribution in commits and pull requests
+
+**Why:** Agent use is visible from `AGENTS.md` in the repo. Every commit is
+reviewed and owned by Manuel, the only author, so per-commit attribution adds
+nothing.
+**Trade-off:** It is not visible which commits an agent helped with.
