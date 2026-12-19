@@ -20,8 +20,8 @@
 
   --skyTop: light-dark(var(--colorSky500), var(--colorNightSky900));
   --skyBottom: light-dark(var(--colorSky300), var(--colorNightSky700));
-  --cloud: light-dark(var(--colorCloud), transparent);
-  --star: light-dark(transparent, var(--colorMoonlight100));
+  --cloud: var(--colorCloud);
+  --star: var(--colorMoonlight100);
   --grassTop: light-dark(var(--colorGrass400), var(--colorGrassNight600));
   --grassBottom: light-dark(var(--colorGrass500), var(--colorGrassNight700));
 
@@ -45,6 +45,34 @@
   --onTagAutomotive: var(--colorCream50);
   --tagSideProject: var(--colorMeadow700);
   --onTagSideProject: var(--colorCream50);
+}
+
+/*
+ * Sky decoration that shows only by day (clouds) or only at night (stars,
+ * moon), as a display value: hidden, its animation stops too. light-dark()
+ * only picks colors, so this follows the same choice by hand: the system
+ * setting, overridden by data-theme.
+ */
+:root {
+  --byDay: block;
+  --atNight: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --byDay: none;
+    --atNight: block;
+  }
+}
+
+[data-theme='day'] {
+  --byDay: block;
+  --atNight: none;
+}
+
+[data-theme='night'] {
+  --byDay: none;
+  --atNight: block;
 }
 
 /*

@@ -42,6 +42,7 @@
   --sprite: url('../images/cloud.svg');
   width: calc(12px * var(--scale));
   height: calc(3px * var(--scale));
+  display: var(--byDay);
   background: var(--cloud);
   animation: drift 160s steps(400) infinite;
 }
@@ -61,6 +62,7 @@
 /* Stars twinkle in three hard steps, each on its own beat. */
 .star,
 .spark {
+  display: var(--atNight);
   background: var(--star);
   animation: twinkle 5s steps(3, jump-none) infinite alternate;
 }
@@ -93,6 +95,7 @@
   right: 14%;
   width: 40px;
   height: 40px;
+  display: var(--atNight);
   background: var(--star);
 }
 
