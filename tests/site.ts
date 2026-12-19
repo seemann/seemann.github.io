@@ -6,6 +6,9 @@ const audit = async (page: Page) => {
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 };
 
+// Every page except the home page: checked with axe and kept out of search results.
+const subpages = ['/components.html', '/imprint.html', '/privacy.html', '/404.html'];
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`home page has no axe violations (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
@@ -34,7 +37,7 @@ for (const [date, winter] of [['2026-11-30', false], ['2026-12-01', true], ['202
   });
 }
 
-for (const path of ['/components.html', '/imprint.html', '/privacy.html', '/404.html']) {
+for (const path of subpages) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} has no axe violations (${colorScheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
@@ -170,7 +173,7 @@ test('search engine files are consistent', async ({ page, request }) => {
   expect(person).toMatchObject({ '@type': 'Person', name: 'Manuel Seemann' });
 
   // Pages that are not listed stay out of search results.
-  for (const path of ['/imprint.html', '/privacy.html']) {
+  for (const path of subpages) {
     await page.goto(path);
     await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
   }

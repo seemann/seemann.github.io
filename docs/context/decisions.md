@@ -42,10 +42,9 @@ the chosen day theme when the system is dark; `only light` does.
 ## `public/theme.js` runs before first paint
 
 **Why:** Applying the stored night mode and the season before the first paint
-avoids a flash of the wrong theme.
-**Why a shared file, not inline:** One source for every HTML page and for
-`Theme.ts` (`applyTheme`), cached across pages, and compatible with a CSP
-without `unsafe-inline`.
+avoids a flash of the wrong theme. It is a shared file, not inline: one source
+for every HTML page and for `Theme.ts` (`applyTheme`), cached across pages, and
+compatible with a CSP without `unsafe-inline`.
 **Trade-off:** One small render-blocking request.
 
 ## Sprites are character grids, generated SVGs are committed
@@ -66,7 +65,7 @@ overrides it so the theme can be previewed and tested on any day.
 **Why:** `ci.yml` builds and tests every pull request; `deploy.yml` calls it on
 `master` and then deploys. That way pull requests show no skipped deploy job.
 
-## No agent attribution in commits and pull requests
+## No agent attribution in commits and pull requests (#12)
 
 **Why:** Agent use is visible from `AGENTS.md` in the repo. Every commit an agent
 helps with is reviewed and owned by Manuel, so per-commit attribution adds
