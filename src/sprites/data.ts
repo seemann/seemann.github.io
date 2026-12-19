@@ -266,7 +266,7 @@ const winterPalette: Record<string, string> = {
   'h': '#3F6B2E',
   'r': '#B8453A',
   'q': '#7E2E28',
-  'u': '#6B7F98', // soft blue-grey outline of the snowman's snow
+  'u': '#6B7F98',
 };
 
 export const snowman: Sprite = { palette: winterPalette, rows: [
