@@ -1,5 +1,5 @@
 import './Mops.css';
-import { mops, mopsFrames, type MopsFrame } from '../sprites/data';
+import { mops, type MopsFrame } from '../sprites/data';
 import { placeCat, sceneHeight, sceneWidth, summer, winter } from '../sprites/scene';
 
 const scale = 6;
@@ -9,12 +9,13 @@ const place = (f: MopsFrame) => placeCat(f, catX);
 // Turning around reuses the walk frames, mirrored in place on the crate.
 const mirror = (f: MopsFrame) =>
   `<g transform="translate(${2 * catX + mops[f].rows[0].length} 0) scale(-1 1)">${place(f)}</g>`;
-const frames = {
-  ...Object.fromEntries(mopsFrames.map((f) => [f, place(f)])),
-  walk1Back: mirror('walk1'),
-  walk2Back: mirror('walk2'),
-} as Record<Frame, string>;
 type Frame = MopsFrame | 'walk1Back' | 'walk2Back';
+// Spelled out so the compiler checks that every frame is there.
+const frames: Record<Frame, string> = {
+  sit: place('sit'), blink: place('blink'), loaf: place('loaf'), drowsy: place('drowsy'),
+  sleep: place('sleep'), stretch: place('stretch'), walk1: place('walk1'), walk2: place('walk2'),
+  walk1Back: mirror('walk1'), walk2Back: mirror('walk2'),
+};
 const lying: Frame[] = ['loaf', 'drowsy', 'sleep'];
 
 /** Frames with how long to hold each one, in ms. */
@@ -60,6 +61,7 @@ export class Mops extends HTMLElement {
 
   disconnectedCallback() {
     this.#stop();
+    this.#button.removeEventListener('click', this.#wake);
     reducedMotion.removeEventListener('change', this.#reset);
   }
 
