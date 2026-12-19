@@ -68,7 +68,8 @@ overrides it so the theme can be previewed and tested on any day.
 
 ## No agent attribution in commits and pull requests
 
-**Why:** Agent use is visible from `AGENTS.md` in the repo. Every commit is
-reviewed and owned by Manuel, the only author, so per-commit attribution adds
-nothing.
+**Why:** Agent use is visible from `AGENTS.md` in the repo. Every commit an agent
+helps with is reviewed and owned by Manuel, so per-commit attribution adds
+nothing. CI checks only for agent attribution, not for authors, so other people
+can still contribute.
 **Trade-off:** It is not visible which commits an agent helped with.

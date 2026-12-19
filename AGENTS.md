@@ -73,10 +73,12 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 ## Commits and pull requests
 
-- Author and committer: Manuel Seemann <265428+seemann@users.noreply.github.com>,
-  never the agent's identity.
+- Commits an agent makes for Manuel: author and committer
+  Manuel Seemann <265428+seemann@users.noreply.github.com>, never the agent's
+  identity. Contributions from other people keep their own authors.
 - No agent attribution: no `Co-Authored-By`, `Assisted-by` or similar trailers,
   session links or "Generated with …" lines in commits or PR descriptions.
+  CI fails a pull request that has one; human co-authors are fine.
 - Branch names without a tool prefix such as `claude/`.
 
 ## Recipes

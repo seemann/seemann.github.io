@@ -17,6 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the attribution check reads the commits of the pull request
+      # Agent attribution is not allowed (AGENTS.md); human co-authors are fine.
+      - name: Check commits and description for agent attribution
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|generated with \W*(claude|copilot|cursor|codex)|claude\.ai/code'
+          if { git log --format=%B "$BASE..$HEAD"; printf '%s\n' "$BODY"; } | grep -inE "$pattern"; then
+            echo "::error::Agent attribution found (see AGENTS.md, Commits and pull requests)."
+            exit 1
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version: 26
