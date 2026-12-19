@@ -90,7 +90,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **New page:** add it to `input` in `vite.config.ts` and to `subpages` in
   `tests/site.ts` (axe and `noindex` checks), and give it
   `<meta name="robots" content="noindex" />`. To have it indexed instead, ask
-  Manuel, then list it in `sitemap.xml` and in the expected list of the "search
+  the site owner, then list it in `sitemap.xml` and in the expected list of the "search
   engine files" test.
 - **Sprite change:** edit `src/sprites/data.ts`, run `npm run sprites`, commit the
   generated SVGs.
