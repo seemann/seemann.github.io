@@ -5,6 +5,11 @@ import './Theme.css';
  * page follows the system setting (see theme.css).
  */
 const storageKey = 'theme';
+
+declare global {
+  /** From public/theme.js: sets data-theme and the browser bar color. */
+  function applyTheme(theme: 'day' | 'night'): void;
+}
 const systemNight = matchMedia('(prefers-color-scheme: dark)');
 
 export class Theme extends HTMLElement {
@@ -32,11 +37,7 @@ export class Theme extends HTMLElement {
 
   #toggle = () => {
     const theme = this.#isNight() ? 'day' : 'night';
-    document.documentElement.dataset.theme = theme;
-    // Browser bar color, as in theme.js: the top of the sky by day and by night.
-    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-      meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
-    }
+    applyTheme(theme);
     try {
       localStorage.setItem(storageKey, theme);
     } catch {

@@ -1,15 +1,18 @@
 // Apply a stored night mode choice and the season before the first paint to avoid a flash.
-// Loaded as a blocking script in <head> of every page (see Theme.ts for the toggle).
+// Loaded as a blocking script in <head> of every page. Theme.ts calls applyTheme for the toggle.
+
+// The browser bar color tags follow the system setting; a chosen theme overrides both.
+// Colors are the top of the sky: --colorSky500 and --colorNightSky900.
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
+  }
+}
+
 try {
   const theme = localStorage.getItem('theme');
-  if (theme === 'day' || theme === 'night') {
-    document.documentElement.dataset.theme = theme;
-    // The browser bar color tags follow the system setting; a stored choice overrides both.
-    // Same colors in Theme.ts: the top of the sky, --colorSky500 and --colorNightSky900.
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
-    }
-  }
+  if (theme === 'day' || theme === 'night') applyTheme(theme);
 } catch {}
 
 // Season: winter from December to February, otherwise summer (no attribute).
