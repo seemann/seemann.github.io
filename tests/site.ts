@@ -24,14 +24,15 @@ for (const path of ['/?season=winter', '/404.html?season=winter']) {
   }
 }
 
-test('the season follows the date', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2027-01-15T12:00:00'));
-  await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-season', 'winter');
-  await page.clock.setFixedTime(new Date('2027-07-15T12:00:00'));
-  await page.goto('/');
-  await expect(page.locator('html')).not.toHaveAttribute('data-season');
-});
+// The first and last day of winter and the days just outside it (getMonth counts from 0).
+for (const [date, winter] of [['2026-11-30', false], ['2026-12-01', true], ['2027-02-28', true], ['2027-03-01', false]] as const) {
+  test(`the season follows the date (${date})`, async ({ page }) => {
+    await page.clock.setFixedTime(new Date(`${date}T12:00:00`));
+    await page.goto('/');
+    if (winter) await expect(page.locator('html')).toHaveAttribute('data-season', 'winter');
+    else await expect(page.locator('html')).not.toHaveAttribute('data-season');
+  });
+}
 
 for (const path of ['/components.html', '/imprint.html', '/privacy.html', '/404.html']) {
   for (const colorScheme of ['light', 'dark'] as const) {

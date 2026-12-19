@@ -62,7 +62,7 @@
 
   /* Mops lies 5 pixels further right in winter. */
   [data-season='winter'] pixel-mops .zzz {
-    left: 88%;
+    left: 86%;
   }
 
   @keyframes zzz {

@@ -218,7 +218,9 @@
 
 /*
  * Snowfall: two layers of the same pixel flake tile at different sizes fall
- * at different speeds. One pseudo-element, so no markup on any page.
+ * at different speeds, blown sideways by the wind (1 pixel across per 3 down).
+ * Each layer moves a whole number of tiles per loop, so the loop has no seam.
+ * One pseudo-element, so no markup on any page.
  */
 [data-season='winter'] .sky::before {
   content: '';
@@ -226,13 +228,13 @@
   inset: 0 0 24px; /* not into the snow strip */
   background: var(--flake);
   mask: url('../images/snowfall.svg') 0 0 / 280px 280px, url('../images/snowfall.svg') 110px 60px / 420px 420px;
-  animation: snow 20s steps(120) infinite;
+  animation: snow 60s steps(360) infinite;
   pointer-events: none;
 }
 
 @keyframes snow {
   to {
-    mask-position: 0 280px, 140px 480px;
+    mask-position: 280px 840px, 530px 1320px;
   }
 }
 
