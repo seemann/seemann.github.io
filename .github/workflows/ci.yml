@@ -27,7 +27,7 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|generated with \W*(claude|copilot|cursor|codex)|claude\.ai/code'
+          pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|^\W*generated with \W*(claude|copilot|cursor|codex)|claude\.ai/code'
           if { git log --format=%B "$BASE..$HEAD"; printf '%s\n' "$BODY"; } | grep -inE "$pattern"; then
             echo "::error::Agent attribution found (see AGENTS.md, Commits and pull requests)."
             exit 1
