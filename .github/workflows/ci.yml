@@ -20,6 +20,8 @@ jobs:
         with:
           fetch-depth: 0 # the attribution check reads the commits of the pull request
       # Agent attribution is not allowed (AGENTS.md); human co-authors are fine.
+      # shortcut: catches the tools' default trailers, footer lines and links, not attribution
+      # written as free prose; that one is left to review.
       - name: Check commits and description for agent attribution
         if: github.event_name == 'pull_request'
         env:
@@ -27,7 +29,7 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|^\W*generated with \W*(claude|copilot|cursor|codex)|claude\.ai/code'
+          pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|^[^[:alnum:]]*generated with [^[:alnum:]]*(claude|copilot|cursor|codex)|claude\.ai/code|chatgpt\.com/codex'
           if { git log --format=%B "$BASE..$HEAD"; printf '%s\n' "$BODY"; } | grep -inE "$pattern"; then
             echo "::error::Agent attribution found (see AGENTS.md, Commits and pull requests)."
             exit 1
