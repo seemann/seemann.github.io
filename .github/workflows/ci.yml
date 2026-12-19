@@ -1,0 +1,40 @@
+name: CI
+
+# Builds and tests every pull request. deploy.yml calls it on master before deploying.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Check that committed sprites match src/sprites/data.ts
+        run: npm run sprites && git diff --exit-code
+      - id: playwrightCache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ hashFiles('package-lock.json') }}
+      - if: steps.playwrightCache.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.playwrightCache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
+      # Builds dist/ (tsc + vite) and tests it; see webServer in playwright.config.ts.
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
