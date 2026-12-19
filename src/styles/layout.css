@@ -100,7 +100,8 @@
   .cloud,
   .star,
   .spark,
-  .sky::before {
+  .sky::before,
+  .sky::after {
     animation: none;
   }
 }
@@ -219,22 +220,44 @@
 /*
  * Snowfall: two layers of the same pixel flake tile at different sizes fall
  * at different speeds, blown sideways by the wind (1 pixel across per 3 down).
- * Each layer moves a whole number of tiles per loop, so the loop has no seam.
- * One pseudo-element, so no markup on any page.
+ * Each layer is larger than the sky by one loop's distance and moves with
+ * transform, so the compositor runs it without repainting the sky. It moves
+ * a whole number of tiles per loop, so the loop has no seam, and whole
+ * pixels per step (1 across, 3 down), so the flakes stay crisp. Behind the sky's
+ * content, the snow strip covers the flakes at the bottom. No markup needed.
  */
-[data-season='winter'] .sky::before {
+[data-season='winter'] .sky {
+  isolation: isolate;
+}
+
+[data-season='winter'] .sky::before,
+[data-season='winter'] .sky::after {
   content: '';
   position: absolute;
-  inset: 0 0 24px; /* not into the snow strip */
+  z-index: -1;
+  inset: -840px 0 0 -280px;
   background: var(--flake);
-  mask: url('../images/snowfall.svg') 0 0 / 280px 280px, url('../images/snowfall.svg') 110px 60px / 420px 420px;
-  animation: snow 60s steps(360) infinite;
+  mask: url('../images/snowfall.svg') 0 0 / 280px 280px;
+  animation: snow 60s steps(280) infinite;
   pointer-events: none;
+}
+
+[data-season='winter'] .sky::after {
+  inset: -1260px 0 0 -420px;
+  mask: url('../images/snowfall.svg') 110px 60px / 420px 420px;
+  animation-name: snowFar;
+  animation-timing-function: steps(420);
 }
 
 @keyframes snow {
   to {
-    mask-position: 280px 840px, 530px 1320px;
+    transform: translate(280px, 840px);
+  }
+}
+
+@keyframes snowFar {
+  to {
+    transform: translate(420px, 1260px);
   }
 }
 
