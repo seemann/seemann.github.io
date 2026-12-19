@@ -62,13 +62,14 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   file, CSS next to it, scoped to the element and wrapped in `@layer components`.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
   the static SVGs in `src/images/` and the favicon; commit the result, CI fails if
-  it is out of date. Mops itself is drawn at runtime from the same grids.
+  it is out of date. Mops itself is drawn at runtime from the same grids;
+  `src/sprites/scene.ts` places the scene for both, so they line up.
 - Anything that moves must respect `prefers-reduced-motion`.
 - `public/theme.js` applies the stored night mode and the season before first
   paint; it is shared, never inline. Winter is December to February;
   `?season=winter` or `?season=summer` overrides the date for previews and tests.
 - `public/og.png` is a screenshot of the hero: retake it by hand when the hero
-  changes. Imprint and privacy pages are `noindex`; keep `robots.txt` and
+  changes. Every page except the home page is `noindex`; keep `robots.txt` and
   `sitemap.xml` in line (a test checks it).
 
 ## Commits and pull requests
@@ -86,10 +87,11 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **New CSS component:** `src/styles/components/<name>.css`, import it in
   `main.css` with `layer(components)`, add it to `components.html` in the day and
   the night section.
-- **New page:** add it to `input` in `vite.config.ts`, to the axe loop in
-  `tests/site.ts`. Either give it `<meta name="robots" content="noindex" />` or
-  list it in `sitemap.xml` and in the expected list of the "search engine files"
-  test.
+- **New page:** add it to `input` in `vite.config.ts` and to `subpages` in
+  `tests/site.ts` (axe and `noindex` checks), and give it
+  `<meta name="robots" content="noindex" />`. To have it indexed instead, ask
+  Manuel, then list it in `sitemap.xml` and in the expected list of the "search
+  engine files" test.
 - **Sprite change:** edit `src/sprites/data.ts`, run `npm run sprites`, commit the
   generated SVGs.
 - **Hero change:** tell Manuel that `public/og.png` needs a new screenshot.
