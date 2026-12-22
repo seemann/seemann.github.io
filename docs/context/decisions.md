@@ -11,8 +11,8 @@ something.
 ## No framework: Vite, vanilla TypeScript, native web components (#3)
 
 **Why:** The content is static and must be complete without JavaScript; only the
-night mode toggle and Mops need script. A framework would add dependencies and
-hydration for two small widgets.
+night mode toggle, the pause button and Mops need script. A framework would add
+dependencies and hydration for three small widgets.
 
 ## Naming: camelCase everywhere
 
@@ -46,11 +46,19 @@ sunken groove. Hover and focus slide the key and turn the groove green, which
 is easier to notice than an underline. Focus still shows the pixel cursor.
 **Trade-off:** Every button needs a `.key` element around its label.
 
+## A pause button on every page
+
+**Why:** WCAG 2.2.2 asks for a way to stop motion that starts by itself and runs
+for more than five seconds. `prefers-reduced-motion` alone only helps people who
+know that setting. With that setting the button is hidden, as nothing moves.
+The choice is stored and applies to all pages, so nobody has to pause twice.
+**Trade-off:** One more value in local storage, named in the privacy policy.
+
 ## `public/theme.js` runs before first paint
 
-**Why:** Applying the stored night mode and the season before the first paint
-avoids a flash of the wrong theme. It is a shared file, not inline: one source
-for every HTML page and for `Theme.ts` (`applyTheme`), cached across pages, and
+**Why:** Applying the stored night mode, the pause choice and the season before
+the first paint avoids a flash of the wrong theme. It is a shared file, not inline: one source
+for every HTML page, `Theme.ts` (`applyTheme`) and `Motion.ts` (`applyMotion`), cached across pages, and
 compatible with a CSP without `unsafe-inline`.
 **Trade-off:** One small render-blocking request.
 

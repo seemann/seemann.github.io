@@ -1,0 +1,60 @@
+/*
+ * Small square button: a raised key like the knob of the switch. Use on a
+ * <button aria-pressed> with an aria-label and one empty .icon inside.
+ * Off shows the pause icon, on shows the play icon.
+ */
+.iconButton {
+  --edgeLight: var(--knobLight);
+  --edgeShade: var(--knobShade);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 10px 3px; /* room for the frame and the target area below */
+  padding: 0;
+  border: 0;
+  background: var(--knob);
+  box-shadow:
+    inset 0 3px 0 var(--edgeLight),
+    inset 0 -3px 0 var(--edgeShade),
+    inset 3px 0 0 var(--edgeLight),
+    inset -3px 0 0 var(--edgeShade),
+    0 -3px 0 var(--frame),
+    0 3px 0 var(--frame),
+    -3px 0 0 var(--frame),
+    3px 0 0 var(--frame);
+  cursor: pointer;
+  --cursorLeft: -1.5rem; /* keeps the focus cursor clear of the frame */
+}
+
+.iconButton:active {
+  --edgeLight: var(--knobShade);
+  --edgeShade: var(--knobLight);
+}
+
+/* Extends the target to 44px without making the button look bigger. */
+.iconButton::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+.icon {
+  --sprite: url('../../images/iconPause.svg');
+  width: 14px;
+  height: 14px;
+  background: var(--onKnob);
+  mask: var(--sprite) 0 0 / 100% 100%;
+}
+
+[aria-pressed='true'] > .icon {
+  --sprite: url('../../images/iconPlay.svg');
+}
+
+/* Drawn with backgrounds and shadows only, like the switch. */
+@media (forced-colors: active) {
+  .iconButton {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,2 @@
+# scripts/sprites.ts writes LF; without this, every run marks the SVGs as changed on Windows.
+*.svg text eol=lf

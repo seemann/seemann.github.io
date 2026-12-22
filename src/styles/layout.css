@@ -99,16 +99,6 @@
   background: var(--star);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cloud,
-  .star,
-  .spark,
-  .sky::before,
-  .sky::after {
-    animation: none;
-  }
-}
-
 .topbar {
   display: flex;
   flex-wrap: wrap;
@@ -127,6 +117,12 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1.75rem; /* room for the focus cursor, as below */
+}
+
+/* Pause button and night mode switch. */
+.settings {
+  display: flex;
+  gap: 1.75rem; /* room for the focus cursor */
 }
 
 .nav ul {
@@ -172,6 +168,13 @@
   max-width: 48.75rem;
   margin-block-end: 2.25rem;
   color: var(--heroText);
+}
+
+/* Pages without the topbar: the pause button sits top right, at the same height as on the home page. */
+.hero > pixel-motion {
+  position: absolute;
+  top: 0;
+  right: var(--pageGutter);
 }
 
 /* Subpages and the style guide: a shorter intro without the big top gap. */
@@ -262,6 +265,24 @@
   to {
     transform: translate(420px, 1260px);
   }
+}
+
+/* Still sky. After the snow and as specific, so it wins. Without JavaScript the pause button cannot work. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .cloud,
+  .star,
+  .spark,
+  [data-season='winter'] .sky::before,
+  [data-season='winter'] .sky::after {
+    animation: none;
+  }
+}
+
+/* The pause button (Motion.ts) freezes the sky where it is. */
+[data-motion='paused'] :is(.cloud, .star, .spark),
+[data-motion='paused'] .sky::before,
+[data-motion='paused'] .sky::after {
+  animation-play-state: paused;
 }
 
 .content {

@@ -50,7 +50,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 ## Rules for the code
 
 - **All content is semantic HTML** and the page stays readable without JavaScript.
-  JS only adds extras (night mode toggle, Mops). Nothing may shift when it loads.
+  JS only adds extras (night mode toggle, pause button, Mops). Nothing may shift when it loads.
 - **CSS** lives in `src/styles/` in layers `tokens, theme, base, layout, components,
   utilities` (order in `main.css`). Every page links `main.css` in `<head>`.
   `tokens.css` holds raw values, `theme.css` holds meaning (`--accent`, `--frame`)
@@ -58,15 +58,16 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   component in `components/`, flat classes on plain HTML.
 - **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
   never with margins that meet a neighbor's or a parent's margin.
-- **Web components** only where JS is needed (`Mops.ts`, `Theme.ts`), one class per
+- **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
   file, CSS next to it, scoped to the element and wrapped in `@layer components`.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
   the static SVGs in `src/images/` and the favicon; commit the result, CI fails if
   it is out of date. Mops itself is drawn at runtime from the same grids;
   `src/sprites/scene.ts` places the scene for both, so they line up.
-- Anything that moves must respect `prefers-reduced-motion`.
-- `public/theme.js` applies the stored night mode and the season before first
-  paint; it is shared, never inline. Winter is December to February;
+- Anything that moves must respect `prefers-reduced-motion` and stop when the pause
+  button sets `data-motion="paused"` on `<html>`. Every page has that button.
+- `public/theme.js` applies the stored night mode, the pause choice and the season
+  before first paint; it is shared, never inline. Winter is December to February;
   `?season=winter` or `?season=summer` overrides the date for previews and tests.
 - `public/og.png` is a screenshot of the hero: retake it by hand when the hero
   changes. Every page except the home page is `noindex`; keep `robots.txt` and
@@ -87,7 +88,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **New CSS component:** `src/styles/components/<name>.css`, import it in
   `main.css` with `layer(components)`, add it to `components.html` in the day and
   the night section.
-- **New page:** add it to `input` in `vite.config.ts` and to `subpages` in
+- **New page:** include `<pixel-motion>` (copy it from `imprint.html`), add it to `input` in `vite.config.ts` and to `subpages` in
   `tests/site.ts` (axe and `noindex` checks), and give it
   `<meta name="robots" content="noindex" />`. To have it indexed instead, ask
   the site owner, then list it in `sitemap.xml` and in the expected list of the
