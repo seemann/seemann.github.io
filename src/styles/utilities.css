@@ -39,6 +39,11 @@
   text-underline-offset: 5px;
 }
 
+/* A button slides its key instead of underlining the label. */
+.button:focus-visible {
+  text-decoration: none;
+}
+
 /* Anchors the cursor; the skip link is already positioned and must stay out of the flow. */
 :is(a, button):focus-visible:not(.skip) {
   position: relative;

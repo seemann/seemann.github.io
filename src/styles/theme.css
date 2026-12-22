@@ -43,6 +43,11 @@
   --knobShade: light-dark(var(--colorSand400), var(--colorDusk600));
   --onKnob: light-dark(var(--colorWood700), var(--colorMoonlight100));
 
+  /* Button: a key in the same groove. Darker than the knob at night to keep 4.5:1 for its label */
+  --key: light-dark(var(--colorCream50), var(--colorDusk600));
+  --keyShade: light-dark(var(--colorSand400), var(--colorNight700));
+  --grooveOnShadow: light-dark(var(--colorGrassNight700), var(--colorGrassNight600));
+
   --outline: var(--colorOutline);
   --focus: light-dark(var(--colorBark900), var(--colorMoonlight100));
 

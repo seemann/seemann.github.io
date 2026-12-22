@@ -93,6 +93,23 @@ test('focused links show the pixel cursor and a thick underline', async ({ page 
   expect(style).toEqual({ cursor: '""', underline: 'underline', thickness: '3px' });
 });
 
+test('buttons slide their key on hover and focus, without an underline', async ({ page }) => {
+  await page.goto('/');
+  const button = page.getByRole('link', { name: 'GitHub', exact: true });
+  const key = button.locator('.key');
+  await expect(key).toHaveCSS('transform', 'none');
+  await button.hover();
+  await expect(key).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 12, 0)');
+  await page.mouse.move(0, 0);
+  await expect(key).toHaveCSS('transform', 'none');
+  await button.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(key).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 12, 0)');
+  await expect(button).toHaveCSS('text-decoration-line', 'none');
+});
+
 test('night mode toggle switches the theme and remembers it', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
