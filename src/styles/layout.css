@@ -7,7 +7,7 @@
 
 .sky {
   position: relative;
-  overflow: hidden;
+  overflow: clip; /* hidden would let anchors scroll the sky, as the snow reaches below it */
   container-type: inline-size; /* clouds drift in cqw, the sky's width */
   padding-block-start: var(--space6);
   background: linear-gradient(var(--skyTop), var(--skyBottom) 300px);
