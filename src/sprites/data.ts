@@ -35,8 +35,7 @@ const scenePalette: Record<string, string> = {
   'K': '#DCCDB6'
 };
 
-export const mopsFrames = ['sit', 'blink', 'loaf', 'drowsy', 'sleep', 'stretch', 'walk1', 'walk2'] as const;
-export type MopsFrame = (typeof mopsFrames)[number];
+export type MopsFrame = 'sit' | 'blink' | 'loaf' | 'drowsy' | 'sleep' | 'stretch' | 'walk1' | 'walk2';
 
 export const mops: Record<MopsFrame, Sprite> = {
   sit: { palette: scenePalette, rows: [
@@ -387,6 +386,14 @@ export const iconSun: Sprite = {
 export const iconMoon: Sprite = {
   palette: monoPalette,
   rows: ['..OOO..', '.OO....', 'OO.....', 'OO.....', 'OO.....', '.OO....', '..OOO..'],
+};
+export const iconPause: Sprite = {
+  palette: monoPalette,
+  rows: ['.......', '.OO.OO.', '.OO.OO.', '.OO.OO.', '.OO.OO.', '.OO.OO.', '.......'],
+};
+export const iconPlay: Sprite = {
+  palette: monoPalette,
+  rows: ['.O.....', '.OOO...', '.OOOO..', '.OOOOO.', '.OOOO..', '.OOO...', '.O.....'],
 };
 
 const flowerRows = ['..P..', '.PCP.', '..P..', '..U..', '.UU..', '..UU.', '..U..'];

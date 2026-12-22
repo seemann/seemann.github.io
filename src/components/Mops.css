@@ -77,6 +77,10 @@
     }
   }
 
+  [data-motion='paused'] pixel-mops .zzz {
+    animation: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     pixel-mops .zzz {
       animation: none;

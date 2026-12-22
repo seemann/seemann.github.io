@@ -72,3 +72,11 @@
     transition: transform 120ms steps(4);
   }
 }
+
+/* Forced colors drop the shadows, so a real border takes the frame's place. */
+@media (forced-colors: active) {
+  .button {
+    margin: 0;
+    border: 3px solid;
+  }
+}

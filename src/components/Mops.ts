@@ -30,12 +30,14 @@ const lieDown: Steps = [
 const wakeUp: Steps = [['drowsy', 400], ['loaf', 500], ['stretch', 1300], ['sit', 700], ['blink', 150], ['sit', 4000], ...lieDown];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+/** No animation: by system setting or by the pause button (Motion.ts). */
+const isStill = () => reducedMotion.matches || document.documentElement.dataset.motion === 'paused';
 
 /**
  * <pixel-mops>: Mops falls asleep after the page loads. Pressing the button
  * while Mops lies wakes Mops up for a stretch; pressing it while Mops is up
  * (or after a while on its own) Mops turns around once and lies down again.
- * With reduced motion there is no animation: the button switches between
+ * With reduced motion or while paused there is no animation: the button switches between
  * sitting and sleeping.
  */
 export class Mops extends HTMLElement {
@@ -56,6 +58,7 @@ export class Mops extends HTMLElement {
     this.#zzz = this.querySelector('.zzz')!;
     this.#button.addEventListener('click', this.#wake);
     reducedMotion.addEventListener('change', this.#reset);
+    document.addEventListener('motionchange', this.#reset);
     this.#reset();
   }
 
@@ -63,16 +66,17 @@ export class Mops extends HTMLElement {
     this.#stop();
     this.#button.removeEventListener('click', this.#wake);
     reducedMotion.removeEventListener('change', this.#reset);
+    document.removeEventListener('motionchange', this.#reset);
   }
 
   #reset = () => {
     this.#stop();
-    if (reducedMotion.matches) this.#show('sleep');
+    if (isStill()) this.#show('sleep');
     else this.#play(fallAsleep);
   };
 
   #wake = () => {
-    if (reducedMotion.matches) {
+    if (isStill()) {
       this.#show(this.#frame === 'sleep' ? 'sit' : 'sleep');
       return;
     }

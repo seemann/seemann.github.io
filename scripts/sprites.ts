@@ -12,6 +12,8 @@ const files: Record<string, data.Sprite> = {
   moon: data.moon,
   iconSun: data.iconSun,
   iconMoon: data.iconMoon,
+  iconPause: data.iconPause,
+  iconPlay: data.iconPlay,
   flowerYellow: data.flowerYellow,
   flowerPink: data.flowerPink,
   coin: data.coin,

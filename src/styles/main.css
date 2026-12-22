@@ -7,6 +7,7 @@
 @import './layout.css' layer(layout);
 @import './components/button.css' layer(components);
 @import './components/switch.css' layer(components);
+@import './components/iconButton.css' layer(components);
 @import './components/panel.css' layer(components);
 @import './components/card.css' layer(components);
 @import './components/tag.css' layer(components);
