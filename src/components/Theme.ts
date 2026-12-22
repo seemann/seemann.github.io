@@ -14,11 +14,9 @@ const systemNight = matchMedia('(prefers-color-scheme: dark)');
 
 export class Theme extends HTMLElement {
   #button!: HTMLButtonElement;
-  #state!: HTMLElement;
 
   connectedCallback() {
     this.#button = this.querySelector('button')!;
-    this.#state = this.querySelector('[data-state]')!;
     this.#button.addEventListener('click', this.#toggle);
     systemNight.addEventListener('change', this.#render);
     this.#render();
@@ -47,9 +45,7 @@ export class Theme extends HTMLElement {
   };
 
   #render = () => {
-    const night = this.#isNight();
-    this.#button.setAttribute('aria-pressed', String(night));
-    this.#state.textContent = night ? 'on' : 'off';
+    this.#button.setAttribute('aria-pressed', String(this.#isNight()));
   };
 }
 

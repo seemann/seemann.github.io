@@ -43,6 +43,9 @@
   --colorSand200: #ebd3a8;
   --colorWood700: #6b4429;
   --colorWood600: #7a4e2d;
+  --colorOak600: #8f6238;
+  --colorOak400: #b98a58;
+  --colorSand400: #d3b27c;
   --colorChestnut800: #5a3418;
   --colorBark900: #3b2a1e;
   --colorBark600: #66503f;
@@ -54,8 +57,10 @@
   --colorNightSky700: #2b3152;
   --colorNight900: #1e2236;
   --colorNight800: #2c2f45;
+  --colorNight700: #33365a;
   --colorDusk600: #4a4466;
   --colorDusk400: #6b73a6;
+  --colorDusk200: #a3abd8;
   --colorMoonlight100: #ffe7b0;
   --colorParchment300: #cdbea6;
   --colorMeadow300: #8fc163;

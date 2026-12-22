@@ -34,7 +34,15 @@
   --trim: light-dark(var(--colorSand200), var(--colorDusk600));
   --wood: light-dark(var(--colorWood700), var(--colorWood600));
   --onWood: var(--colorCream50);
-  --iconSun: var(--colorWood700);
+
+  /* Switch: raised knob in a sunken groove, lit from the top left */
+  --groove: light-dark(var(--colorOak400), var(--colorNight700));
+  --grooveShadow: light-dark(var(--colorOak600), var(--colorNightSky900));
+  --knob: light-dark(var(--colorCream50), var(--colorDusk400));
+  --knobLight: light-dark(var(--colorCloud), var(--colorDusk200));
+  --knobShade: light-dark(var(--colorSand400), var(--colorDusk600));
+  --onKnob: light-dark(var(--colorWood700), var(--colorMoonlight100));
+
   --outline: var(--colorOutline);
   --focus: light-dark(var(--colorBark900), var(--colorMoonlight100));
 
