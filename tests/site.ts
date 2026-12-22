@@ -183,6 +183,22 @@ test('skip link moves focus to the main content', async ({ page }) => {
   await expect(page.locator('main')).toBeFocused();
 });
 
+test('the logo leads home and the header stays in place', async ({ page }) => {
+  await page.goto('/?season=winter');
+  // Halfway through its loop the snow reaches below the sky, but nothing may scroll the sky itself.
+  const scrolled = await page.locator('.sky').evaluate((sky) => {
+    for (const animation of sky.getAnimations({ subtree: true })) animation.currentTime = 30_000;
+    sky.scrollTop = 50;
+    return sky.scrollTop;
+  });
+  expect(scrolled).toBe(0);
+
+  await page.evaluate(() => window.scrollTo({ top: 60, behavior: 'instant' }));
+  await page.getByRole('link', { name: 'Manuel Seemann, home' }).click();
+  await expect(page).toHaveURL('/');
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('search engine files are consistent', async ({ page, request }) => {
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toMatch(/^Sitemap: https:\/\/www\.manuelseemann\.de\/sitemap\.xml$/m);
