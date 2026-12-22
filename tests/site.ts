@@ -99,6 +99,13 @@ test('night mode toggle switches the theme and remembers it', async ({ page }) =
   const toggle = page.getByRole('button', { name: 'night mode' });
   await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 
+  // Small to look at, but the target stays 44px high: a tap above the frame counts.
+  const box = (await toggle.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y - 9);
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height + 9);
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
   await toggle.focus();
   await page.keyboard.press('Enter');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
