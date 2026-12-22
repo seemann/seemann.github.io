@@ -39,6 +39,13 @@ declared, not where it is used.
 **Why:** Plain `light` does not stop Safari's adaptive dark mode from darkening
 the chosen day theme when the system is dark; `only light` does.
 
+## Buttons slide a key instead of underlining
+
+**Why:** Buttons share the look of the night mode switch: a raised key in a
+sunken groove. Hover and focus slide the key and turn the groove green, which
+is easier to notice than an underline. Focus still shows the pixel cursor.
+**Trade-off:** Every button needs a `.key` element around its label.
+
 ## `public/theme.js` runs before first paint
 
 **Why:** Applying the stored night mode and the season before the first paint
