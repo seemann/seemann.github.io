@@ -3,6 +3,8 @@ name: CI
 # Builds and tests every pull request. deploy.yml calls it on master before deploying.
 on:
   pull_request:
+    # The defaults plus `edited`, so fixing the description reruns the attribution check.
+    types: [opened, synchronize, reopened, edited]
   workflow_call:
 
 permissions:
