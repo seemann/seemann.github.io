@@ -39,6 +39,15 @@ declared, not where it is used.
 **Why:** Plain `light` does not stop Safari's adaptive dark mode from darkening
 the chosen day theme when the system is dark; `only light` does.
 
+## Every page opts out of Dark Reader with `darkreader-lock`
+
+**Why:** Firefox for iOS showed both themes in wrong colors with its website dark
+mode on. The colors match what the Dark Reader library does to the page: it
+rewrites them by script, so `color-scheme: only light` does not stop it. The site
+has its own night mode, and Dark Reader leaves pages with this meta tag alone.
+**Trade-off:** People who use Dark Reader elsewhere, such as the desktop
+extension, get the site's own themes too.
+
 ## Buttons slide a key instead of underlining
 
 **Why:** Buttons share the look of the night mode switch: a raised key in a

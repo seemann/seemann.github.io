@@ -88,7 +88,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **New CSS component:** `src/styles/components/<name>.css`, import it in
   `main.css` with `layer(components)`, add it to `components.html` in the day and
   the night section.
-- **New page:** include `<pixel-motion>` (copy it from `imprint.html`), add it to `input` in `vite.config.ts` and to `subpages` in
+- **New page:** include `<pixel-motion>` and `<meta name="darkreader-lock" />`
+  (copy both from `imprint.html`), add it to `input` in `vite.config.ts` and to `subpages` in
   `tests/site.ts` (axe and `noindex` checks), and give it
   `<meta name="robots" content="noindex" />`. To have it indexed instead, ask
   the site owner, then list it in `sitemap.xml` and in the expected list of the
