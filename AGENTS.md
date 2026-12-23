@@ -33,9 +33,10 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - Vite + vanilla TypeScript + native web components. No framework, no CSS
   preprocessor. Dev dependencies stay Vite, TypeScript and Playwright with axe.
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
-  every page in both themes, page without JS, layout shift, focus, Mops, night mode).
+  every page in both themes, page without JS, layout shift, focus, Mops, night mode)
+  in Chromium, Firefox and WebKit. Missing browsers: `npx playwright install --with-deps`.
 - `.github/workflows/ci.yml` builds and tests every PR; `deploy.yml` runs it on
-  push to `master` and then deploys `dist/`.
+  push to `master` and then deploys `dist/`. `review.yml` has a fresh agent review every PR.
 
 ## Naming
 
@@ -76,14 +77,35 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   changes. Every page except the home page is `noindex`; keep `robots.txt` and
   `sitemap.xml` in line (a test checks it).
 
+## From task to merge
+
+1. **Before you start:** ask everything you need to know, in one go. For a large task,
+   agree on a plan first.
+2. **Pull request:** open it as a draft. When it is done (see below), give it one label,
+   then mark it ready, which starts the review:
+   - `automerge`: fixes, tests, cleanup and small changes that leave the look and the
+     texts of the site as they are.
+   - `needs review`: everything else, always for design, visible texts, dependencies,
+     workflows, settings and rules (`AGENTS.md`, `decisions.md`), large tasks, and
+     whenever you are unsure. Say in the description what Manuel should look at.
+3. **Review:** fix what the reviewer finds, or reply to the comment why not and rerun the
+   review. Resolve a comment once it is settled. After three rounds with blocking
+   findings, stop, switch the label to `needs review` and ask Manuel.
+4. **Merge:** with `automerge` and only after the review of the last commit is green, turn on
+   GitHub's auto-merge (squash). Never merge past a red or missing check. With
+   `needs review`, Manuel merges. Every merge goes live at once.
+
+Never remove `needs review` yourself, and never weaken a test or the review to get a
+green check.
+
 ## Commits and pull requests
 
 - Commits an agent makes for Manuel: author and committer
   Manuel Seemann <265428+seemann@users.noreply.github.com>, never the agent's
   identity. Contributions from other people keep their own authors.
 - No agent attribution: no `Co-Authored-By`, `Assisted-by` or similar trailers,
-  session links or "Generated with …" lines in commits or PR descriptions.
-  CI fails a pull request that has one; human co-authors are fine.
+  session links or "Generated with …" lines in commits. CI fails a pull request that
+  has one; human co-authors are fine. In PR descriptions such a line may stay.
 - Branch names without a tool prefix such as `claude/`.
 
 ## Recipes

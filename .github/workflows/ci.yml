@@ -3,8 +3,6 @@ name: CI
 # Builds and tests every pull request. deploy.yml calls it on master before deploying.
 on:
   pull_request:
-    # The defaults plus `edited`, so fixing the description reruns the attribution check.
-    types: [opened, synchronize, reopened, edited]
   workflow_call:
 
 permissions:
@@ -21,18 +19,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # the attribution check reads the commits of the pull request
-      # Agent attribution is not allowed (AGENTS.md); human co-authors are fine.
+      # Agent attribution is not allowed in commits (AGENTS.md); human co-authors are fine.
       # shortcut: catches the tools' default trailers, footer lines and links, not attribution
       # written as free prose; that one is left to review.
-      - name: Check commits and description for agent attribution
+      - name: Check commits for agent attribution
         if: github.event_name == 'pull_request'
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-          BODY: ${{ github.event.pull_request.body }}
         run: |
           pattern='^(co-authored-by|assisted-by):.*(claude|anthropic|copilot|cursor|codex|openai|gemini)|^[^[:alnum:]]*generated with [^[:alnum:]]*(claude|copilot|cursor|codex)|claude\.ai/code|chatgpt\.com/codex'
-          if { git log --format=%B "$BASE..$HEAD"; printf '%s\n' "$BODY"; } | grep -inE "$pattern"; then
+          if git log --format=%B "$BASE..$HEAD" | grep -inE "$pattern"; then
             echo "::error::Agent attribution found (see AGENTS.md, Commits and pull requests)."
             exit 1
           fi
@@ -47,11 +44,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ hashFiles('package-lock.json') }}
+          key: playwright-all-${{ hashFiles('package-lock.json') }}
       - if: steps.playwrightCache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps
       - if: steps.playwrightCache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps chromium
+        run: npx playwright install-deps
       # Builds dist/ (tsc + vite) and tests it; see webServer in playwright.config.ts.
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
