@@ -45,7 +45,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   classes (`.button.small`).
 - Exceptions only where the platform or a tool requires them: custom element tags
   (`pixel-` prefix), `data-*`/`aria-*`, `<meta name>` values, file extensions,
-  `vite.config.ts`, `playwright.config.ts`, `package-lock.json`.
+  `vite.config.ts`, `playwright.config.ts`, `package-lock.json`, `apple-touch-icon.png`.
 
 ## Rules for the code
 
@@ -61,7 +61,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
   file, CSS next to it, scoped to the element and wrapped in `@layer components`.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
-  the static SVGs in `src/images/` and the favicon; commit the result, CI fails if
+  the static SVGs in `src/images/` and the favicons in `public/` (SVG, ICO, Apple touch
+  icon) from their own 16-pixel grid `favicon`; commit the result, CI fails if
   it is out of date. Mops itself is drawn at runtime from the same grids;
   `src/sprites/scene.ts` places the scene for both, so they line up.
 - Anything that moves must respect `prefers-reduced-motion` and stop when the pause

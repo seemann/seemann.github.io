@@ -70,6 +70,14 @@ complete without JavaScript.
 **Trade-off:** Generated files live in the repo. CI regenerates them and fails on
 a diff, so they never drift from the grids.
 
+## Three favicon files with their own grid
+
+**Why:** Browsers use the SVG. `favicon.ico` serves Safari before version 26 and tools
+that request that path directly, `apple-touch-icon.png` serves the iOS home screen.
+No manifest, as the site is not an installable app. The logo's head is 17 pixels
+wide, which gives uneven pixels at 16 and 32 px, so the favicons use a 16-pixel version.
+**Trade-off:** A change to the head has to be made in both grids.
+
 ## Winter theme from December to February (#6)
 
 **Why:** The season follows the date; `?season=winter` or `?season=summer`
