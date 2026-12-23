@@ -6,6 +6,7 @@
   margin: 4px;
   padding: var(--space6) 1.625rem;
   background: var(--surface);
+  color: var(--text);
   box-shadow:
     0 -4px 0 var(--frame),
     0 4px 0 var(--frame),

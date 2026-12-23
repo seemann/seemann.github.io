@@ -358,6 +358,7 @@
 }
 
 .footer {
+  --focus: var(--onWood);
   background: var(--wood);
   color: var(--onWood);
 }
