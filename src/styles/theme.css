@@ -36,6 +36,7 @@
   --onSea: var(--colorCream50);
   --seaTitle: var(--colorMoonlight100);
   --chip: light-dark(var(--colorSea800), var(--colorSeaNight900));
+  --onChip: var(--colorCream50);
   --chipFrame: light-dark(var(--colorSea300), var(--colorSeaNight500));
 
   --heroName: light-dark(var(--colorChestnut800), var(--colorMoonlight100));

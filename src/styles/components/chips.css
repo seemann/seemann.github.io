@@ -1,9 +1,8 @@
-/* Short labels in a row, such as the tools. Colored for the water: use inside .sea. */
+/* Short labels in a row, such as the tools. */
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space3);
-  margin-block-start: var(--space8);
   padding: 0;
   list-style: none;
   font-size: var(--textSm);
@@ -12,6 +11,7 @@
 .chips li {
   padding: 2px 10px;
   background: var(--chip);
+  color: var(--onChip);
   box-shadow:
     0 -2px 0 var(--chipFrame),
     0 2px 0 var(--chipFrame),

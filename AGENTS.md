@@ -88,7 +88,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 - **New CSS component:** `src/styles/components/<name>.css`, import it in
   `main.css` with `layer(components)`, add it to `components.html` in the day and
-  the night section.
+  the night section, on its own and not inside another component. Scenes (`.sky`,
+  `.sea`) are parts of a page, not building blocks: they get no entry there.
 - **New page:** include `<pixel-motion>` and `<meta name="darkreader-lock" />`
   (copy both from `imprint.html`), add it to `input` in `vite.config.ts` and to `subpages` in
   `tests/site.ts` (axe and `noindex` checks), and give it

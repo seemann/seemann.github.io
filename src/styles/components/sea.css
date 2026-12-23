@@ -79,5 +79,6 @@ main:focus-visible .sea > .container {
 }
 
 .sea .grid {
+  margin-block-end: var(--space8);
   gap: var(--space8) var(--space14);
 }
