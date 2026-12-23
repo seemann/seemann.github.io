@@ -23,9 +23,12 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   navigation with visible focus, contrast of at least 4.5:1 for text. The
   site must be exemplary here.
 - Code, comments and commit messages in English.
-- **Public texts name roles, not people:** in docs, comments, commits, pull requests and
-  labels write "the site owner", not the name, and give the reason for a decision, not
-  who did what in the process.
+- **Public texts are written for strangers.** This covers docs, comments, commits, pull
+  requests and labels. State the rule or the reason, nothing about the people behind it:
+  - Write "the site owner", not the name, and not who did what in the process.
+  - Leave out accounts, subscriptions, payment, and how a check could be bypassed. Raise
+    such points with the site owner directly.
+  - No praise and no self-criticism.
 - **If a rule here blocks the task,** do not work around it silently: say which
   rule and why, and ask. If you change a rule or a decision, update this file or
   `docs/context/decisions.md` in the same change.
