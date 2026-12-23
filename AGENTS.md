@@ -65,7 +65,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   A component never knows where it stands: a region that needs other colors
   overrides its tokens (`.sea` sets `--chip`), background and text color together.
 - **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
-  never with margins that meet a neighbor's or a parent's margin.
+  so that no margin meets a neighbor's or a parent's margin.
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
   file, CSS next to it, scoped to the element and wrapped in `@layer components`.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
@@ -105,8 +105,9 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
    squash-merge directly. Never merge past a red or missing check. With
    `needs review`, the site owner merges. Every merge goes live at once.
 
-Never remove `needs review` yourself, and never weaken a test or the review to get a
-green check.
+Only the site owner clears `needs review`. When a check is red, fix the cause.
+Never weaken a test or the review just to turn it green. If the test itself
+is wrong, correct it, explain why in the PR and label it `needs review`.
 
 ## Commits and pull requests
 
