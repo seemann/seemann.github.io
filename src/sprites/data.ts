@@ -328,6 +328,23 @@ export const mopsHead: Sprite = { palette: scenePalette, rows: [
     '...OOOOOOOOOOO...',
   ] };
 
+/** The head on an even 16-pixel grid, so favicons scale to 16, 32 and 144 px without uneven pixels. */
+export const favicon: Sprite = { palette: scenePalette, rows: [
+    '..O..........O..',
+    '.OBO........OBO.',
+    '.OPBO......OBPO.',
+    'OBPPBOOOOOOBPPBO',
+    'OBLLBBBBBBBBLLBO',
+    'OBLBBDBDDBDBBLBO',
+    'OBBBBBDBBDBBBBBO',
+    'OBBEEBBBBBBEEBBO',
+    'OBBEGBBBBBBEGBBO',
+    'OCCBBBBPPBBBBCCO',
+    '.OBBBBBWWBBBBBO.',
+    '..OBBBWWWWBBBO..',
+    '...OOOOOOOOOO...',
+  ] };
+
 const iconPalette: Record<string, string> = {
   'O': '#2A211C',
   'Y': '#F6D365',

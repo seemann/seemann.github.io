@@ -306,6 +306,24 @@ test('search engine files are consistent', async ({ page, request }) => {
   }
 });
 
+test('every page links the favicons, and they load', async ({ page }) => {
+  for (const path of ['/', ...subpages]) {
+    await page.goto(path);
+    const hrefs = await page.locator('link[rel=icon], link[rel=apple-touch-icon]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(hrefs).toEqual(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']);
+  }
+  // Browsers decode each file at its size. The preview server answers unknown paths with HTML, so a status alone proves nothing.
+  for (const [href, size] of [['/favicon.ico', 32], ['/favicon.svg', null], ['/apple-touch-icon.png', 180]] as const) {
+    const width = await page.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return image.naturalWidth;
+    }, href);
+    if (size) expect(width).toBe(size);
+  }
+});
+
 // The artwork spans these pixels of the scene's 50: sunflower to crate, snowman to crate.
 for (const [season, left, right] of [['summer', 1, 44], ['winter', 0, 49]] as const) {
   test(`Mops is centered on narrow screens (${season})`, async ({ page }) => {
