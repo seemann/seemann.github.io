@@ -99,7 +99,13 @@ across the page. The water plays on the name Seemann (German for sailor). A bank
 of earth joins it to the meadow above, and by day the sand of the seabed has the page color,
 so the next section continues on it.
 **Trade-off:** Eleven more color tokens, ten more sprites and a taller section.
-The scene stands still, so it needs no pause handling.
+
+## Fish cross the sea, bubbles rise
+
+**Why:** They move like the clouds in the sky, so both scenes belong together, and
+slowly enough not to distract from the text. Fish stay below the text, bubbles
+beside or below it. They stop with the pause button, with reduced motion and
+without JavaScript, like the sky.
 
 ## CI and deploy are separate workflows (#9)
 

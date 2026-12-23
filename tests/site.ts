@@ -70,7 +70,9 @@ test('home page is complete without JavaScript', async ({ browser }) => {
   // Mops' scene is there as a static image; the night mode toggle needs JS and stays hidden.
   await expect(page.locator('pixel-mops img.summer')).toBeVisible();
   await expect(page.getByRole('button', { name: 'night mode' })).toBeHidden();
+  // Nor does the pause button, so nothing may move.
   await expect(page.getByRole('button', { name: 'pause animations' })).toBeHidden();
+  expect(await moving(page)).toEqual([]);
   await context.close();
 });
 
@@ -140,11 +142,11 @@ const moving = (page: Page) =>
       .filter((name) => name !== 'overscroll'),
   );
 
-for (const [season, colorScheme, expected] of [['winter', 'light', 'snow'], ['summer', 'light', 'drift'], ['summer', 'dark', 'twinkle']] as const) {
+for (const [season, colorScheme, expected] of [['winter', 'light', ['snow', 'swim', 'rise']], ['summer', 'light', ['drift', 'swim', 'rise']], ['summer', 'dark', ['twinkle', 'swim', 'rise']]] as const) {
   test(`the pause button stops everything that moves (${season}, ${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto(`/?season=${season}`);
-    expect(await moving(page)).toContain(expected);
+    expect(await moving(page)).toEqual(expect.arrayContaining([...expected]));
 
     const pause = page.getByRole('button', { name: 'pause animations' });
     const mops = page.getByRole('button', { name: 'Pixel cat Mops awake' });
@@ -162,7 +164,7 @@ for (const [season, colorScheme, expected] of [['winter', 'light', 'snow'], ['su
 
     await pause.click();
     await expect(pause).toHaveAttribute('aria-pressed', 'false');
-    expect(await moving(page)).toContain(expected);
+    expect(await moving(page)).toEqual(expect.arrayContaining([...expected]));
   });
 }
 
