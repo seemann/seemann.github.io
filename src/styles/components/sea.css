@@ -75,7 +75,8 @@ main:focus-visible .sea > .container {
 
 /*
  * Fish cross the sea like the clouds cross the sky (layout.css) and bob on
- * the way; the keyframes pin left to 0. Bubbles rise from --rise below their
+ * the way; the keyframes pin left to 0. The way is a multiple of the 330 steps,
+ * so each step is whole pixels and the fish stay crisp. Bubbles rise from --rise below their
  * inline spot to --rise above it and pop just before. Without motion, everything
  * stays at its inline spot.
  */
@@ -102,7 +103,7 @@ main:focus-visible .sea > .container {
 
   to {
     left: 0;
-    translate: 100cqw;
+    translate: calc(round(up, 100cqw + 56px, 330px) - 100%); /* 56px: the widest fish */
   }
 }
 

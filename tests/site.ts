@@ -168,6 +168,24 @@ for (const [season, colorScheme, expected] of [['winter', 'light', ['snow', 'swi
   });
 }
 
+test('fish and bubbles move in whole pixels, so they stay crisp', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/');
+  const blurred = await page.locator('.fish, .bubble').evaluateAll((sprites) =>
+    sprites.flatMap((sprite) => {
+      const animation = sprite.getAnimations().find((a) => ['swim', 'rise'].includes((a as CSSAnimation).animationName))!;
+      animation.pause();
+      const start = sprite.getBoundingClientRect();
+      return Array.from({ length: 40 }, (_, i) => {
+        animation.currentTime = i * 1230;
+        const { x, y } = sprite.getBoundingClientRect();
+        return [x - start.x, y - start.y];
+      }).filter((move) => move.some((px) => Math.abs(px - Math.round(px)) > 0.02));
+    }),
+  );
+  expect(blurred).toEqual([]);
+});
+
 test('the pause choice applies to every page, and any page can change it', async ({ page }) => {
   const pause = page.getByRole('button', { name: 'pause animations' });
   const pages = ['/', ...subpages];
