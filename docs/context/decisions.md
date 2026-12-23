@@ -124,16 +124,15 @@ squash merges take only the title, so it never reaches the history.
 ## A fresh agent reviews every pull request, small ones merge by themselves
 
 **Why:** Reviews found bugs that all tests had missed, such as an invisible focus and
-blurred fish. A new session does not share the author's assumptions. It runs as a GitHub Action, so it works the same for cloud and
-local sessions. Its job is red while blocking findings are open, so it can be a required
-check. Design, texts and rules stay with the site owner.
-**Trade-off:** Each review uses the site owner's Claude subscription. The label is an agent's
-judgment, checked only by another agent, and a merge goes live at once. A script keeps
-`automerge` off workflows, rules and dependencies.
+blurred fish. A new session does not share the author's assumptions. It runs as a
+GitHub Action, so it works the same for cloud and local sessions. Its job is red while
+blocking findings are open, so it can be a required check. Design, texts and rules stay
+with the site owner, and a script keeps `automerge` off workflows, rules and dependencies.
+**Trade-off:** Each review costs usage and takes about a minute. A merge goes live at once.
 
 ## Tests run in three browsers
 
-**Why:** Safari and Firefox had bugs of their own (#7, and Firefox for iOS), and only
-Chromium was tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
+**Why:** Some bugs showed only in Safari (#7) or Firefox for iOS, and only Chromium was
+tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
 Layout shift is measured in Chromium only, as the other two do not report it.
 **Trade-off:** `npm test` takes about three times as long.

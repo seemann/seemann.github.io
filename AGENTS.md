@@ -8,9 +8,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 - Personal one-page website for **manuelseemann.de** on **GitHub Pages**
   (`public/CNAME` points to `www.manuelseemann.de`; do not remove it).
-- Owner: Manuel Seemann, a senior frontend developer. Code and design must look
-  professional and well-crafted, but stay simple. Avoid unnecessary complexity,
-  dependencies or tooling.
+- Owner: Manuel Seemann. Code and design must look professional and well-crafted, but
+  stay simple. Avoid unnecessary complexity, dependencies or tooling.
 
 ## Working agreements
 
@@ -21,8 +20,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **Clients:** name only the industry (e.g. automotive, finance), never client or brand names.
 - **Contact data:** never use employer or work email addresses on the site.
 - **Accessibility:** WCAG 2.2 AA is the minimum. Semantic HTML, full keyboard
-  navigation with visible focus, contrast of at least 4.5:1 for text. It is one
-  of the site owner's core skills, so the site must be exemplary here.
+  navigation with visible focus, contrast of at least 4.5:1 for text. The
+  site must be exemplary here.
 - Code, comments and commit messages in English.
 - **Public texts name roles, not people:** in docs, comments, commits, pull requests and
   labels write "the site owner", not the name, and give the reason for a decision, not
