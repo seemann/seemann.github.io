@@ -17,6 +17,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+// axe skips text near gradients and pseudo-elements, so the audit above says nothing about the sea.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`text in the sea has enough contrast (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/?season=summer');
+    // A variable, because axe reads "checks" but its types do not know it.
+    const options = { runOnly: ['color-contrast'], checks: { 'color-contrast': { options: { ignorePseudo: true } } } };
+    const { violations, incomplete, passes } = await new AxeBuilder({ page }).include('#about').options(options).analyze();
+    expect({ violations, incomplete }).toEqual({ violations: [], incomplete: [] });
+    expect(passes).toHaveLength(1);
+  });
+}
+
 for (const path of ['/?season=winter', '/404.html?season=winter']) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} has no axe violations (${colorScheme})`, async ({ page }) => {
@@ -276,6 +289,8 @@ test('skip link moves focus to the main content', async ({ page }) => {
   expect((await page.locator('header').boundingBox())!.y).toBe(0);
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
+  // The sea covers the outline of <main>, so its text block shows the focus.
+  await expect(page.locator('#about > .container')).toHaveCSS('outline-style', 'solid');
 });
 
 test('the logo leads home and the header stays in place', async ({ page }) => {

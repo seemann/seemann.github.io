@@ -54,6 +54,17 @@
   background: var(--duneBack);
 }
 
+/* The same water as around it, but as a solid color, so axe can check the contrast of the text. */
+.sea > .container {
+  background: var(--sea);
+}
+
+/* The sea covers the outline of <main>, so after the skip link the text shows it instead. */
+main:focus-visible .sea > .container {
+  outline: 3px solid var(--onSea);
+  outline-offset: 3px;
+}
+
 .sea > img {
   position: absolute;
 }
@@ -69,26 +80,4 @@
 
 .sea .grid {
   gap: var(--space8) var(--space14);
-}
-
-/* Short labels in a row, such as the tools. */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space3);
-  margin-block-start: var(--space8);
-  padding: 0;
-  list-style: none;
-  font-size: var(--textSm);
-}
-
-.chips li {
-  padding: 2px 10px;
-  background: var(--chip);
-  box-shadow:
-    0 -2px 0 var(--chipFrame),
-    0 2px 0 var(--chipFrame),
-    -2px 0 0 var(--chipFrame),
-    2px 0 0 var(--chipFrame);
-  line-height: 1.5rem;
 }
