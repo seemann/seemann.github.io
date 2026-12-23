@@ -139,7 +139,7 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 ## Done means
 
 - The change does what was asked, and new behavior has a test.
-- `npm test` passes.
+- `npm test` passes. If only Markdown files change, leave it to CI.
 - Visible changes were checked in the browser, by day and night, on mobile and desktop.
 - Generated sprites are committed, and `components.html` shows any changed component.
 - This file and `docs/context/decisions.md` are updated if the change affects a rule or decision.
