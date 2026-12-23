@@ -110,6 +110,29 @@ test('focused links show the pixel cursor and a thick underline', async ({ page 
   expect(style).toEqual({ cursor: '""', underline: 'underline', thickness: '3px' });
 });
 
+// axe does not check focus indicators. The footer has its own background, so it needs its own cursor color.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the focus cursor stands out in the footer (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/');
+    const link = page.getByRole('link', { name: 'Privacy' });
+    await link.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const contrast = await link.evaluate((el) => {
+      const luminance = (color: string) => {
+        const [r, g, b] = color.match(/[\d.]+/g)!.map((v) => Number(v) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const cursor = luminance(getComputedStyle(el, '::before').backgroundColor);
+      const wood = luminance(getComputedStyle(el.closest('.footer')!).backgroundColor);
+      return (Math.max(cursor, wood) + 0.05) / (Math.min(cursor, wood) + 0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(3);
+  });
+}
+
 test('buttons slide their key on hover and focus, without an underline', async ({ page }) => {
   await page.goto('/');
   const button = page.getByRole('link', { name: 'GitHub', exact: true });
