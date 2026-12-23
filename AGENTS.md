@@ -137,5 +137,9 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 
 ## Done means
 
-`npm test` passes, generated sprites are committed, `components.html` shows any
-changed component, and this file and `docs/context/decisions.md` still match the code.
+- The change does what was asked, and new behavior has a test.
+- `npm test` passes.
+- Visible changes were checked in the browser, by day and night, on mobile and desktop.
+- Generated sprites are committed, and `components.html` shows any changed component.
+- This file and `docs/context/decisions.md` are updated if the change affects a rule or decision.
+- The final message names anything that was not checked.
