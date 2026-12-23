@@ -129,8 +129,7 @@ local sessions. Its job is red while blocking findings are open, so it can be a 
 check. Design, texts and rules stay with the site owner.
 **Trade-off:** Each review uses the site owner's Claude subscription. The label is an agent's
 judgment, checked only by another agent, and a merge goes live at once. A script keeps
-`automerge` off workflows, rules and dependencies. That stops mistakes, not intent: agents
-act with the site owner's GitHub account, so GitHub cannot tell them apart.
+`automerge` off workflows, rules and dependencies.
 
 ## Tests run in three browsers
 
