@@ -10,6 +10,7 @@ npm install
 npm run dev      # local dev server
 npm run build    # type check and build into dist/
 npm test         # Playwright: axe accessibility checks and key interactions
+                 # (once before: npx playwright install)
 ```
 
 The building blocks are shown by day and by night on [/components.html](https://www.manuelseemann.de/components.html).

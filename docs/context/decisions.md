@@ -112,10 +112,27 @@ without JavaScript, like the sky.
 **Why:** `ci.yml` builds and tests every pull request; `deploy.yml` calls it on
 `master` and then deploys. That way pull requests show no skipped deploy job.
 
-## No agent attribution in commits and pull requests (#12)
+## No agent attribution in commits (#12)
 
-**Why:** Agent use is visible from `AGENTS.md` in the repo. Every commit an agent
-helps with is reviewed and owned by Manuel, so per-commit attribution adds
-nothing. CI checks only for agent attribution, not for authors, so other people
+**Why:** Agent use is visible from `AGENTS.md` in the repo. The site owner
+answers for every commit, whoever wrote it, so per-commit attribution adds nothing. CI checks only for agent attribution, not for authors, so other people
 can still contribute.
-**Trade-off:** It is not visible which commits an agent helped with.
+Pull request descriptions are not covered: some tools add their line on every edit, and
+squash merges take only the title, so it never reaches the history.
+**Trade-off:** It is not visible in the history which commits an agent helped with.
+
+## A fresh agent reviews every pull request, small ones merge by themselves
+
+**Why:** Reviews found bugs that all tests had missed, such as an invisible focus and
+blurred fish. A new session does not share the author's assumptions. It runs as a GitHub Action, so it works the same for cloud and
+local sessions. Its job is red while blocking findings are open, so it can be a required
+check. Design, texts and rules stay with the site owner.
+**Trade-off:** Each review uses the site owner's Claude subscription. The label is an agent's
+judgment, checked only by another agent, and a merge goes live at once.
+
+## Tests run in three browsers
+
+**Why:** Safari and Firefox had bugs of their own (#7, and Firefox for iOS), and only
+Chromium was tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
+Layout shift is measured in Chromium only, as the other two do not report it.
+**Trade-off:** `npm test` takes about three times as long.
