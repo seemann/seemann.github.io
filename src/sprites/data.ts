@@ -416,3 +416,125 @@ export const iconPlay: Sprite = {
 const flowerRows = ['..P..', '.PCP.', '..P..', '..U..', '.UU..', '..UU.', '..U..'];
 export const flowerYellow: Sprite = { palette: { P: '#F2B544', C: '#FFF4DE', U: '#4E7D34' }, rows: flowerRows };
 export const flowerPink: Sprite = { palette: { P: '#E8A6AC', C: '#FFF4DE', U: '#4E7D34' }, rows: flowerRows };
+
+/** Sea life around the about section. */
+const seaPalette: Record<string, string> = {
+  X: '#3F6B3A',
+  D: '#C4622A',
+  Q: '#A63D28',
+  T: '#6B73A6',
+  L: '#FFFFFF',
+  B: '#A8DCF7',
+  U: '#5C8A3E',
+  O: '#2A211C',
+  F: '#E8873A',
+  P: '#F0A8A0',
+  R: '#D9654A',
+  S: '#A3ABD8',
+  W: '#FFF4DE',
+};
+export const fish: Sprite = { palette: seaPalette, rows: [
+  '.....OOOO.....',
+  'OO..OFFFDOO...',
+  'OFO.OFFWFFFDO.',
+  'OFDOFFFWFFFWOO',
+  'OFFFFFWWFFFOWO',
+  'OFDOFFFWFFFFFO',
+  'OFO.ODFWFFDDO.',
+  'OO..ODDWDDOO..',
+  '.....OOOOO....',
+] };
+export const fishSmall: Sprite = { palette: seaPalette, rows: [
+  'O..OOOO.',
+  'OOOSTSSO',
+  'OSSSTSOO',
+  'OOOTTSSO',
+  'O..OOOO.',
+] };
+export const weed: Sprite = { palette: seaPalette, rows: [
+  '..UX....',
+  '.UX.....',
+  '.UX..UX.',
+  '..UX..UX',
+  '..UX..UX',
+  '.UX..UX.',
+  'UX..UX..',
+  'UX..UX..',
+  '.UX..UX.',
+  '..UX..UX',
+  '..UX..UX',
+  '.UX..UX.',
+  '.UXUUX..',
+  '..UXX...',
+  '..UX....',
+] };
+export const weedSmall: Sprite = { palette: seaPalette, rows: [
+  '..UX..',
+  '.UX...',
+  'UX..UX',
+  '.UX.UX',
+  '..UXX.',
+  '..UX..',
+  '.UX...',
+  '.UX...',
+] };
+export const starfish: Sprite = { palette: seaPalette, rows: [
+  '....O....',
+  '...ORO...',
+  'OOOORROOO',
+  'ORRRPRQQO',
+  '.ORPRPQO.',
+  '..ORRQO..',
+  '.ORRORQO.',
+  '.OQO.OQO.',
+  '.OO...OO.',
+] };
+export const anchor: Sprite = { palette: seaPalette, rows: [
+  '.....OOO.....',
+  '....OTTTO....',
+  '....OTOTO....',
+  '....OTTTO....',
+  '..OOOOTOOOO..',
+  '..OSSSSTTTO..',
+  '..OOOOSTOOO..',
+  '.....OSO.....',
+  '.OO..OSO..OO.',
+  'OSTO.OSO.OTTO',
+  'OTSO.OSO.OTTO',
+  '.OSSSOSOTTTO.',
+  '..OOSSSTTOO..',
+  '....OOOOO....',
+] };
+export const bubble: Sprite = { palette: seaPalette, rows: [
+  '.BBB.',
+  'BL..B',
+  'B...B',
+  'B...B',
+  '.BBB.',
+] };
+export const bubbleSmall: Sprite = { palette: seaPalette, rows: [
+  '.B.',
+  'B.B',
+  '.B.',
+] };
+export const shell: Sprite = { palette: seaPalette, rows: [
+  '..OOOO..',
+  '.OPWPWO.',
+  'OPWPWPWO',
+  'OPWPWPWO',
+  '.OPWPWO.',
+  '..OOOO..',
+] };
+/** Seabed hills, one seamless tile. Drawn as a mask, so the color comes from the theme. The empty top row gets clipped (sea.css). */
+export const dune: Sprite = { palette: monoPalette, rows: [
+  '........................................................................................................................',
+  '........OOOOOOOOOOOOOO..................OOOOOOOOOOOOOO..................................................................',
+  '......OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO................................................................',
+  '..OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO............................................................',
+  'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO..........................................................',
+  'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO..................................................OOOO',
+  'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO..............OOOOOOOOOOOOOOOOOO..............OOOOOO',
+  'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO',
+  'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO',
+  'OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO',
+] };

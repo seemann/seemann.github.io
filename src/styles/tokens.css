@@ -36,6 +36,19 @@
   --colorSnowNight300: #c9d3ea;
   --colorSnowNight500: #8e9cc4;
 
+  /* Sea */
+  --colorSea300: #5fa3c4;
+  --colorSea500: #3a86ad;
+  --colorSea600: #28668a;
+  --colorSea700: #20567a;
+  --colorSea800: #1b4c6c;
+  --colorSeaNight400: #5d8fa8;
+  --colorSeaNight500: #3a708c;
+  --colorSeaNight600: #21566f;
+  --colorSeaNight700: #163d56;
+  --colorSeaNight800: #113049;
+  --colorSeaNight900: #0d273c;
+
   /* Earth, wood and paper */
   --colorWheat100: #f3e6cc;
   --colorParchment50: #fff8ea;

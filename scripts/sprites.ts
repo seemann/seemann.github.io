@@ -21,6 +21,16 @@ const files: Record<string, data.Sprite> = {
   car: data.car,
   sprout: data.sprout,
   mopsHead: data.mopsHead,
+  fish: data.fish,
+  fishSmall: data.fishSmall,
+  weed: data.weed,
+  weedSmall: data.weedSmall,
+  starfish: data.starfish,
+  anchor: data.anchor,
+  bubble: data.bubble,
+  bubbleSmall: data.bubbleSmall,
+  shell: data.shell,
+  dune: data.dune,
 };
 
 const svg = (sprite: data.Sprite, viewBox?: string) => {

@@ -92,6 +92,15 @@ wide, which gives uneven pixels at 16 and 32 px, so the favicons use a 16-pixel 
 **Why:** The season follows the date; `?season=winter` or `?season=summer`
 overrides it so the theme can be previewed and tested on any day.
 
+## The about section is a sea
+
+**Why:** Work and Career are parchment panels, so About stands apart as a band
+across the page. The water plays on the name Seemann (German for sailor). A bank
+of earth joins it to the meadow above, and by day the sand of the seabed has the page color,
+so the next section continues on it.
+**Trade-off:** Eleven more color tokens, ten more sprites and a taller section.
+The scene stands still, so it needs no pause handling.
+
 ## CI and deploy are separate workflows (#9)
 
 **Why:** `ci.yml` builds and tests every pull request; `deploy.yml` calls it on
