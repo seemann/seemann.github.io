@@ -232,6 +232,14 @@ test('night mode toggle switches to day when the system is dark', async ({ page 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'day');
 });
 
+// Firefox for iOS recolors pages in its website dark mode; this tag opts out (see decisions.md).
+test('every page opts out of Dark Reader', async ({ page }) => {
+  for (const path of ['/', ...subpages]) {
+    await page.goto(path);
+    await expect(page.locator('head > meta[name="darkreader-lock"]')).toHaveCount(1);
+  }
+});
+
 test('Mops wakes up and falls asleep again', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
