@@ -304,10 +304,6 @@
   list-style: none;
 }
 
-.note {
-  margin-block-start: var(--space5);
-}
-
 .contact {
   padding-block-end: var(--space16);
 }
@@ -362,6 +358,7 @@
 }
 
 .footer {
+  --focus: var(--onWood);
   background: var(--wood);
   color: var(--onWood);
 }

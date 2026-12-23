@@ -56,6 +56,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   `tokens.css` holds raw values, `theme.css` holds meaning (`--accent`, `--frame`)
   via `light-dark()`. **Components use only semantic tokens.** One file per
   component in `components/`, flat classes on plain HTML.
+  A component never knows where it stands: a region that needs other colors
+  overrides its tokens (`.sea` sets `--chip`), background and text color together.
 - **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
   never with margins that meet a neighbor's or a parent's margin.
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
@@ -88,7 +90,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 - **New CSS component:** `src/styles/components/<name>.css`, import it in
   `main.css` with `layer(components)`, add it to `components.html` in the day and
-  the night section.
+  the night section, on its own and not inside another component. Scenes (`.sky`,
+  `.sea`) are parts of a page, not building blocks: they get no entry there.
 - **New page:** include `<pixel-motion>` and `<meta name="darkreader-lock" />`
   (copy both from `imprint.html`), add it to `input` in `vite.config.ts` and to `subpages` in
   `tests/site.ts` (axe and `noindex` checks), and give it

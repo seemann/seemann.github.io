@@ -110,81 +110,112 @@
       <div class="grass"></div>
     </header>
 
-    <main id="main" class="container content" tabindex="-1">
-      <section id="about" aria-labelledby="aboutTitle">
-        <h2 id="aboutTitle">About</h2>
-        <div class="grid">
-          <div class="panel">
-            <h3 class="accent">design ⇄ code</h3>
-            <p class="muted">I speak both languages. From Figma tokens to Storybook, I turn designs into component libraries that teams enjoy using.</p>
+    <main id="main" tabindex="-1">
+      <section id="about" class="sea" aria-labelledby="aboutTitle">
+        <!-- Sea life: decoration in fixed spots of the seabed and beside the text (see sea.css). -->
+        <img class="wide" src="/src/images/bubbleSmall.svg" alt="" width="12" height="12" style="top: 46%; left: 2.25%" />
+        <img class="wide" src="/src/images/bubble.svg" alt="" width="20" height="20" style="top: 56%; left: 1.25%" />
+        <img class="wide" src="/src/images/bubbleSmall.svg" alt="" width="12" height="12" style="top: 33%; right: 2.25%" />
+        <img class="wide" src="/src/images/bubble.svg" alt="" width="20" height="20" style="top: 42%; right: 1.25%" />
+        <img src="/src/images/bubbleSmall.svg" alt="" width="12" height="12" style="bottom: 128px; right: 28%" />
+        <img class="wide" src="/src/images/fishSmall.svg" alt="" width="32" height="20" style="bottom: 112px; left: 21%" />
+        <img class="wide" src="/src/images/fishSmall.svg" alt="" width="32" height="20" style="bottom: 84px; left: 17%" />
+        <img src="/src/images/fish.svg" alt="" width="56" height="36" style="bottom: 78px; right: 32%" />
+        <img src="/src/images/weed.svg" alt="" width="32" height="60" style="bottom: 30px; left: 4%" />
+        <img class="wide" src="/src/images/weedSmall.svg" alt="" width="24" height="32" style="bottom: 26px; left: 9%" />
+        <img class="wide" src="/src/images/starfish.svg" alt="" width="36" height="36" style="bottom: 14px; left: 26%" />
+        <img src="/src/images/anchor.svg" alt="" width="52" height="56" style="bottom: 16px; left: 36%" />
+        <img class="wide" src="/src/images/weedSmall.svg" alt="" width="24" height="32" style="bottom: 26px; left: 58%" />
+        <img src="/src/images/shell.svg" alt="" width="32" height="24" style="bottom: 12px; right: 23%" />
+        <img class="wide" src="/src/images/weedSmall.svg" alt="" width="24" height="32" style="bottom: 24px; right: 10.5%" />
+        <img src="/src/images/weed.svg" alt="" width="32" height="60" style="bottom: 28px; right: 5%" />
+        <div class="container">
+          <h2 id="aboutTitle">About</h2>
+          <div class="grid">
+            <div>
+              <h3>design ⇄ code</h3>
+              <p>I speak both languages. From Figma tokens to Storybook, I turn designs into component libraries that teams enjoy using.</p>
+            </div>
+            <div>
+              <h3>accessibility</h3>
+              <p>Everyone should be able to use the web. I build components that work with keyboard and screen reader and meet accessibility standards.</p>
+            </div>
           </div>
-          <div class="panel">
-            <h3 class="accent">accessibility</h3>
-            <p class="muted">Everyone should be able to use the web. I build components that work with keyboard and screen reader and meet accessibility standards.</p>
-          </div>
+          <h3 class="visuallyHidden">Tools I work with</h3>
+          <ul class="chips">
+            <li>React</li>
+            <li>Angular</li>
+            <li>TypeScript</li>
+            <li>Next.js</li>
+            <li>Astro</li>
+            <li>Storybook</li>
+            <li>Figma</li>
+            <li>Contentful</li>
+            <li>Playwright</li>
+            <li>Vitest</li>
+          </ul>
         </div>
-        <p class="note small muted">
-          <span class="visuallyHidden">Tools I work with: </span>React · Angular · TypeScript · Next.js · Astro · Storybook · Figma · Contentful · Playwright · Vitest
-        </p>
       </section>
 
-      <section id="work" aria-labelledby="workTitle">
-        <h2 id="workTitle">Work</h2>
-        <ul class="grid cards">
-          <li class="panel card">
-            <span class="tag sideProject"><img src="/src/images/sprout.svg" alt="" width="18" height="14" />side project</span>
-            <h3>princss</h3>
-            <p class="muted">I built a small CSS starting point with no build step, and light/dark, RTL and visible focus out of the box.</p>
-            <a class="accent" href="https://princss.manuelseemann.de/">princss.manuelseemann.de</a>
-            <p class="tech tiny accent">css · npm package</p>
-          </li>
-          <li class="panel card">
-            <span class="tag automotive"><img src="/src/images/car.svg" alt="" width="20" height="14" />automotive</span>
-            <h3>Content platform &amp; data viz</h3>
-            <p class="muted">I built a content-heavy site with Next.js and Contentful, with its own style guide and visualizations of large data structures.</p>
-            <p class="tech tiny accent">next.js · contentful · react · ts</p>
-          </li>
-          <li class="panel card">
-            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
-            <h3>Corporate website</h3>
-            <p class="muted">I built a content-heavy corporate website based on Astro and Contentful, connected to financial data and with its own style guide.</p>
-            <p class="tech tiny accent">astro · contentful · react · ts</p>
-          </li>
-          <li class="panel card">
-            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
-            <h3>Company-wide style guide</h3>
-            <p class="muted">I built a comprehensive style guide that most of the company's projects are built on.</p>
-            <p class="tech tiny accent">react · ts</p>
-          </li>
-          <li class="panel card">
-            <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
-            <h3>Financial literacy app</h3>
-            <p class="muted">I built an app with Angular and TypeScript that helps people learn about their finances.</p>
-            <p class="tech tiny accent">angular · ts</p>
-          </li>
-        </ul>
-      </section>
+      <div class="container content">
+        <section id="work" aria-labelledby="workTitle">
+          <h2 id="workTitle">Work</h2>
+          <ul class="grid cards">
+            <li class="panel card">
+              <span class="tag sideProject"><img src="/src/images/sprout.svg" alt="" width="18" height="14" />side project</span>
+              <h3>princss</h3>
+              <p class="muted">I built a small CSS starting point with no build step, and light/dark, RTL and visible focus out of the box.</p>
+              <a class="accent" href="https://princss.manuelseemann.de/">princss.manuelseemann.de</a>
+              <p class="tech tiny accent">css · npm package</p>
+            </li>
+            <li class="panel card">
+              <span class="tag automotive"><img src="/src/images/car.svg" alt="" width="20" height="14" />automotive</span>
+              <h3>Content platform &amp; data viz</h3>
+              <p class="muted">I built a content-heavy site with Next.js and Contentful, with its own style guide and visualizations of large data structures.</p>
+              <p class="tech tiny accent">next.js · contentful · react · ts</p>
+            </li>
+            <li class="panel card">
+              <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+              <h3>Corporate website</h3>
+              <p class="muted">I built a content-heavy corporate website based on Astro and Contentful, connected to financial data and with its own style guide.</p>
+              <p class="tech tiny accent">astro · contentful · react · ts</p>
+            </li>
+            <li class="panel card">
+              <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+              <h3>Company-wide style guide</h3>
+              <p class="muted">I built a comprehensive style guide that most of the company's projects are built on.</p>
+              <p class="tech tiny accent">react · ts</p>
+            </li>
+            <li class="panel card">
+              <span class="tag finance"><img src="/src/images/coin.svg" alt="" width="16" height="16" />finance</span>
+              <h3>Financial literacy app</h3>
+              <p class="muted">I built an app with Angular and TypeScript that helps people learn about their finances.</p>
+              <p class="tech tiny accent">angular · ts</p>
+            </li>
+          </ul>
+        </section>
 
-      <section id="career" aria-labelledby="careerTitle">
-        <h2 id="careerTitle">Career</h2>
-        <ol class="panel timeline">
-          <li><span class="when">2022–now</span><span class="what">Product Engineer <span class="muted">@ Accenture Song</span></span></li>
-          <li><span class="when">2016–2022</span><span class="what">Product Engineer <span class="muted">@ SinnerSchrader</span></span></li>
-          <li><span class="when">2014–2016</span><span class="what">Frontend Developer <span class="muted">@ n@work</span></span></li>
-          <li><span class="when">2012–2013</span><span class="what">Frontend Developer <span class="muted">@ Lightwerk</span></span></li>
-          <li><span class="when">2010–2012</span><span class="what">Marketing Communication <span class="muted">@ AfAK Kassel</span></span></li>
-          <li><span class="when">earlier</span><span class="what">Sociology &amp; Computer Science <span class="muted">@ Uni Kassel</span></span></li>
-        </ol>
-      </section>
+        <section id="career" aria-labelledby="careerTitle">
+          <h2 id="careerTitle">Career</h2>
+          <ol class="panel timeline">
+            <li><span class="when">2022–now</span><span class="what">Product Engineer <span class="muted">@ Accenture Song</span></span></li>
+            <li><span class="when">2016–2022</span><span class="what">Product Engineer <span class="muted">@ SinnerSchrader</span></span></li>
+            <li><span class="when">2014–2016</span><span class="what">Frontend Developer <span class="muted">@ n@work</span></span></li>
+            <li><span class="when">2012–2013</span><span class="what">Frontend Developer <span class="muted">@ Lightwerk</span></span></li>
+            <li><span class="when">2010–2012</span><span class="what">Marketing Communication <span class="muted">@ AfAK Kassel</span></span></li>
+            <li><span class="when">earlier</span><span class="what">Sociology &amp; Computer Science <span class="muted">@ Uni Kassel</span></span></li>
+          </ol>
+        </section>
 
-      <section id="contact" class="contact" aria-labelledby="contactTitle">
-        <h2 id="contactTitle">Say hi</h2>
-        <p class="muted">Always happy to chat about design systems, accessibility or cats. Grab a coffee and say hi.</p>
-        <ul class="buttons">
-          <li><a class="button strong" href="mailto:hello@manuelseemann.de"><span class="key">hello@manuelseemann.de</span></a></li>
-          <li><a class="button" href="https://github.com/seemann"><span class="key">GitHub</span></a></li>
-        </ul>
-      </section>
+        <section id="contact" class="contact" aria-labelledby="contactTitle">
+          <h2 id="contactTitle">Say hi</h2>
+          <p class="muted">Always happy to chat about design systems, accessibility or cats. Grab a coffee and say hi.</p>
+          <ul class="buttons">
+            <li><a class="button strong" href="mailto:hello@manuelseemann.de"><span class="key">hello@manuelseemann.de</span></a></li>
+            <li><a class="button" href="https://github.com/seemann"><span class="key">GitHub</span></a></li>
+          </ul>
+        </section>
+      </div>
     </main>
 
     <div class="grass"></div>

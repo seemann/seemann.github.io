@@ -25,6 +25,19 @@
   --grassTop: light-dark(var(--colorGrass400), var(--colorGrassNight600));
   --grassBottom: light-dark(var(--colorGrass500), var(--colorGrassNight700));
 
+  /* Sea: --sea lies behind the text and keeps 4.5:1 for both text colors */
+  --soil: light-dark(var(--colorWood700), var(--colorBark900));
+  --soilShadow: light-dark(var(--colorChestnut800), var(--colorOutline));
+  --foam: light-dark(var(--colorWinterSky200), var(--colorSeaNight400));
+  --seaTop: light-dark(var(--colorSea500), var(--colorSeaNight600));
+  --sea: light-dark(var(--colorSea600), var(--colorSeaNight700));
+  --seaDeep: light-dark(var(--colorSea700), var(--colorSeaNight800));
+  --duneBack: light-dark(var(--colorSand400), var(--colorNight700));
+  --onSea: var(--colorCream50);
+  --seaTitle: var(--colorMoonlight100);
+  --seaChip: light-dark(var(--colorSea800), var(--colorSeaNight900));
+  --seaChipFrame: light-dark(var(--colorSea300), var(--colorSeaNight500));
+
   --heroName: light-dark(var(--colorChestnut800), var(--colorMoonlight100));
   --heroShadow: light-dark(var(--colorParchment50), var(--colorWood600));
   --heroText: light-dark(var(--colorInk900), var(--colorWheat100));
@@ -34,6 +47,11 @@
   --trim: light-dark(var(--colorSand200), var(--colorDusk600));
   --wood: light-dark(var(--colorWood700), var(--colorWood600));
   --onWood: var(--colorCream50);
+
+  /* Chips: neutral like the panels, the sea overrides them */
+  --chip: var(--surface);
+  --onChip: var(--text);
+  --chipFrame: var(--frame);
 
   /* Switch: raised knob in a sunken groove, lit from the top left */
   --groove: light-dark(var(--colorOak400), var(--colorNight700));
@@ -97,6 +115,7 @@
   --skyBottom: light-dark(var(--colorWinterSky200), var(--colorNightSky700));
   --grassTop: light-dark(var(--colorSnow50), var(--colorSnowNight300));
   --grassBottom: light-dark(var(--colorSnow300), var(--colorSnowNight500));
+  --foam: light-dark(var(--colorSnow50), var(--colorSnowNight300));
   --flake: light-dark(var(--colorCloud), var(--colorSnowNight200));
 }
 
