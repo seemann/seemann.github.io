@@ -86,8 +86,9 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 1. **Before you start:** ask everything you need to know, in one go. For a large task,
    agree on a plan first.
-2. **Pull request:** open it as a draft. When it is done (see below), give it one label,
-   then mark it ready, which starts the review:
+2. **Pull request:** open it as a draft. When it is done (see below), give it one label
+   while it is still a draft, then mark it ready. That starts the review, and so does every
+   push or added label from then on, so finish and test the work first:
    - `automerge`: fixes, tests, cleanup and small changes that leave the look and the
      texts of the site as they are.
    - `needs review`: everything else, always for design, visible texts, dependencies,
