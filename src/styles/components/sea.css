@@ -5,6 +5,9 @@
  * sprites are decoration, placed inline like the clouds in the sky.
  */
 .sea {
+  --chip: var(--seaChip);
+  --onChip: var(--onSea);
+  --chipFrame: var(--seaChipFrame);
   position: relative;
   isolation: isolate; /* keeps the dunes behind the sprites, but above the water */
   overflow: clip;

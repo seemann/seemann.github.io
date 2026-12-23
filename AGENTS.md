@@ -56,6 +56,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   `tokens.css` holds raw values, `theme.css` holds meaning (`--accent`, `--frame`)
   via `light-dark()`. **Components use only semantic tokens.** One file per
   component in `components/`, flat classes on plain HTML.
+  A component never knows where it stands: a region that needs other colors
+  overrides its tokens (`.sea` sets `--chip`), background and text color together.
 - **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
   never with margins that meet a neighbor's or a parent's margin.
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per

@@ -35,9 +35,8 @@
   --duneBack: light-dark(var(--colorSand400), var(--colorNight700));
   --onSea: var(--colorCream50);
   --seaTitle: var(--colorMoonlight100);
-  --chip: light-dark(var(--colorSea800), var(--colorSeaNight900));
-  --onChip: var(--colorCream50);
-  --chipFrame: light-dark(var(--colorSea300), var(--colorSeaNight500));
+  --seaChip: light-dark(var(--colorSea800), var(--colorSeaNight900));
+  --seaChipFrame: light-dark(var(--colorSea300), var(--colorSeaNight500));
 
   --heroName: light-dark(var(--colorChestnut800), var(--colorMoonlight100));
   --heroShadow: light-dark(var(--colorParchment50), var(--colorWood600));
@@ -48,6 +47,11 @@
   --trim: light-dark(var(--colorSand200), var(--colorDusk600));
   --wood: light-dark(var(--colorWood700), var(--colorWood600));
   --onWood: var(--colorCream50);
+
+  /* Chips: neutral like the panels, the sea overrides them */
+  --chip: var(--surface);
+  --onChip: var(--text);
+  --chipFrame: var(--frame);
 
   /* Switch: raised knob in a sunken groove, lit from the top left */
   --groove: light-dark(var(--colorOak400), var(--colorNight700));
