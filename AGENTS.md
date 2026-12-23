@@ -86,8 +86,9 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 1. **Before you start:** ask everything you need to know, in one go. For a large task,
    agree on a plan first.
-2. **Pull request:** open it as a draft. When it is done (see below), give it one label,
-   then mark it ready, which starts the review:
+2. **Pull request:** open it as a draft. When it is done (see below), give it one label
+   while it is still a draft, then mark it ready. That starts the review, and so does every
+   push or added label from then on, so finish and test the work first:
    - `automerge`: fixes, tests, cleanup and small changes that leave the look and the
      texts of the site as they are.
    - `needs review`: everything else, always for design, visible texts, dependencies,
@@ -138,8 +139,11 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 ## Done means
 
 - The change does what was asked, and new behavior has a test.
-- `npm test` passes.
+- `npm test` passes. If only Markdown files change, leave it to CI.
 - Visible changes were checked in the browser, by day and night, on mobile and desktop.
 - Generated sprites are committed, and `components.html` shows any changed component.
 - This file and `docs/context/decisions.md` are updated if the change affects a rule or decision.
-- The final message names anything that was not checked.
+- The final message is short: the result with a link to the pull request, what the site
+  owner should check or decide, the `npm test` summary if it ran (otherwise why not), and
+  anything that was not checked. For visible changes, add screenshots by day and night, on
+  mobile and desktop.
