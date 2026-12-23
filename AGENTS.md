@@ -92,6 +92,9 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
      workflows, settings and rules (`AGENTS.md`, `decisions.md`), large tasks, and
      whenever you are unsure. Say in the description what the site owner
      should look at.
+   The review job fails if an `automerge` pull request touches `.github/`, `.claude/`,
+   `docs/context/`, `AGENTS.md`, `CLAUDE.md`, `package.json` or `package-lock.json`.
+   To switch labels, remove the old one before you add the new one.
 3. **Review:** fix what the reviewer finds, or reply to the comment why not and rerun the
    review. Resolve a comment once it is settled. After three rounds with blocking
    findings, stop, switch the label to `needs review` and ask the site owner.
