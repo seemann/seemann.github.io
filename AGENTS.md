@@ -98,7 +98,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
    review. Resolve a comment once it is settled. After three rounds with blocking
    findings, stop, switch the label to `needs review` and ask the site owner.
 4. **Merge:** with `automerge` and only after the review of the last commit is green, turn on
-   GitHub's auto-merge (squash). Never merge past a red or missing check. With
+   GitHub's auto-merge (squash). GitHub refuses that once all checks are green; then
+   squash-merge directly. Never merge past a red or missing check. With
    `needs review`, the site owner merges. Every merge goes live at once.
 
 Never remove `needs review` yourself, and never weaken a test or the review to get a
