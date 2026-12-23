@@ -22,8 +22,11 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **Contact data:** never use employer or work email addresses on the site.
 - **Accessibility:** WCAG 2.2 AA is the minimum. Semantic HTML, full keyboard
   navigation with visible focus, contrast of at least 4.5:1 for text. It is one
-  of Manuel's core skills, so the site must be exemplary here.
+  of the site owner's core skills, so the site must be exemplary here.
 - Code, comments and commit messages in English.
+- **Public texts name roles, not people:** in docs, comments, commits, pull requests and
+  labels write "the site owner", not the name, and give the reason for a decision, not
+  who did what in the process.
 - **If a rule here blocks the task,** do not work around it silently: say which
   rule and why, and ask. If you change a rule or a decision, update this file or
   `docs/context/decisions.md` in the same change.
@@ -87,20 +90,21 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
      texts of the site as they are.
    - `needs review`: everything else, always for design, visible texts, dependencies,
      workflows, settings and rules (`AGENTS.md`, `decisions.md`), large tasks, and
-     whenever you are unsure. Say in the description what Manuel should look at.
+     whenever you are unsure. Say in the description what the site owner
+     should look at.
 3. **Review:** fix what the reviewer finds, or reply to the comment why not and rerun the
    review. Resolve a comment once it is settled. After three rounds with blocking
-   findings, stop, switch the label to `needs review` and ask Manuel.
+   findings, stop, switch the label to `needs review` and ask the site owner.
 4. **Merge:** with `automerge` and only after the review of the last commit is green, turn on
    GitHub's auto-merge (squash). Never merge past a red or missing check. With
-   `needs review`, Manuel merges. Every merge goes live at once.
+   `needs review`, the site owner merges. Every merge goes live at once.
 
 Never remove `needs review` yourself, and never weaken a test or the review to get a
 green check.
 
 ## Commits and pull requests
 
-- Commits an agent makes for Manuel: author and committer
+- Commits an agent makes for the site owner: author and committer
   Manuel Seemann <265428+seemann@users.noreply.github.com>, never the agent's
   identity. Contributions from other people keep their own authors.
 - No agent attribution: no `Co-Authored-By`, `Assisted-by` or similar trailers,
