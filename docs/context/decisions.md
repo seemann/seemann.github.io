@@ -137,4 +137,5 @@ judgment, checked only by another agent, and a merge goes live at once.
 
 **Why:** Safari and Firefox had bugs of their own (#7, and Firefox for iOS), and only
 Chromium was tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
+Layout shift is measured in Chromium only, as the other two do not report it.
 **Trade-off:** `npm test` takes about three times as long.

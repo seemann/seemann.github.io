@@ -77,7 +77,8 @@ test('home page is complete without JavaScript', async ({ browser }) => {
 });
 
 for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-  test(`home page does not shift while loading (${viewport.width}px)`, async ({ page }) => {
+  test(`home page does not shift while loading (${viewport.width}px)`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
     await page.setViewportSize(viewport);
     await page.addInitScript(() => {
       (window as unknown as { cls: number }).cls = 0;
