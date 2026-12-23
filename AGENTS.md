@@ -143,4 +143,7 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 - Visible changes were checked in the browser, by day and night, on mobile and desktop.
 - Generated sprites are committed, and `components.html` shows any changed component.
 - This file and `docs/context/decisions.md` are updated if the change affects a rule or decision.
-- The final message names anything that was not checked.
+- The final message is short: the result with a link to the pull request, what the site
+  owner should check or decide, the `npm test` summary if it ran (otherwise why not), and
+  anything that was not checked. For visible changes, add screenshots by day and night, on
+  mobile and desktop.
