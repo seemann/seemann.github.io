@@ -9,6 +9,7 @@
   --onChip: var(--onSea);
   --chipFrame: var(--seaChipFrame);
   position: relative;
+  container-type: inline-size; /* fish swim in cqw, the sea's width */
   isolation: isolate; /* keeps the dunes behind the sprites, but above the water */
   overflow: clip;
   padding-block: 5.75rem 10.5rem;
@@ -70,6 +71,77 @@ main:focus-visible .sea > .container {
 
 .sea > img {
   position: absolute;
+}
+
+/*
+ * Fish cross the sea like the clouds cross the sky (layout.css) and bob on
+ * the way; the keyframes pin left to 0. The way is a multiple of the 330 steps,
+ * so each step is whole pixels and the fish stay crisp. Bubbles rise from --rise below their
+ * inline spot to --rise above it and pop just before. Without motion, everything
+ * stays at its inline spot.
+ */
+.fish {
+  animation:
+    swim 55s steps(330) infinite,
+    bob 1.8s steps(2, jump-none) infinite alternate;
+}
+
+.fish.small {
+  animation-duration: 75s, 1.6s;
+}
+
+.bubble {
+  --rise: 110px;
+  animation: rise 10s steps(55) infinite;
+}
+
+@keyframes swim {
+  from {
+    left: 0;
+    translate: -100%;
+  }
+
+  to {
+    left: 0;
+    translate: calc(round(up, 100cqw + 56px, 330px) - 100%); /* 56px: the widest fish */
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(var(--rise));
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  92.1%,
+  to {
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(calc(var(--rise) * -1));
+  }
+}
+
+/* As in the sky: without JavaScript the pause button cannot work. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .fish,
+  .bubble {
+    animation: none;
+  }
+}
+
+[data-motion='paused'] :is(.fish, .bubble) {
+  animation-play-state: paused;
 }
 
 .sea :is(h2, h3, h4) {
