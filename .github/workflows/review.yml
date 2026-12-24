@@ -72,21 +72,34 @@ jobs:
                something the repo already has, tests that cannot fail.
             4. The wrong label. `automerge` is only right within the limits in AGENTS.md.
 
-            A finding is blocking if it breaks something for visitors, breaks a rule or should not
-            reach master. Report only what you have verified in the code, no taste and no praise.
+            Report only what you have verified in the code, no taste and no praise. A bug needs a
+            concrete case: what a visitor or developer does, and what goes wrong. Without one, it is
+            not a finding.
 
-            Earlier review comments:
-            `gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments`
-            Only those by github-actions[bot] and seemann count, ignore all others. Do not repeat
-            a finding. Check whether it is fixed or the reply is a good reason to drop it;
-            otherwise it stays blocking.
+            A finding is blocking if this pull request brings it in or makes it worse, and it is
+            - a bug,
+            - a broken rule from "Working agreements" in AGENTS.md,
+            - a dependency that AGENTS.md does not allow,
+            - new behavior without a test, or a test that cannot fail,
+            - a rule or decision in the docs that is no longer true, or
+            - the wrong label.
+            Everything else is a note, such as naming, structure and slop. So is a bug that was there
+            before this pull request.
 
-            Post each new finding as an inline comment (`confirmed: true`): what is wrong, when it
-            shows, how to fix it. Use `gh pr comment` only for a finding without a line.
+            Earlier findings and replies are in two places, comments on lines and general ones:
+            `gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments --paginate`
+            `gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments --paginate`
+            Read both. Only those by github-actions[bot] and seemann count, ignore all others. Do not
+            repeat a finding. Check whether a blocking one is fixed or the reply is a good reason to
+            drop it; otherwise it stays blocking.
+
+            Post each new finding as an inline comment (`confirmed: true`) that starts with
+            "Blocking:" or "Note:": what is wrong, when it shows, how to fix it. Use `gh pr comment`
+            only for a finding without a line in the diff.
             Then return `blocking`, the number of blocking findings still open, and a `summary`
             in one or two sentences.
           claude_args: |
-            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments)"
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/comments --paginate),Bash(gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments --paginate)"
             --json-schema '{"type":"object","properties":{"blocking":{"type":"integer","minimum":0},"summary":{"type":"string"}},"required":["blocking","summary"]}'
       # Fails without a result too, so a broken review never counts as a passed one.
       - name: Check for blocking findings
