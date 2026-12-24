@@ -18,12 +18,17 @@ export class Theme extends HTMLElement {
     this.#button = this.querySelector('button')!;
     this.#button.addEventListener('click', this.#toggle);
     systemNight.addEventListener('change', this.#render);
+    // theme.js listens to these first and has already applied the stored choice.
+    window.addEventListener('storage', this.#render);
+    window.addEventListener('pageshow', this.#render);
     this.#render();
   }
 
   disconnectedCallback() {
     this.#button.removeEventListener('click', this.#toggle);
     systemNight.removeEventListener('change', this.#render);
+    window.removeEventListener('storage', this.#render);
+    window.removeEventListener('pageshow', this.#render);
   }
 
   #isNight = () => {

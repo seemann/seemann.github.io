@@ -14,7 +14,8 @@ const { gap = true } = Astro.props;
 <footer class="footer">
   <Container>
     <div class="row">
-      <p>© 2026 Manuel Seemann · made with coffee and a sleepy cat</p>
+      {/* The year of the build, so it changes with the first deploy of a new year. */}
+      <p>© {new Date().getFullYear()} Manuel Seemann · made with coffee and a sleepy cat</p>
       <p><a href="/imprint.html">Legal notice</a> · <a href="/privacy.html">Privacy</a></p>
     </div>
   </Container>

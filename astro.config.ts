@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config';
+import { getCompatibleVersions } from 'baseline-browser-mapping';
 
-// The oldest browsers the site supports: the first versions with light-dark().
-const browsers = ['chrome123', 'edge123', 'firefox120', 'safari17.5'];
+// The oldest browsers the site supports: Baseline Widely available on the day of the build, such as "chrome125".
+const browsers = getCompatibleVersions()
+  .filter(({ browser }) => ['chrome', 'edge', 'firefox', 'safari'].includes(browser))
+  .map(({ browser, version }) => browser + version);
 
 export default defineConfig({
   build: { format: 'file' }, // imprint.astro becomes /imprint.html
