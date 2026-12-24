@@ -17,6 +17,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # On every event and not only `opened`, because a later event cancels the run before it.
+  label:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api "$LABELS" -f 'labels[]=needs review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels
+
   review:
     # Forks and Dependabot get no secrets, so the review cannot run there. For updates, CI is the check.
     if: >-

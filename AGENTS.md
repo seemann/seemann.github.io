@@ -38,7 +38,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - Astro + vanilla TypeScript + native web components. Astro only builds static HTML:
   no UI framework, no `client:*` directives, no integrations, no CSS preprocessor.
   Dev dependencies stay Astro, TypeScript with Astro's content mapper (type checks
-  `.astro` files), Playwright with axe, `baseline-browser-mapping` (the supported browsers)
+  `.astro` files), Playwright with axe, `baseline-browser-mapping` (the supported browsers),
   the types of Node, and the linters: Oxlint, Stylelint and Prettier with the packages they need for
   `.astro` files, Baseline and type-aware rules.
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
@@ -49,7 +49,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   `.vscode/` and `.zed/` turn the same checks on in the editor; keep them in line.
 - `.github/workflows/ci.yml` lints, builds and tests every PR; `deploy.yml` runs it on
   push to `master` and then deploys `dist/`. `review.yml` has a fresh agent review every PR
-  except those of Dependabot (`.github/dependabot.yml`), which bring all updates once a month.
+  except those of Dependabot (`.github/dependabot.yml`), which bring all updates once a month
+  and get the label `needs review` from it.
 
 ## Naming
 

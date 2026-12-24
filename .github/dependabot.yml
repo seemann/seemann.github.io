@@ -1,11 +1,11 @@
-# One pull request a month with all updates. It skips the review by an agent (see review.yml).
+# One pull request a month with all updates. It skips the review by an agent (see review.yml),
+# which also adds the label `needs review`: Dependabot ignores labels set for a group of ecosystems.
 version: 2
 
 multi-ecosystem-groups:
   monthly:
     schedule:
       interval: monthly
-    labels: [needs review]
 
 updates:
   - package-ecosystem: npm
