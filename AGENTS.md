@@ -38,7 +38,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - Astro + vanilla TypeScript + native web components. Astro only builds static HTML:
   no UI framework, no `client:*` directives, no integrations, no CSS preprocessor.
   Dev dependencies stay Astro, TypeScript with Astro's content mapper (type checks
-  `.astro` files) and Playwright with axe.
+  `.astro` files), Playwright with axe and `baseline-browser-mapping` (the supported browsers).
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
   every page in both themes, page without JS, layout shift, focus, Mops, night mode)
   in Chromium, Firefox and WebKit. Missing browsers: `npx playwright install --with-deps`.

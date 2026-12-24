@@ -17,6 +17,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "astro": "^7.5.3",
+    "baseline-browser-mapping": "^2.11.46",
     "typescript": "^7.1.2"
   }
 }

@@ -36,13 +36,14 @@ file, so a change cannot reach other components. Only what applies everywhere st
 
 ## Browser support follows Baseline Widely available
 
-**Why:** Chrome and Edge 125, Firefox 127 and Safari 17.5 (May and June 2024) are the versions
-that Baseline calls "Widely available" in December 2026. They know `light-dark()` for
-all colors and `round()` for the fish, so the CSS needs no fallbacks for them.
-`astro.config.ts` names the browsers, so that they do not change with an update of Astro; raise
-them there by hand. This replaced the first versions with `light-dark()`, where Chrome and Edge 123
-and 124 did not know `round()` and the fish stayed at the edge.
-**Trade-off:** Devices that stop at iOS 16, such as the iPhone 8 and X, show the page
+**Why:** A feature is "Widely available" once all major browsers have had it for 30 months. That is
+a shared standard, and it moves on by itself: `astro.config.ts` takes the versions for the day of
+the build from `baseline-browser-mapping`, the package of the group that defines Baseline. In
+December 2026 these are Chrome and Edge 125, Firefox 127 and Safari 17.5. Features that are Widely
+available need no fallback. This replaced a fixed list that started with `light-dark()`; Chrome and
+Edge 123 and 124 were on it, but did not know `round()`, so the fish stayed at the edge.
+**Trade-off:** One more dev dependency, and the same commit can build slightly different CSS and
+JavaScript on a later day. Devices that stop at iOS 16, such as the iPhone 8 and X, show the page
 without its colors.
 
 ## The order of the cascade layers stands first in `<head>`
