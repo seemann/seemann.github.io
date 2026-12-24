@@ -1,6 +1,4 @@
-/* Cascade order: later layers win, regardless of selector specificity. */
-@layer tokens, theme, base, layout, components, utilities;
-
+/* The order of the layers is set at the top of <head>, in layouts/Page.astro. */
 @import './tokens.css' layer(tokens);
 @import './theme.css' layer(theme);
 @import './base.css' layer(base);

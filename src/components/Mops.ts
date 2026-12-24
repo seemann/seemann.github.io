@@ -1,4 +1,3 @@
-import './Mops.css';
 import { mops, type MopsFrame } from '../sprites/data';
 import { placeCat, sceneHeight, sceneWidth, summer, winter } from '../sprites/scene';
 

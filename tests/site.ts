@@ -297,6 +297,19 @@ test('every page opts out of Dark Reader', async ({ page }) => {
   }
 });
 
+// Layers rank in the order in which they first appear, so CSS that comes too early turns them around.
+test('the cascade layers keep their order on every page', async ({ page }) => {
+  for (const path of ['/', ...subpages]) {
+    await page.goto(path);
+    const layers = await page.evaluate(() =>
+      [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).flatMap((rule) =>
+        rule instanceof CSSLayerStatementRule ? [...rule.nameList] : rule instanceof CSSLayerBlockRule ? [rule.name] : [],
+      ),
+    );
+    expect([...new Set(layers)]).toEqual(['tokens', 'theme', 'base', 'layout', 'components', 'utilities']);
+  }
+});
+
 test('Mops wakes up and falls asleep again', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

@@ -12,9 +12,10 @@ export default defineConfig({
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    // --ignore-lock keeps Astro's server in the foreground, also when an agent runs the tests.
+    command: 'npm run build && npm run preview -- --port 4173 --ignore-lock',
     port: 4173,
-    // Never test against a stale preview server; --strictPort fails loudly instead.
+    // Never test against a stale preview server: a port in use fails loudly instead.
     reuseExistingServer: false,
   },
 });

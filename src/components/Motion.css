@@ -1,5 +1,5 @@
 /* <pixel-motion>: only visible once its script runs, as it needs JavaScript. */
-/* Imported by Motion.ts. The button itself is styles/components/iconButton.css. */
+/* Imported by Motion.astro. The button itself is styles/components/iconButton.css. */
 @layer components {
   /* Keeps its space so nothing shifts when the script defines it. */
   pixel-motion:not(:defined) {

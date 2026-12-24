@@ -1,4 +1,3 @@
-import './Theme.css';
 /**
  * <pixel-theme> wraps a <button>. Switches between day and night by setting
  * data-theme on <html> and remembers the choice. Without a stored choice the
