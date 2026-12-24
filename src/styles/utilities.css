@@ -1,25 +1,5 @@
-/* Single-purpose classes. In the last layer, so they win over components. */
-.muted {
-  color: var(--textMuted);
-}
-
-.accent {
-  color: var(--accent);
-}
-
-.small {
-  font-size: var(--textSm);
-}
-
-.tiny {
-  font-size: var(--textXs);
-}
-
-.strong {
-  font-weight: 700;
-}
-
-.visuallyHidden:not(:focus, :active) {
+/* Classes for any element. In the last layer, so they win over components. */
+.visuallyHidden:not(:focus-within, :active) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -31,22 +11,15 @@
 /*
  * Links and buttons: a pixel cursor in front plus a thick underline,
  * like the selection in a game menu. In this last layer so components
- * that remove underlines cannot hide it.
+ * that remove underlines cannot hide it. --focusLine: none drops the
+ * underline, --cursorLeft moves the cursor.
  */
 :is(a, button):focus-visible {
   outline: none;
   text-decoration: underline 3px solid;
+  text-decoration-line: var(--focusLine, underline);
   text-underline-offset: 5px;
-}
-
-/* A button slides its key instead of underlining the label. */
-.button:focus-visible {
-  text-decoration: none;
-}
-
-/* Anchors the cursor; the skip link is already positioned and must stay out of the flow. */
-:is(a, button):focus-visible:not(.skip) {
-  position: relative;
+  position: relative; /* anchors the cursor */
 }
 
 :is(a, button):focus-visible::before {

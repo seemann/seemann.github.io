@@ -1,30 +1,21 @@
 ---
-import Footer from '../components/Footer.astro';
-import Mops from '../components/Mops.astro';
-import Motion from '../components/Motion.astro';
-import Sprite from '../components/Sprite.astro';
+import Footer from '../components/site/Footer.astro';
+import Hero from '../components/site/Hero.astro';
+import Mops from '../components/site/Mops.astro';
+import Sky from '../components/site/Sky.astro';
+import Container from '../components/ui/Container.astro';
 import Page from '../layouts/Page.astro';
 ---
 
-<Page title="Page not found · Manuel Seemann" description="This page does not exist." bodyClass="subpage notFound">
-  <main class="sky">
-    <span class="cloud" style="top: 120px; left: 70%; --scale: 6; animation-duration: 150s; animation-delay: -60s"></span>
-    <span class="cloud wide" style="top: 220px; left: 10%; --scale: 4; animation-duration: 190s; animation-delay: -20s"></span>
-    <span class="star" style="top: 40px; right: 8%; --scale: 3; animation-delay: -1.2s"></span>
-    <span class="star wide" style="top: 160px; right: 18%; --scale: 4; animation-delay: -3.1s"></span>
-    <div class="container hero">
-      <Motion />
-      <div class="intro">
-        <p class="greeting">404</p>
-        <h1>Page not found</h1>
-        <p class="lead">Mops looked everywhere, but this page does not exist. Then Mops went back to sleep.</p>
+<Page title="Page not found · Manuel Seemann" description="This page does not exist." fill>
+  <Sky scene="notFound">
+    <Container>
+      <Hero greeting="404" title="Page not found" lead="Mops looked everywhere, but this page does not exist. Then Mops went back to sleep." fill pause>
         <p><a href="/">Back to the start page</a></p>
-      </div>
-      <Mops />
-    </div>
-    <Sprite name="flowerYellow" class="flower" width={20} height={28} style="bottom: 0; left: 6%" />
-    <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 0; right: 4%" />
-  </main>
+        <Mops slot="figure" />
+      </Hero>
+    </Container>
+  </Sky>
 
-  <Footer />
+  <Footer gap={false} />
 </Page>

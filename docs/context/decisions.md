@@ -19,6 +19,21 @@ This replaced plain HTML files built with Vite (#3).
 TypeScript 7 yet, so `tsc` checks `.astro` files with Astro's content mapper, which is
 still experimental and needs `--runExternalCode`.
 
+## Building blocks and parts of the site are separate components
+
+**Why:** A building block that knows its content fits only one place. `Card` is only the
+frame, so projects, career and legal texts share it, and each decides what goes inside. Props
+are the only way to adjust a component: with CSS from outside, the winner depended on the
+order in which Astro wrote the styles, which differed from page to page.
+**Trade-off:** More files, and a new option needs a prop.
+
+## CSS lives in its component
+
+**Why:** Markup and CSS that change together are in one file, and Astro limits the CSS to that
+file, so a change cannot reach other components. Only what applies everywhere stays in
+`src/styles/`. This replaced one global CSS file per component and `layout.css` for the page regions.
+**Trade-off:** Elements that a script creates and states set on `<html>` need `:global()`.
+
 ## Browser support starts with `light-dark()`
 
 **Why:** All colors depend on `light-dark()`. Chrome and Edge 123, Firefox 120 and Safari 17.5
@@ -49,8 +64,7 @@ as HTML requires.
 
 ## CSS: flat, no BEM
 
-**Why:** Scoping comes from cascade layers, a CSS file next to each component,
-and nesting. BEM's long names would add noise to a small site.
+**Why:** Astro scopes the CSS of each component, and cascade layers settle the order. BEM's long names would add noise to a small site.
 
 ## Two token levels with `light-dark()`
 

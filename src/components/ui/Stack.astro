@@ -1,0 +1,39 @@
+---
+// Puts its content one below the other, with the same gap in between.
+interface Props {
+  gap: 'tiny' | 'small' | 'medium' | 'large' | 'huge';
+}
+
+const { gap } = Astro.props;
+---
+
+<div class:list={['stack', gap]}><slot /></div>
+
+<style>
+  @layer components {
+    .stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tiny {
+      gap: var(--space2);
+    }
+
+    .small {
+      gap: var(--space3);
+    }
+
+    .medium {
+      gap: var(--space5);
+    }
+
+    .large {
+      gap: var(--space8);
+    }
+
+    .huge {
+      gap: var(--space14);
+    }
+  }
+</style>

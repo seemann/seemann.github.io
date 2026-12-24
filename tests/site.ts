@@ -306,7 +306,7 @@ test('the cascade layers keep their order on every page', async ({ page }) => {
         rule instanceof CSSLayerStatementRule ? [...rule.nameList] : rule instanceof CSSLayerBlockRule ? [rule.name] : [],
       ),
     );
-    expect([...new Set(layers)]).toEqual(['tokens', 'theme', 'base', 'layout', 'components', 'utilities']);
+    expect([...new Set(layers)]).toEqual(['tokens', 'theme', 'base', 'components', 'utilities']);
   }
 });
 
@@ -347,7 +347,7 @@ test('skip link moves focus to the main content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   // The sea covers the outline of <main>, so its text block shows the focus.
-  await expect(page.locator('#about > .container')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('#about .text')).toHaveCSS('outline-style', 'solid');
 });
 
 test('the logo leads home and the header stays in place', async ({ page }) => {
@@ -401,6 +401,21 @@ test('every page links the favicons, and they load', async ({ page }) => {
       return image.naturalWidth;
     }, href);
     if (size) expect(width).toBe(size);
+  }
+});
+
+// The tufts, in winter the drifts, reach up into the element above, which must not cover them. Checked at the edge of the page, beside the text.
+test('nothing covers the grass', async ({ page }) => {
+  for (const path of ['/', ...subpages]) {
+    await page.goto(`${path}?season=winter`);
+    const onTop = await page.locator('.grass').evaluateAll((strips) =>
+      strips.map((strip) => {
+        strip.scrollIntoView({ block: 'center', behavior: 'instant' });
+        return document.elementFromPoint(2, strip.getBoundingClientRect().top + 2) === strip;
+      }),
+    );
+    expect(onTop, path).toEqual(onTop.map(() => true));
+    expect(onTop.length, path).toBeGreaterThan(0);
   }
 });
 

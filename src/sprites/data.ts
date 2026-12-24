@@ -525,7 +525,7 @@ export const shell: Sprite = { palette: seaPalette, rows: [
   '.OPWPWO.',
   '..OOOO..',
 ] };
-/** Seabed hills, one seamless tile. Drawn as a mask, so the color comes from the theme. The empty top row gets clipped (sea.css). */
+/** Seabed hills, one seamless tile. Drawn as a mask, so the color comes from the theme. The empty top row gets clipped (About.astro). */
 export const dune: Sprite = { palette: monoPalette, rows: [
   '........................................................................................................................',
   '........OOOOOOOOOOOOOO..................OOOOOOOOOOOOOO..................................................................',

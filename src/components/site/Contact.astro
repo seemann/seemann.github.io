@@ -1,0 +1,33 @@
+---
+import Button from '../ui/Button.astro';
+import Heading from '../ui/Heading.astro';
+import Stack from '../ui/Stack.astro';
+import Text from '../ui/Text.astro';
+---
+
+<section id="contact" class="contact" aria-labelledby="contactTitle">
+  <Stack gap="small">
+    <Heading level={2} id="contactTitle">Say hi</Heading>
+    <Text tone="muted">Always happy to chat about design systems, accessibility or cats. Grab a coffee and say hi.</Text>
+  </Stack>
+  <div class="buttons">
+    <Button href="mailto:hello@manuelseemann.de" strong>hello@manuelseemann.de</Button>
+    <Button href="https://github.com/seemann">GitHub</Button>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .contact {
+      display: flex;
+      flex-direction: column;
+      gap: 1.375rem;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space4) var(--space8);
+    }
+  }
+</style>

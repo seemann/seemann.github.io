@@ -1,4 +1,0 @@
-/* Running text inside a panel, used on the legal pages: <div class="panel prose">. */
-.prose h2:not(:first-child) {
-  margin-block-start: var(--space8);
-}

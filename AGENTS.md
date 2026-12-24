@@ -60,23 +60,34 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **All content is semantic HTML** and the page stays readable without JavaScript.
   JS only adds extras (night mode toggle, pause button, Mops). Nothing may shift when it loads.
 - **Pages** are `src/pages/*.astro`, one file per URL. Each uses `src/layouts/Page.astro`
-  (head, styles) or `Subpage.astro` (a text page). Markup that repeats becomes an
-  `.astro` component in `src/components/`, adjusted by props.
+  (head, global styles) or `Subpage.astro` (a text page). Pages hold the texts and data and put
+  components together.
+- **Components** are `.astro` files. Something becomes one when it repeats or means something on its own.
+  - `src/components/ui/`: building blocks that do not know their content, only options for look
+    and spacing (`Card` is just the frame, `Stack` and `Grid` arrange what they are given).
+  - `src/components/site/`: parts of this site, put together from building blocks
+    (`ProjectCard`, `Sky`, `About`).
+  - Components are adjusted only by props, never by CSS from outside. If an option is missing, add a prop.
+    `Sprite` is the exception: like a plain `<img>`, it takes `class` and `style` from the component that places it.
 - **Images** from `src/images/` go through `<Sprite name="fish" … />`.
 - **Lists** (`ul`, `ol`) are for real lists, such as the navigation, the career or the
   tools. Components side by side, such as cards or buttons, are not a list.
-- **CSS** lives in `src/styles/` in layers `tokens, theme, base, layout, components,
-  utilities`. `Page.astro` sets their order at the top of `<head>` and imports `main.css`.
-  `tokens.css` holds raw values, `theme.css` holds meaning (`--accent`, `--frame`)
-  via `light-dark()`. **Components use only semantic tokens.** One file per
-  component in `components/`, flat classes on plain HTML.
-  A component never knows where it stands: a region that needs other colors
-  overrides its tokens (`.sea` sets `--chip`), background and text color together.
-- **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
-  so that no margin meets a neighbor's or a parent's margin.
+- **CSS** of a component is in the `<style>` of its `.astro` file, inside `@layer components`, with flat
+  classes. Astro limits it to that component. No `is:global`; `:global()` only for states of the page
+  (`data-season`, `data-motion`, focus on `<main>`) and for elements that a script creates.
+- **Global CSS** in `src/styles/` is only what applies everywhere: `tokens.css` holds raw values,
+  `theme.css` holds meaning (`--accent`, `--frame`) via `light-dark()`, `base.css` styles plain
+  elements, `utilities.css` holds the focus cursor and `.visuallyHidden`. The layers are
+  `tokens, theme, base, components, utilities`; `Page.astro` sets their order at the top of `<head>`.
+- **Components use only semantic tokens** and never know where they stand: a region that needs other
+  colors overrides its tokens (`About` sets `--chip`), background and text color together.
+- **No collapsing margins.** Components bring no outer space for their neighbors; the parent spaces
+  them with `gap`, mostly through `Stack` or `Grid`. Inside a component `margin-block-end` is fine.
+  Exceptions: the buttons keep room for their frame and target area, so they stand in a flex or grid
+  parent; `Grass` and `Mops` overlap what is next to them; `Footer` brings the gap to the content, so
+  it is the same on every page (`gap={false}` drops it).
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
-  file. The `.astro` file of the same name holds the static HTML and loads script and CSS;
-  the CSS is scoped to the element and wrapped in `@layer components`.
+  file in `src/components/site/`. The `.astro` file of the same name holds the static HTML and CSS and loads the script.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
   the static SVGs in `src/images/` and the favicons in `public/` (SVG, ICO, Apple touch
   icon) from their own 16-pixel grid `favicon`; commit the result, CI fails if
@@ -131,11 +142,11 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 
 ## Recipes
 
-- **New CSS component:** `src/styles/components/<name>.css`, import it in
-  `main.css` with `layer(components)`, add it to `src/pages/components.astro`, on its own and not inside another component. Scenes (`.sky`,
-  `.sea`) are parts of a page, not building blocks: they get no entry there.
-- **New page:** `src/pages/<name>.astro` with the layout `Subpage`, or with `Page` and
-  `<Motion />`. Add it to `subpages` in `tests/site.ts` (axe and `noindex` checks). Pages are
+- **New component:** `src/components/ui/<Name>.astro` or `src/components/site/<Name>.astro`. Add it to
+  `src/pages/components.astro`, on its own and not inside another component. Components that only arrange
+  (`Stack`, `Grid`, `Container`, `Section`) and parts of a page (`Sky`, `About`) get no entry there.
+- **New page:** `src/pages/<name>.astro` with the layout `Subpage` and a `<Section>` per heading, or with
+  `Page` and `<Hero pause>` (every page needs the pause button). Add it to `subpages` in `tests/site.ts` (axe and `noindex` checks). Pages are
   `noindex` by default. To have one indexed, ask the site owner, then set `indexed` on
   `Page`, list it in `sitemap.xml` and in the expected list of the "search engine files" test.
 - **Sprite change:** edit `src/sprites/data.ts`, run `npm run sprites`, commit the

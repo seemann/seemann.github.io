@@ -1,0 +1,36 @@
+---
+// Text in another size or tone. Without options it looks like the text around it.
+interface Props {
+  as?: 'p' | 'span' | 'div';
+  size?: 'tiny' | 'small' | 'medium';
+  tone?: 'muted' | 'accent';
+}
+
+const { as: Element = 'p', size, tone } = Astro.props;
+---
+
+<Element class:list={[size, tone]}><slot /></Element>
+
+<style>
+  @layer components {
+    .tiny {
+      font-size: var(--textXs);
+    }
+
+    .small {
+      font-size: var(--textSm);
+    }
+
+    .medium {
+      font-size: var(--textMd);
+    }
+
+    .muted {
+      color: var(--textMuted);
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+  }
+</style>

@@ -48,7 +48,7 @@
   --wood: light-dark(var(--colorWood700), var(--colorWood600));
   --onWood: var(--colorCream50);
 
-  /* Chips: neutral like the panels, the sea overrides them */
+  /* Chips: neutral like the cards, the sea overrides them */
   --chip: var(--surface);
   --onChip: var(--text);
   --chipFrame: var(--frame);

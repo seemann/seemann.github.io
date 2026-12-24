@@ -1,0 +1,44 @@
+---
+import Container from '../ui/Container.astro';
+import Grass from './Grass.astro';
+
+interface Props {
+  /** The space between the content and the grass. */
+  gap?: boolean;
+}
+
+const { gap = true } = Astro.props;
+---
+
+<div class:list={{ gap }}><Grass /></div>
+<footer class="footer">
+  <Container>
+    <div class="row">
+      <p>© 2026 Manuel Seemann · made with coffee and a sleepy cat</p>
+      <p><a href="/imprint.html">Legal notice</a> · <a href="/privacy.html">Privacy</a></p>
+    </div>
+  </Container>
+</footer>
+
+<style>
+  @layer components {
+    .gap {
+      padding-block-start: var(--space16);
+    }
+
+    .footer {
+      --focus: var(--onWood);
+      background: var(--wood);
+      color: var(--onWood);
+      font-size: var(--textXs);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space3);
+      padding-block: var(--space6) 1.75rem;
+    }
+  }
+</style>

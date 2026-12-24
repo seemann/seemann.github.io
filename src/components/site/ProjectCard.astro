@@ -1,0 +1,38 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Card from '../ui/Card.astro';
+import Heading from '../ui/Heading.astro';
+import Stack from '../ui/Stack.astro';
+import Tag from '../ui/Tag.astro';
+import Text from '../ui/Text.astro';
+
+interface Props extends ComponentProps<typeof Tag> {
+  title: string;
+  text: string;
+  tech: string;
+  /** A full address. The card shows its host as the link. */
+  href?: string;
+  level?: 3 | 4;
+}
+
+const { industry, title, text, tech, href, level = 3 } = Astro.props;
+---
+
+<Card padding="small">
+  <Stack gap="tiny">
+    <Tag industry={industry} />
+    <Heading level={level}>{title}</Heading>
+    <Text size="small" tone="muted">{text}</Text>
+    {href && <Text size="small" tone="accent"><a href={href}>{new URL(href).host}</a></Text>}
+    <div class="bottom"><Text size="tiny" tone="accent">{tech}</Text></div>
+  </Stack>
+</Card>
+
+<style>
+  @layer components {
+    /* The tech line sits at the bottom, so cards in a row line up. */
+    .bottom {
+      margin-block-start: auto;
+    }
+  }
+</style>

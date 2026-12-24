@@ -1,0 +1,30 @@
+---
+// The strip of grass below the sky and above the footer. In winter it is snow.
+---
+
+<div class="grass"></div>
+
+<style>
+  @layer components {
+    /*
+     * Grass strip: a row of pixel tufts on top of two grass bands. The tuft row
+     * reaches 8px up into the element above, so the strip itself takes 16px.
+     */
+    .grass {
+      position: relative; /* in front of whatever stands on it */
+      height: 24px;
+      margin-block-start: -8px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 20px, var(--grassTop) 20px 24px, transparent 24px 36px, var(--grassTop) 36px 44px, transparent 44px 64px) 0 0 / 100% 8px no-repeat,
+        linear-gradient(transparent 8px, var(--grassTop) 8px 18px, var(--grassBottom) 18px);
+    }
+
+    /* Winter: the tufts become wider snow drifts. */
+    :global([data-season='winter']) .grass {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 16px, var(--grassTop) 16px 40px, transparent 40px 56px, var(--grassTop) 56px 72px, transparent 72px 96px) 0 4px / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 22px, var(--grassTop) 22px 34px, transparent 34px 96px) 0 0 / 100% 4px no-repeat,
+        linear-gradient(transparent 8px, var(--grassTop) 8px 18px, var(--grassBottom) 18px);
+    }
+  }
+</style>
