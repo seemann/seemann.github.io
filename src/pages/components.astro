@@ -137,7 +137,7 @@ import Page from '../layouts/Page.astro';
     ))}
   </main>
 
-  <Footer />
+  <Footer gap={false} />
 </Page>
 
 <style>
@@ -150,7 +150,7 @@ import Page from '../layouts/Page.astro';
     display: flex;
     flex-direction: column;
     gap: var(--space8);
-    padding: var(--space8) var(--pageGutter);
+    padding: var(--space8) var(--pageGutter) var(--space16); /* the gap to the footer, so both backgrounds reach its grass */
     background: var(--bg);
     color: var(--text);
   }

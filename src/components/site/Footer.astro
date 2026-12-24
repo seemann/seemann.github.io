@@ -3,14 +3,16 @@ import Container from '../ui/Container.astro';
 import Grass from './Grass.astro';
 
 interface Props {
-  /** Directly below a sky, which brings its own grass: without the gap and the grass on top. */
-  flush?: boolean;
+  /** The space between the content and the grass. */
+  gap?: boolean;
+  /** Without it, the footer continues a sky, which brings its own grass. */
+  grass?: boolean;
 }
 
-const { flush } = Astro.props;
+const { gap = true, grass = true } = Astro.props;
 ---
 
-{!flush && <div class="gap"><Grass /></div>}
+<div class={gap ? 'gap' : 'tight'}>{grass && <Grass />}</div>
 <footer class="footer">
   <Container>
     <div class="row">
@@ -24,6 +26,11 @@ const { flush } = Astro.props;
   @layer components {
     .gap {
       padding-block-start: var(--space16);
+    }
+
+    /* The tufts reach up into the content, which may have a background of its own. */
+    .tight {
+      position: relative;
     }
 
     .footer {
