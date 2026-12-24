@@ -39,12 +39,14 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   no UI framework, no `client:*` directives, no integrations, no CSS preprocessor.
   Dev dependencies stay Astro, TypeScript with Astro's content mapper (type checks
   `.astro` files), Playwright with axe, `baseline-browser-mapping` (the supported browsers)
-  and the linters: Oxlint, Stylelint and Prettier with the packages they need for `.astro` files and Baseline.
+  the types of Node, and the linters: Oxlint, Stylelint and Prettier with the packages they need for
+  `.astro` files, Baseline and type-aware rules.
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
   every page in both themes, page without JS, layout shift, focus, Mops, night mode)
   in Chromium, Firefox and WebKit. Missing browsers: `npx playwright install --with-deps`.
-- `npm run lint` checks TypeScript and JavaScript (Oxlint), CSS (Stylelint) and the format (Prettier),
+- `npm run lint` checks TypeScript and JavaScript (Oxlint, also for a missing `await`), CSS (Stylelint) and the format (Prettier),
   `npm run format` formats all files. An exception to a lint rule stands next to the code and says why.
+  `.vscode/` turns the same checks on in the editor.
 - `.github/workflows/ci.yml` lints, builds and tests every PR; `deploy.yml` runs it on
   push to `master` and then deploys `dist/`. `review.yml` has a fresh agent review every PR.
 

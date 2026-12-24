@@ -1,6 +1,5 @@
 // Writes the static pixel sprites from src/sprites/data.ts as SVG files, and the favicons.
 // Run with `npm run sprites` after changing a sprite; the files are committed.
-// Plain Node (type stripping), not part of `tsc`, so it needs no Node typings.
 import { writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';
 import * as data from '../src/sprites/data.ts';

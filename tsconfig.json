@@ -4,9 +4,11 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["astro/client"],
+    "types": ["astro/client", "node"],
     "jsx": "preserve",
     "strict": true,
+    "allowJs": true,
+    "checkJs": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
@@ -15,6 +17,5 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }],
-  "include": ["src", "tests", "astro.config.ts", "playwright.config.ts"]
+  "include": ["src", "tests", "scripts", "public", "*.config.*"]
 }

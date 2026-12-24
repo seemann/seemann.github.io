@@ -17,7 +17,8 @@ and Mops need script, so they stay native web components, and no UI framework is
 This replaced plain HTML files built with Vite (#3).
 **Trade-off:** About four times as many packages to install. `astro check` does not support
 TypeScript 7 yet, so `tsc` checks `.astro` files with Astro's content mapper, which is
-still experimental and needs `--runExternalCode`.
+still experimental and needs `--runExternalCode`. It is set up in `tsconfig.build.json` and not in
+`tsconfig.json`, because Oxlint reads that one and cannot run it.
 
 ## Building blocks and parts of the site are separate components
 
@@ -184,8 +185,9 @@ Layout shift is measured in Chromium only, as the other two do not report it.
 
 **Why:** `tsc` finds wrong types, but nothing noticed a mistyped CSS property, an unknown token
 or a CSS feature that is not yet Widely available. Prettier settles the format, so no review has to.
-Oxlint instead of ESLint, because typescript-eslint does not support TypeScript 7 yet.
+Oxlint instead of ESLint, because typescript-eslint does not support TypeScript 7 yet. It also finds
+a missing `await`, which can let a test pass that checks nothing.
 The large backgrounds are marked `prettier-ignore`: one layer per line is easier to read.
-**Trade-off:** Seven more dev dependencies. The content of `src/sprites/data.ts` is not formatted,
+**Trade-off:** Nine more dev dependencies. The content of `src/sprites/data.ts` is not formatted,
 as it is drawn by hand. Stylelint gives up on checking the value of the longest background and prints
 `[csstree-match] BREAK`; that is not an error.
