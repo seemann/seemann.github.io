@@ -2,7 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const audit = async (page: Page) => {
-  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
 };
 
@@ -24,7 +26,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.goto('/?season=summer');
     // A variable, because axe reads "checks" but its types do not know it.
     const options = { runOnly: ['color-contrast'], checks: { 'color-contrast': { options: { ignorePseudo: true } } } };
-    const { violations, incomplete, passes } = await new AxeBuilder({ page }).include('#about').options(options).analyze();
+    const { violations, incomplete, passes } = await new AxeBuilder({ page })
+      .include('#about')
+      .options(options)
+      .analyze();
     expect({ violations, incomplete }).toEqual({ violations: [], incomplete: [] });
     expect(passes).toHaveLength(1);
   });
@@ -41,7 +46,12 @@ for (const path of ['/?season=winter', '/404.html?season=winter']) {
 }
 
 // The first and last day of winter and the days just outside it (getMonth counts from 0).
-for (const [date, winter] of [['2026-11-30', false], ['2026-12-01', true], ['2027-02-28', true], ['2027-03-01', false]] as const) {
+for (const [date, winter] of [
+  ['2026-11-30', false],
+  ['2026-12-01', true],
+  ['2027-02-28', true],
+  ['2027-03-01', false],
+] as const) {
   test(`the season follows the date (${date})`, async ({ page }) => {
     await page.clock.setFixedTime(new Date(`${date}T12:00:00`));
     await page.goto('/');
@@ -76,7 +86,10 @@ test('home page is complete without JavaScript', async ({ browser }) => {
   await context.close();
 });
 
-for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+]) {
   test(`home page does not shift while loading (${viewport.width}px)`, async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
     await page.setViewportSize(viewport);
@@ -122,7 +135,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(link).toBeFocused();
     const contrast = await link.evaluate((el) => {
       const luminance = (color: string) => {
-        const [r, g, b] = color.match(/[\d.]+/g)!.map((v) => Number(v) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+        const [r, g, b] = color
+          .match(/[\d.]+/g)!
+          .map((v) => Number(v) / 255)
+          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
         return 0.2126 * r + 0.7152 * g + 0.0722 * b;
       };
       const cursor = luminance(getComputedStyle(el, '::before').backgroundColor);
@@ -166,7 +182,11 @@ const moving = (page: Page) =>
       .filter((name) => name !== 'overscroll'),
   );
 
-for (const [season, colorScheme, expected] of [['winter', 'light', ['snow', 'swim', 'rise']], ['summer', 'light', ['drift', 'swim', 'rise']], ['summer', 'dark', ['twinkle', 'swim', 'rise']]] as const) {
+for (const [season, colorScheme, expected] of [
+  ['winter', 'light', ['snow', 'swim', 'rise']],
+  ['summer', 'light', ['drift', 'swim', 'rise']],
+  ['summer', 'dark', ['twinkle', 'swim', 'rise']],
+] as const) {
   test(`the pause button stops everything that moves (${season}, ${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
     await page.goto(`/?season=${season}`);
@@ -197,7 +217,9 @@ test('fish and bubbles move in whole pixels, so they stay crisp', async ({ page 
   await page.goto('/');
   const blurred = await page.locator('.fish, .bubble').evaluateAll((sprites) =>
     sprites.flatMap((sprite) => {
-      const animation = sprite.getAnimations().find((a) => ['swim', 'rise'].includes((a as CSSAnimation).animationName))!;
+      const animation = sprite
+        .getAnimations()
+        .find((a) => ['swim', 'rise'].includes((a as CSSAnimation).animationName))!;
       animation.pause();
       const start = sprite.getBoundingClientRect();
       return Array.from({ length: 40 }, (_, i) => {
@@ -324,9 +346,15 @@ test('the cascade layers keep their order on every page', async ({ page }) => {
   for (const path of ['/', ...subpages]) {
     await page.goto(path);
     const layers = await page.evaluate(() =>
-      [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).flatMap((rule) =>
-        rule instanceof CSSLayerStatementRule ? [...rule.nameList] : rule instanceof CSSLayerBlockRule ? [rule.name] : [],
-      ),
+      [...document.styleSheets]
+        .flatMap((sheet) => [...sheet.cssRules])
+        .flatMap((rule) =>
+          rule instanceof CSSLayerStatementRule
+            ? [...rule.nameList]
+            : rule instanceof CSSLayerBlockRule
+              ? [rule.name]
+              : [],
+        ),
     );
     expect([...new Set(layers)]).toEqual(['tokens', 'theme', 'base', 'components', 'utilities']);
   }
@@ -411,11 +439,17 @@ test('search engine files are consistent', async ({ page, request }) => {
 test('every page links the favicons, and they load', async ({ page }) => {
   for (const path of ['/', ...subpages]) {
     await page.goto(path);
-    const hrefs = await page.locator('link[rel=icon], link[rel=apple-touch-icon]').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    const hrefs = await page
+      .locator('link[rel=icon], link[rel=apple-touch-icon]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     expect(hrefs).toEqual(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']);
   }
   // Browsers decode each file at its size. The preview server answers unknown paths with HTML, so a status alone proves nothing.
-  for (const [href, size] of [['/favicon.ico', 32], ['/favicon.svg', null], ['/apple-touch-icon.png', 180]] as const) {
+  for (const [href, size] of [
+    ['/favicon.ico', 32],
+    ['/favicon.svg', null],
+    ['/apple-touch-icon.png', 180],
+  ] as const) {
     const width = await page.evaluate(async (src) => {
       const image = new Image();
       image.src = src;
@@ -442,7 +476,10 @@ test('nothing covers the grass', async ({ page }) => {
 });
 
 // The artwork spans these pixels of the scene's 50: sunflower to crate, snowman to crate.
-for (const [season, left, right] of [['summer', 1, 44], ['winter', 0, 49]] as const) {
+for (const [season, left, right] of [
+  ['summer', 1, 44],
+  ['winter', 0, 49],
+] as const) {
   test(`Mops is centered on narrow screens (${season})`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/?season=${season}`);

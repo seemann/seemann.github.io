@@ -6,11 +6,6 @@
 const storageKey = 'motion';
 const { dataset } = document.documentElement;
 
-declare global {
-  /** From public/theme.js: sets data-motion from the stored choice. */
-  function applyMotion(): void;
-}
-
 export class Motion extends HTMLElement {
   #button!: HTMLButtonElement;
 
@@ -45,7 +40,7 @@ export class Motion extends HTMLElement {
 
   #sync = () => {
     const before = dataset.motion;
-    applyMotion();
+    applyMotion(); // from public/theme.js
     if (dataset.motion !== before) this.#changed();
   };
 

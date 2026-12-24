@@ -21,19 +21,34 @@ import Page from '../layouts/Page.astro';
 <Page title="Components · Manuel Seemann" description="The components of manuelseemann.de, by day and by night.">
   <Sky>
     <Container>
-      <Hero greeting="manuelseemann.de" title="Components" lead="The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move." compact pause>
-        <p><a href="/">Back to the site</a></p>
+      <Hero
+        greeting="manuelseemann.de"
+        title="Components"
+        lead="The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move."
+        compact
+        pause
+      >
+        <p>
+          <a href="/">Back to the site</a>
+        </p>
       </Hero>
     </Container>
   </Sky>
 
   <main class="guide">
     <!-- The same block twice: data-theme switches every semantic token below it. -->
-    {[['day', 'Day'], ['night', 'Night']].map(([theme, name]) => (
+    {[
+      ['day', 'Day'],
+      ['night', 'Night'],
+    ].map(([theme, name]) => (
       <div class="mode" data-theme={theme} role="region" aria-labelledby={`${theme}Title`}>
-        <Heading level={2} id={`${theme}Title`}>{name}</Heading>
+        <Heading level={2} id={`${theme}Title`}>
+          {name}
+        </Heading>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Semantic colors</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Semantic colors
+          </Heading>
           <ul class="swatches">
             <li style="--swatch: var(--bg)">--bg</li>
             <li style="--swatch: var(--surface)">--surface</li>
@@ -46,29 +61,39 @@ import Page from '../layouts/Page.astro';
           </ul>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Button</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Button
+          </Heading>
           <div class="row">
             <Button>Button</Button>
-            <Button href={`#${theme}Title`} strong>Strong link</Button>
+            <Button href={`#${theme}Title`} strong>
+              Strong link
+            </Button>
             <Button small>Small</Button>
           </div>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Switch</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Switch
+          </Heading>
           <div class="row">
             <Switch label="Switch, off" />
             <Switch label="Switch, on" pressed />
           </div>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">IconButton</Heading>
+          <Heading level={3} size="small" tone="muted">
+            IconButton
+          </Heading>
           <div class="row">
             <IconButton label="Icon button, off" />
             <IconButton label="Icon button, on" pressed />
           </div>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Tag</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Tag
+          </Heading>
           <div class="row">
             <Tag industry="sideProject" />
             <Tag industry="finance" />
@@ -76,16 +101,26 @@ import Page from '../layouts/Page.astro';
           </div>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Heading</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Heading
+          </Heading>
           <div class="row">
-            <Heading level={4} size="title">title</Heading>
-            <Heading level={4} size="large">large</Heading>
+            <Heading level={4} size="title">
+              title
+            </Heading>
+            <Heading level={4} size="large">
+              large
+            </Heading>
             <Heading level={4}>medium</Heading>
-            <Heading level={4} size="small">small</Heading>
+            <Heading level={4} size="small">
+              small
+            </Heading>
           </div>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Text</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Text
+          </Heading>
           <div class="row">
             <Text size="medium">medium</Text>
             <Text size="small">small</Text>
@@ -95,28 +130,52 @@ import Page from '../layouts/Page.astro';
           </div>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Card</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Card
+          </Heading>
           <Card padding="large">
             <Stack gap="tiny">
-              <Heading level={4} tone="accent">card title</Heading>
+              <Heading level={4} tone="accent">
+                card title
+              </Heading>
               <Text tone="muted">Parchment in a wooden frame, with a light inner trim. The content is up to you.</Text>
             </Stack>
           </Card>
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">ProjectCard</Heading>
-          <ProjectCard industry="finance" title="Project title" text="One or two sentences about the project." tech="react · ts" href="https://www.manuelseemann.de/" level={4} />
+          <Heading level={3} size="small" tone="muted">
+            ProjectCard
+          </Heading>
+          <ProjectCard
+            industry="finance"
+            title="Project title"
+            text="One or two sentences about the project."
+            tech="react · ts"
+            href="https://www.manuelseemann.de/"
+            level={4}
+          />
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Timeline</Heading>
-          <Timeline entries={[{ period: '2022–now', role: 'Role', place: 'Company' }, { period: '2016–2022', role: 'Role', place: 'Company' }]} />
+          <Heading level={3} size="small" tone="muted">
+            Timeline
+          </Heading>
+          <Timeline
+            entries={[
+              { period: '2022–now', role: 'Role', place: 'Company' },
+              { period: '2016–2022', role: 'Role', place: 'Company' },
+            ]}
+          />
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Chips</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Chips
+          </Heading>
           <Chips items={['chip', 'another chip']} />
         </Stack>
         <Stack gap="small">
-          <Heading level={3} size="small" tone="muted">Sprite</Heading>
+          <Heading level={3} size="small" tone="muted">
+            Sprite
+          </Heading>
           <div class="row">
             <Sprite name="mopsHead" width={51} height={39} />
             <Sprite name="flowerYellow" width={20} height={28} />
@@ -176,6 +235,7 @@ import Page from '../layouts/Page.astro';
     display: block;
     height: 2.5rem;
     border: 2px solid var(--frame);
+    /* stylelint-disable-next-line no-unknown-custom-properties -- set in the style attribute of each li */
     background: var(--swatch);
   }
 

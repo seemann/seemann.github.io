@@ -3,10 +3,11 @@
 
 // The browser bar color tags follow the system setting; a chosen theme overrides both.
 // Colors are the top of the sky: --colorSky500 and --colorNightSky900.
+/** @param {'day' | 'night'} theme */
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-    meta.content = theme === 'night' ? '#14182a' : '#5aaee6';
+    meta.setAttribute('content', theme === 'night' ? '#14182a' : '#5aaee6');
   }
 }
 

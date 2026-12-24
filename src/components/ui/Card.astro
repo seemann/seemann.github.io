@@ -8,7 +8,9 @@ const { padding = 'medium' } = Astro.props;
 ---
 
 <div class="card">
-  <div class:list={['sheet', padding]}><slot /></div>
+  <div class:list={['sheet', padding]}>
+    <slot />
+  </div>
 </div>
 
 <style>

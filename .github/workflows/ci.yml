@@ -38,6 +38,7 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - name: Check that committed sprites match src/sprites/data.ts
         run: npm run sprites && git add -N . && git diff --exit-code # -N makes the diff show new files
       - id: playwrightCache

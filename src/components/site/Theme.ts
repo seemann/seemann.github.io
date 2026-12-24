@@ -4,11 +4,6 @@
  * page follows the system setting (see theme.css).
  */
 const storageKey = 'theme';
-
-declare global {
-  /** From public/theme.js: sets data-theme and the browser bar color. */
-  function applyTheme(theme: 'day' | 'night'): void;
-}
 const systemNight = matchMedia('(prefers-color-scheme: dark)');
 
 export class Theme extends HTMLElement {
@@ -39,7 +34,7 @@ export class Theme extends HTMLElement {
 
   #toggle = () => {
     const theme = this.#isNight() ? 'day' : 'night';
-    applyTheme(theme);
+    applyTheme(theme); // from public/theme.js
     try {
       localStorage.setItem(storageKey, theme);
     } catch {

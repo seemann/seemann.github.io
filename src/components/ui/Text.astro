@@ -9,7 +9,9 @@ interface Props {
 const { as: Element = 'p', size, tone } = Astro.props;
 ---
 
-<Element class:list={[size, tone]}><slot /></Element>
+<Element class:list={[size, tone]}>
+  <slot />
+</Element>
 
 <style>
   @layer components {

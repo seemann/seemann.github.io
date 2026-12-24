@@ -14,7 +14,10 @@ const { label, ...icon } = {
 }[industry];
 ---
 
-<span class:list={['tag', industry]}><Sprite {...icon} />{label}</span>
+<span class:list={['tag', industry]}>
+  <Sprite {...icon} />
+  {label}
+</span>
 
 <style>
   @layer components {

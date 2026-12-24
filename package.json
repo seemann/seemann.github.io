@@ -7,17 +7,28 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "tsc --runExternalCode && astro build",
+    "build": "tsc -p tsconfig.build.json --runExternalCode && astro build",
     "preview": "astro preview",
     "test": "playwright test",
+    "lint": "oxlint --type-aware --deny-warnings && stylelint \"src/**/*.{css,astro}\" && prettier --check .",
+    "format": "prettier --write .",
     "sprites": "node scripts/sprites.ts"
   },
   "devDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "astro": "^7.5.3",
     "baseline-browser-mapping": "^2.11.46",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "postcss-html": "^2.0.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "stylelint": "^18.3.0",
+    "stylelint-config-recommended": "^19.1.0",
+    "stylelint-plugin-use-baseline": "^1.5.0",
     "typescript": "^7.1.2"
   }
 }

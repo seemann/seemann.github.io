@@ -18,7 +18,11 @@ const { greeting, title, lead, compact, fill, pause } = Astro.props;
 ---
 
 <div class:list={['hero', { compact, fill }]}>
-  {pause && <div class="pause"><Motion /></div>}
+  {pause && (
+    <div class="pause">
+      <Motion />
+    </div>
+  )}
   <div class="intro">
     <p class="greeting">{greeting}</p>
     <h1>{title}</h1>

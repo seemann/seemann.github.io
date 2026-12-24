@@ -38,11 +38,16 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - Astro + vanilla TypeScript + native web components. Astro only builds static HTML:
   no UI framework, no `client:*` directives, no integrations, no CSS preprocessor.
   Dev dependencies stay Astro, TypeScript with Astro's content mapper (type checks
-  `.astro` files), Playwright with axe and `baseline-browser-mapping` (the supported browsers).
+  `.astro` files), Playwright with axe, `baseline-browser-mapping` (the supported browsers)
+  the types of Node, and the linters: Oxlint, Stylelint and Prettier with the packages they need for
+  `.astro` files, Baseline and type-aware rules.
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
   every page in both themes, page without JS, layout shift, focus, Mops, night mode)
   in Chromium, Firefox and WebKit. Missing browsers: `npx playwright install --with-deps`.
-- `.github/workflows/ci.yml` builds and tests every PR; `deploy.yml` runs it on
+- `npm run lint` checks TypeScript and JavaScript (Oxlint, also for a missing `await`), CSS (Stylelint) and the format (Prettier),
+  `npm run format` formats all files. An exception to a lint rule stands next to the code and says why.
+  `.vscode/` and `.zed/` turn the same checks on in the editor; keep them in line.
+- `.github/workflows/ci.yml` lints, builds and tests every PR; `deploy.yml` runs it on
   push to `master` and then deploys `dist/`. `review.yml` has a fresh agent review every PR.
 
 ## Naming
@@ -53,7 +58,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   classes (`.button.small`).
 - Exceptions only where the platform or a tool requires them: custom element tags
   (`pixel-` prefix), `data-*`/`aria-*`, `<meta name>` values, file extensions,
-  `astro.config.ts`, `playwright.config.ts`, `package-lock.json`, `apple-touch-icon.png`.
+  `astro.config.ts`, `playwright.config.ts`, `prettier.config.js`, `stylelint.config.js`,
+  `package-lock.json`, `apple-touch-icon.png`.
 
 ## Rules for the code
 
@@ -69,6 +75,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
     (`ProjectCard`, `Sky`, `About`).
   - Components are adjusted only by props, never by CSS from outside. If an option is missing, add a prop.
     `Sprite` is the exception: like a plain `<img>`, it takes `class` and `style` from the component that places it.
+- **Spaces:** Astro drops a line break between text and an element. Where a space belongs there, write `{' '}`.
 - **Images** from `src/images/` go through `<Sprite name="fish" … />`.
 - **Lists** (`ul`, `ol`) are for real lists, such as the navigation, the career or the
   tools. Components side by side, such as cards or buttons, are not a list.
@@ -115,9 +122,11 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
      workflows, settings and rules (`AGENTS.md`, `decisions.md`), large tasks, and
      whenever you are unsure. Say in the description what the site owner
      should look at.
+
    The review job fails if an `automerge` pull request touches `.github/`, `.claude/`,
    `docs/context/`, `AGENTS.md`, `CLAUDE.md`, `package.json` or `package-lock.json`.
    To switch labels, remove the old one before you add the new one.
+
 3. **Review:** fix what the reviewer finds, or reply to the comment why not and rerun the
    review. Resolve a comment once it is settled. After three rounds with blocking
    findings, stop, switch the label to `needs review` and ask the site owner.
@@ -156,7 +165,7 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 ## Done means
 
 - The change does what was asked, and new behavior has a test.
-- `npm test` passes. If only Markdown files change, leave it to CI.
+- `npm run lint` and `npm test` pass. If only Markdown files change, leave `npm test` to CI.
 - Visible changes were checked in the browser, by day and night, on mobile and desktop.
 - Generated sprites are committed, and `components.astro` shows any changed component.
 - This file and `docs/context/decisions.md` are updated if the change affects a rule or decision.

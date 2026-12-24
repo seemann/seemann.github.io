@@ -9,6 +9,8 @@ Deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
 npm install
 npm run dev      # local dev server
 npm run build    # type check and build into dist/
+npm run lint     # Oxlint, Stylelint and Prettier
+npm run format   # format all files
 npm test         # Playwright: axe accessibility checks and key interactions
                  # (once before: npx playwright install)
 ```

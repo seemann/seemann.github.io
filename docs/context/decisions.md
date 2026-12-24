@@ -17,7 +17,8 @@ and Mops need script, so they stay native web components, and no UI framework is
 This replaced plain HTML files built with Vite (#3).
 **Trade-off:** About four times as many packages to install. `astro check` does not support
 TypeScript 7 yet, so `tsc` checks `.astro` files with Astro's content mapper, which is
-still experimental and needs `--runExternalCode`.
+still experimental and needs `--runExternalCode`. It is set up in `tsconfig.build.json` and not in
+`tsconfig.json`, because Oxlint reads that one and cannot run it.
 
 ## Building blocks and parts of the site are separate components
 
@@ -179,3 +180,15 @@ with the site owner, and a script keeps `automerge` off workflows, rules and dep
 tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
 Layout shift is measured in Chromium only, as the other two do not report it.
 **Trade-off:** `npm test` takes about three times as long.
+
+## Oxlint, Stylelint and Prettier check the code
+
+**Why:** `tsc` finds wrong types, but nothing noticed a mistyped CSS property, an unknown token
+or a CSS feature that is not yet Widely available. Prettier settles the format, so no review has to.
+Oxlint instead of ESLint, because typescript-eslint does not support TypeScript 7 yet. It also finds
+a missing `await`, which can let a test pass that checks nothing.
+Astro's `compressHTML` stays at its default, which Prettier's plugin expects too: line breaks do not
+count as spaces, so tags can be put on their own lines. This replaced `compressHTML: false`.
+**Trade-off:** Nine more dev dependencies. The content of `src/sprites/data.ts` is not formatted,
+as it is drawn by hand. Stylelint gives up on checking the value of the longest background and prints
+`[csstree-match] BREAK`; that is not an error.

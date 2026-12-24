@@ -22,7 +22,9 @@ const { title, description, indexed = false, fill } = Astro.props;
     <meta charset="utf-8" />
     {/* Cascade order: later layers win, regardless of selector specificity.
         First in <head>, because Astro may put the CSS of a component before main.css. */}
-    <style is:inline>@layer tokens, theme, base, components, utilities;</style>
+    <style is:inline>
+      @layer tokens, theme, base, components, utilities;
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="darkreader-lock" />
     <title>{title}</title>

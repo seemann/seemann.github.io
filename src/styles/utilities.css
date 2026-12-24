@@ -31,7 +31,20 @@
   height: 20px;
   margin-block-start: -10px;
   background: var(--focus);
-  clip-path: polygon(0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 8px 12px, 8px 16px, 4px 16px, 4px 20px, 0 20px);
+  clip-path: polygon(
+    0 0,
+    4px 0,
+    4px 4px,
+    8px 4px,
+    8px 8px,
+    12px 8px,
+    12px 12px,
+    8px 12px,
+    8px 16px,
+    4px 16px,
+    4px 20px,
+    0 20px
+  );
 }
 
 /* Forced colors drop the cursor's background, so fall back to an outline. */

@@ -8,7 +8,6 @@ const browsers = getCompatibleVersions()
 
 export default defineConfig({
   build: { format: 'file' }, // imprint.astro becomes /imprint.html
-  compressHTML: false, // keeps the spaces between inline elements
   devToolbar: { enabled: false },
   vite: { build: { target: browsers, cssTarget: browsers } },
 });

@@ -17,7 +17,12 @@ export const summer: Scene = { catX: 13, backdrop: spritePaths(sunflower, 1, 6) 
 // In winter the crate moves right to leave a gap next to the snowman.
 export const winter: Scene = {
   catX: 18,
-  backdrop: spritePaths(snowman, 0, 9) + spritePaths(crate, 19, 23) + spritePaths(snowCap, 19, 21) + spritePaths(blanket, 22, 23),
+  backdrop:
+    spritePaths(snowman, 0, 9) +
+    spritePaths(crate, 19, 23) +
+    spritePaths(snowCap, 19, 21) +
+    spritePaths(blanket, 22, 23),
 };
 
-export const placeCat = (frame: MopsFrame, catX: number) => spritePaths(mops[frame], catX, 24 - mops[frame].rows.length);
+export const placeCat = (frame: MopsFrame, catX: number) =>
+  spritePaths(mops[frame], catX, 24 - mops[frame].rows.length);

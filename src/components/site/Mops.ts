@@ -11,22 +11,50 @@ const mirror = (f: MopsFrame) =>
 type Frame = MopsFrame | 'walk1Back' | 'walk2Back';
 // Spelled out so the compiler checks that every frame is there.
 const frames: Record<Frame, string> = {
-  sit: place('sit'), blink: place('blink'), loaf: place('loaf'), drowsy: place('drowsy'),
-  sleep: place('sleep'), stretch: place('stretch'), walk1: place('walk1'), walk2: place('walk2'),
-  walk1Back: mirror('walk1'), walk2Back: mirror('walk2'),
+  sit: place('sit'),
+  blink: place('blink'),
+  loaf: place('loaf'),
+  drowsy: place('drowsy'),
+  sleep: place('sleep'),
+  stretch: place('stretch'),
+  walk1: place('walk1'),
+  walk2: place('walk2'),
+  walk1Back: mirror('walk1'),
+  walk2Back: mirror('walk2'),
 };
 const lying: Frame[] = ['loaf', 'drowsy', 'sleep'];
 
 /** Frames with how long to hold each one, in ms. */
 type Steps = [Frame, number][];
-const dozeOff: Steps = [['loaf', 1000], ['drowsy', 700], ['loaf', 250], ['drowsy', 900], ['sleep', 0]];
+const dozeOff: Steps = [
+  ['loaf', 1000],
+  ['drowsy', 700],
+  ['loaf', 250],
+  ['drowsy', 900],
+  ['sleep', 0],
+];
 const fallAsleep: Steps = [['sit', 1400], ['blink', 150], ['sit', 1100], ['blink', 150], ['sit', 600], ...dozeOff];
 // Like cats do before sleeping: get up, turn around once, lie down.
 const lieDown: Steps = [
-  ['walk1', 260], ['walk2', 260], ['walk1Back', 260], ['walk2Back', 260], ['walk1Back', 260], ['walk2Back', 260],
-  ['walk1', 260], ['walk2', 260], ...dozeOff,
+  ['walk1', 260],
+  ['walk2', 260],
+  ['walk1Back', 260],
+  ['walk2Back', 260],
+  ['walk1Back', 260],
+  ['walk2Back', 260],
+  ['walk1', 260],
+  ['walk2', 260],
+  ...dozeOff,
 ];
-const wakeUp: Steps = [['drowsy', 400], ['loaf', 500], ['stretch', 1300], ['sit', 700], ['blink', 150], ['sit', 4000], ...lieDown];
+const wakeUp: Steps = [
+  ['drowsy', 400],
+  ['loaf', 500],
+  ['stretch', 1300],
+  ['sit', 700],
+  ['blink', 150],
+  ['sit', 4000],
+  ...lieDown,
+];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 /** No animation: by system setting or by the pause button (Motion.ts). */
