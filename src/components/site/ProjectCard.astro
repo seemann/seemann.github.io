@@ -24,14 +24,14 @@ const { industry, title, text, tech, href, level = 3 } = Astro.props;
     <Heading level={level}>{title}</Heading>
     <Text size="small" tone="muted">{text}</Text>
     {href && <Text size="small" tone="accent"><a href={href}>{new URL(href).host}</a></Text>}
-    <div class="tech"><Text size="tiny" tone="accent">{tech}</Text></div>
+    <div class="bottom"><Text size="tiny" tone="accent">{tech}</Text></div>
   </Stack>
 </Card>
 
 <style>
   @layer components {
     /* The tech line sits at the bottom, so cards in a row line up. */
-    .tech {
+    .bottom {
       margin-block-start: auto;
     }
   }

@@ -1,9 +1,16 @@
 ---
 import Container from '../ui/Container.astro';
 import Grass from './Grass.astro';
+
+interface Props {
+  /** Directly below a sky, which brings its own grass: without the gap and the grass on top. */
+  flush?: boolean;
+}
+
+const { flush } = Astro.props;
 ---
 
-<Grass />
+{!flush && <div class="gap"><Grass /></div>}
 <footer class="footer">
   <Container>
     <div class="row">
@@ -15,6 +22,10 @@ import Grass from './Grass.astro';
 
 <style>
   @layer components {
+    .gap {
+      padding-block-start: var(--space16);
+    }
+
     .footer {
       --focus: var(--onWood);
       background: var(--wood);

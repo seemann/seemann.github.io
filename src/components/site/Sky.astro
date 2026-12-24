@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { scene } = Astro.props;
-// The page that was not found has no other content: its sky is <main>, fills the window and stands on the grass of the footer.
+// The page that was not found has no other content: its sky is <main> and fills the window.
 const notFound = scene === 'notFound';
 const Element = notFound ? 'main' : 'header';
 ---
@@ -56,11 +56,11 @@ const Element = notFound ? 'main' : 'header';
   )}
   {notFound && (
     <Fragment>
-      <Sprite name="flowerYellow" class="flower" width={20} height={28} style="bottom: 0; left: 6%" />
-      <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 0; right: 4%" />
+      <Sprite name="flowerYellow" class="flower" width={20} height={28} style="bottom: 10px; left: 6%" />
+      <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 10px; right: 4%" />
     </Fragment>
   )}
-  {!notFound && <Grass />}
+  <Grass />
 </Element>
 
 <style>
@@ -75,7 +75,8 @@ const Element = notFound ? 'main' : 'header';
     }
 
     .fill {
-      display: grid; /* stretches the content to the height of the sky */
+      display: grid; /* stretches the content down to the grass */
+      grid-template-rows: 1fr auto;
       flex: 1;
     }
 

@@ -404,6 +404,21 @@ test('every page links the favicons, and they load', async ({ page }) => {
   }
 });
 
+// The tufts, in winter the drifts, reach up into the element above, which must not cover them. Checked at the edge of the page, beside the text.
+test('nothing covers the grass', async ({ page }) => {
+  for (const path of ['/', ...subpages]) {
+    await page.goto(`${path}?season=winter`);
+    const onTop = await page.locator('.grass').evaluateAll((strips) =>
+      strips.map((strip) => {
+        strip.scrollIntoView({ block: 'center', behavior: 'instant' });
+        return document.elementFromPoint(2, strip.getBoundingClientRect().top + 2) === strip;
+      }),
+    );
+    expect(onTop, path).toEqual(onTop.map(() => true));
+    expect(onTop.length, path).toBeGreaterThan(0);
+  }
+});
+
 // The artwork spans these pixels of the scene's 50: sunflower to crate, snowman to crate.
 for (const [season, left, right] of [['summer', 1, 44], ['winter', 0, 49]] as const) {
   test(`Mops is centered on narrow screens (${season})`, async ({ page }) => {
