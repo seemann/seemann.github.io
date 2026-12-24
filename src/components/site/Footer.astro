@@ -10,7 +10,7 @@ interface Props {
 const { gap = true } = Astro.props;
 ---
 
-<div class={gap ? 'gap' : 'tight'}><Grass /></div>
+<div class:list={{ gap }}><Grass /></div>
 <footer class="footer">
   <Container>
     <div class="row">
@@ -24,11 +24,6 @@ const { gap = true } = Astro.props;
   @layer components {
     .gap {
       padding-block-start: var(--space16);
-    }
-
-    /* The tufts reach up into the content, which may have a background of its own. */
-    .tight {
-      position: relative;
     }
 
     .footer {
