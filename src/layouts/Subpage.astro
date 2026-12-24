@@ -1,7 +1,12 @@
 ---
-// A text page: a short sky with the title, one panel with the content, the footer.
-import Footer from '../components/Footer.astro';
-import Motion from '../components/Motion.astro';
+// A text page: a short sky with the title, one card with the sections of the text, the footer.
+import Footer from '../components/site/Footer.astro';
+import Hero from '../components/site/Hero.astro';
+import Sky from '../components/site/Sky.astro';
+import Card from '../components/ui/Card.astro';
+import Container from '../components/ui/Container.astro';
+import Stack from '../components/ui/Stack.astro';
+import Text from '../components/ui/Text.astro';
 import Page from './Page.astro';
 
 interface Props {
@@ -12,24 +17,33 @@ interface Props {
 const { heading, description } = Astro.props;
 ---
 
-<Page title={`${heading} · Manuel Seemann`} description={description} bodyClass="subpage">
-  <header class="sky">
-    <div class="container hero compact">
-      <Motion />
-      <div class="intro">
-        <p class="greeting">manuelseemann.de</p>
-        <h1>{heading}</h1>
+<Page title={`${heading} · Manuel Seemann`} description={description} fill>
+  <Sky>
+    <Container>
+      <Hero greeting="manuelseemann.de" title={heading} compact pause>
         <p><a href="/">Back to the start page</a></p>
-      </div>
-    </div>
-    <div class="grass"></div>
-  </header>
+      </Hero>
+    </Container>
+  </Sky>
 
-  <main class="container content">
-    <div class="panel prose">
-      <slot />
-    </div>
+  <main>
+    <Container>
+      <Card padding="large">
+        <Text as="div" size="medium">
+          <Stack gap="large"><slot /></Stack>
+        </Text>
+      </Card>
+    </Container>
   </main>
 
   <Footer />
 </Page>
+
+<style>
+  @layer components {
+    main {
+      flex: 1; /* pushes the footer to the bottom of the window */
+      padding-block-start: 2.75rem;
+    }
+  }
+</style>

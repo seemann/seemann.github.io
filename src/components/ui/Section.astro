@@ -1,0 +1,26 @@
+---
+// A section with a title. With an id it is a landmark that links can lead to.
+import Heading from './Heading.astro';
+
+interface Props {
+  title: string;
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+const titleId = id && `${id}Title`;
+---
+
+<section id={id} aria-labelledby={titleId}>
+  <div class="head"><Heading level={2} id={titleId}>{title}</Heading></div>
+  <slot />
+</section>
+
+<style>
+  @layer components {
+    /* The 4px margin of a Card right below collapses into this one. */
+    .head {
+      margin-block-end: var(--space5);
+    }
+  }
+</style>

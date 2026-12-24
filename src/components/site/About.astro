@@ -1,0 +1,212 @@
+---
+// About as a sea across the full page width. A bank of earth joins it to the grass above, then the
+// water gets deeper, down to a seabed in the page color, so the next section continues on the sand.
+import Chips from '../ui/Chips.astro';
+import Container from '../ui/Container.astro';
+import Grid from '../ui/Grid.astro';
+import Heading from '../ui/Heading.astro';
+import Sprite from '../ui/Sprite.astro';
+import Stack from '../ui/Stack.astro';
+
+const tools = ['React', 'Angular', 'TypeScript', 'Next.js', 'Astro', 'Storybook', 'Figma', 'Contentful', 'Playwright', 'Vitest'];
+---
+
+<section id="about" class="sea" aria-labelledby="aboutTitle">
+  <!-- Sea life: decoration on the seabed, below and beside the text. Fish and bubbles move. -->
+  <Sprite name="bubbleSmall" class="wide bubble" width={12} height={12} style="top: 46%; left: 2.25%; animation-delay: -1s" />
+  <Sprite name="bubble" class="wide bubble" width={20} height={20} style="top: 56%; left: 1.25%; animation-delay: -6s" />
+  <Sprite name="bubbleSmall" class="wide bubble" width={12} height={12} style="top: 33%; right: 2.25%; animation-delay: -3s" />
+  <Sprite name="bubble" class="wide bubble" width={20} height={20} style="top: 42%; right: 1.25%; animation-delay: -8s" />
+  <Sprite name="bubbleSmall" class="bubble" width={12} height={12} style="bottom: 128px; right: 28%; animation-delay: -2s; --rise: 26px; animation-duration: 5s; animation-timing-function: steps(13)" />
+  <Sprite name="fishSmall" class="wide fish small" width={32} height={20} style="bottom: 112px; left: 21%; animation-delay: -21.1s, -0.4s" />
+  <Sprite name="fishSmall" class="wide fish small" width={32} height={20} style="bottom: 84px; left: 17%; animation-delay: -18.4s, -1s" />
+  <Sprite name="fish" class="fish" width={56} height={36} style="bottom: 78px; right: 32%; animation-delay: -36s, 0s" />
+  <Sprite name="weed" width={32} height={60} style="bottom: 30px; left: 4%" />
+  <Sprite name="weedSmall" class="wide" width={24} height={32} style="bottom: 26px; left: 9%" />
+  <Sprite name="starfish" class="wide" width={36} height={36} style="bottom: 14px; left: 26%" />
+  <Sprite name="anchor" width={52} height={56} style="bottom: 16px; left: 36%" />
+  <Sprite name="weedSmall" class="wide" width={24} height={32} style="bottom: 26px; left: 58%" />
+  <Sprite name="shell" width={32} height={24} style="bottom: 12px; right: 23%" />
+  <Sprite name="weedSmall" class="wide" width={24} height={32} style="bottom: 24px; right: 10.5%" />
+  <Sprite name="weed" width={32} height={60} style="bottom: 28px; right: 5%" />
+  <Container>
+    <div class="text">
+      <Stack gap="large">
+        <Stack gap="medium">
+          <Heading level={2} id="aboutTitle">About</Heading>
+          <Grid min="16.25rem" gap="large">
+            <Stack gap="tiny">
+              <Heading level={3} size="large">design ⇄ code</Heading>
+              <p>I speak both languages. From Figma tokens to Storybook, I turn designs into component libraries that teams enjoy using.</p>
+            </Stack>
+            <Stack gap="tiny">
+              <Heading level={3} size="large">accessibility</Heading>
+              <p>Everyone should be able to use the web. I build components that work with keyboard and screen reader and meet accessibility standards.</p>
+            </Stack>
+          </Grid>
+        </Stack>
+        <div>
+          <h3 class="visuallyHidden">Tools I work with</h3>
+          <Chips items={tools} />
+        </div>
+      </Stack>
+    </div>
+  </Container>
+</section>
+
+<style>
+  @layer components {
+    .sea {
+      --title: var(--seaTitle);
+      --chip: var(--seaChip);
+      --onChip: var(--onSea);
+      --chipFrame: var(--seaChipFrame);
+      position: relative;
+      container-type: inline-size; /* fish swim in cqw, the sea's width */
+      isolation: isolate; /* keeps the dunes behind the sprites, but above the water */
+      overflow: clip;
+      padding-block: 5.75rem 10.5rem;
+      color: var(--onSea);
+
+      /* From top to bottom: earth with crumbs, foam between its teeth, shallow, deep and middle water. */
+      background:
+        linear-gradient(var(--soilShadow) 0 0) 0 0 / 100% 8px no-repeat,
+        repeating-linear-gradient(90deg, var(--soilShadow) 0 28px, transparent 28px 44px, var(--soilShadow) 44px 52px, transparent 52px 96px) 0 8px / 100% 8px no-repeat,
+        linear-gradient(var(--soil) 0 0) 0 0 / 100% 24px no-repeat,
+        repeating-linear-gradient(90deg, var(--soil) 0 40px, transparent 40px 72px, var(--soil) 72px 120px, transparent 120px 144px) 0 24px / 100% 8px no-repeat,
+        repeating-linear-gradient(90deg, var(--soil) 0 24px, transparent 24px 84px, var(--soil) 84px 108px, transparent 108px 144px) 0 32px / 100% 8px no-repeat,
+        linear-gradient(var(--foam) 0 0) 0 24px / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg, var(--sea) 0 32px, transparent 32px 72px, var(--sea) 72px 112px, transparent 112px 160px) 0 68px / 100% 8px no-repeat,
+        linear-gradient(var(--seaTop) 0 0) 0 0 / 100% 76px no-repeat,
+        repeating-linear-gradient(90deg, var(--seaDeep) 0 48px, transparent 48px 88px, var(--seaDeep) 88px 112px, transparent 112px 176px) 0 calc(100% - 136px) / 100% 8px no-repeat,
+        linear-gradient(transparent calc(100% - 136px), var(--seaDeep) calc(100% - 136px) calc(100% - 8px), transparent calc(100% - 8px)),
+        linear-gradient(var(--sea) calc(100% - 8px), var(--bg) calc(100% - 8px));
+    }
+
+    /*
+     * Two rows of dunes from the same tile. They cover the lower edge of the water.
+     * The solid part of the mask and the clipped top hide faint lines that scaled
+     * tiles bleed at their edges.
+     */
+    .sea::before,
+    .sea::after {
+      --solid: 8px;
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      height: 40px;
+      background: var(--bg);
+      mask:
+        url('../../images/dune.svg') var(--shift, 0) 0 / 480px 40px repeat-x,
+        linear-gradient(#000 0 0) 0 100% / 100% var(--solid) no-repeat;
+      clip-path: inset(2px 0 0);
+    }
+
+    .sea::before {
+      --shift: 200px;
+      --solid: 12px;
+      bottom: 4px;
+      height: 48px;
+      background: var(--duneBack);
+    }
+
+    /*
+     * The same water as around it, but as a solid color, so axe can check the
+     * contrast of the text. As wide as the Container with its gutter.
+     */
+    .text {
+      margin-inline: calc(var(--pageGutter) * -1);
+      padding-inline: var(--pageGutter);
+      background: var(--sea);
+    }
+
+    /* The sea covers the outline of <main>, so after the skip link the text shows it instead. */
+    :global(main:focus-visible) .text {
+      outline: 3px solid var(--onSea);
+      outline-offset: 3px;
+    }
+
+    .sea > img {
+      position: absolute;
+    }
+
+    /*
+     * Fish cross the sea like the clouds cross the sky (Sky.astro) and bob on
+     * the way; the keyframes pin left to 0. The way is a multiple of the 330 steps,
+     * so each step is whole pixels and the fish stay crisp. Bubbles rise from --rise below their
+     * inline spot to --rise above it and pop just before. Without motion, everything
+     * stays at its inline spot.
+     */
+    .fish {
+      animation:
+        swim 55s steps(330) infinite,
+        bob 1.8s steps(2, jump-none) infinite alternate;
+    }
+
+    .fish.small {
+      animation-duration: 75s, 1.6s;
+    }
+
+    .bubble {
+      --rise: 110px;
+      animation: rise 10s steps(55) infinite;
+    }
+
+    @keyframes swim {
+      from {
+        left: 0;
+        translate: -100%;
+      }
+
+      to {
+        left: 0;
+        translate: calc(round(up, 100cqw + 56px, 330px) - 100%); /* 56px: the widest fish */
+      }
+    }
+
+    @keyframes bob {
+      to {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(var(--rise));
+      }
+
+      92% {
+        opacity: 1;
+      }
+
+      92.1%,
+      to {
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(calc(var(--rise) * -1));
+      }
+    }
+
+    /* As in the sky: without JavaScript the pause button cannot work. */
+    @media (prefers-reduced-motion: reduce), (scripting: none) {
+      .fish,
+      .bubble {
+        animation: none;
+      }
+    }
+
+    :global([data-motion='paused']) .fish,
+    :global([data-motion='paused']) .bubble {
+      animation-play-state: paused;
+    }
+
+    @media (max-width: 40rem) {
+      .wide {
+        display: none;
+      }
+    }
+  }
+</style>

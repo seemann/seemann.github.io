@@ -1,0 +1,16 @@
+---
+// Keeps its content at the width of the page, centered, with a gutter on both sides.
+---
+
+<div class="container"><slot /></div>
+
+<style>
+  @layer components {
+    .container {
+      width: 100%;
+      max-width: var(--pageWidth);
+      margin-inline: auto;
+      padding-inline: var(--pageGutter);
+    }
+  }
+</style>

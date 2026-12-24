@@ -1,0 +1,41 @@
+---
+// The frame only: parchment in a wooden frame with a light inner trim. The content is up to whoever uses it.
+interface Props {
+  padding?: 'small' | 'medium' | 'large';
+}
+
+const { padding = 'medium' } = Astro.props;
+---
+
+<div class:list={['card', padding]}><slot /></div>
+
+<style>
+  @layer components {
+    /* The frame is four shadows, so the corners stay free like pixel steps. */
+    .card {
+      display: grid; /* stretches the content to the height of the card */
+      grid-template-columns: minmax(0, 1fr);
+      margin: 4px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow:
+        0 -4px 0 var(--frame),
+        0 4px 0 var(--frame),
+        -4px 0 0 var(--frame),
+        4px 0 0 var(--frame),
+        inset 0 0 0 4px var(--trim);
+    }
+
+    .small {
+      padding: 1.375rem var(--space6);
+    }
+
+    .medium {
+      padding: var(--space5) 1.75rem;
+    }
+
+    .large {
+      padding: var(--space6) 1.625rem;
+    }
+  }
+</style>

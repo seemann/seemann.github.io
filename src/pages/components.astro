@@ -1,31 +1,39 @@
 ---
-import Motion from '../components/Motion.astro';
-import Sprite from '../components/Sprite.astro';
+import Hero from '../components/site/Hero.astro';
+import ProjectCard from '../components/site/ProjectCard.astro';
+import Sky from '../components/site/Sky.astro';
+import Timeline from '../components/site/Timeline.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Chips from '../components/ui/Chips.astro';
+import Container from '../components/ui/Container.astro';
+import Heading from '../components/ui/Heading.astro';
+import IconButton from '../components/ui/IconButton.astro';
+import Sprite from '../components/ui/Sprite.astro';
+import Stack from '../components/ui/Stack.astro';
+import Switch from '../components/ui/Switch.astro';
+import Tag from '../components/ui/Tag.astro';
+import Text from '../components/ui/Text.astro';
 import Page from '../layouts/Page.astro';
 ---
 
 <Page title="Components · Manuel Seemann" description="The components of manuelseemann.de, by day and by night.">
-  <header class="sky">
-    <div class="container hero compact">
-      <Motion />
-      <div class="intro">
-        <p class="greeting">manuelseemann.de</p>
-        <h1>Components</h1>
-        <p class="lead">The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move.</p>
+  <Sky>
+    <Container>
+      <Hero greeting="manuelseemann.de" title="Components" lead="The building blocks of this site, by day and by night. Plain HTML and CSS, three small web components for the parts that move." compact pause>
         <p><a href="/">Back to the site</a></p>
-      </div>
-    </div>
-    <div class="grass"></div>
-  </header>
+      </Hero>
+    </Container>
+  </Sky>
 
   <main class="guide">
     <!-- The same block twice: data-theme switches every semantic token below it. -->
     {[['day', 'Day'], ['night', 'Night']].map(([theme, name]) => (
       <div class="mode" data-theme={theme} role="region" aria-labelledby={`${theme}Title`}>
-        <h2 id={`${theme}Title`}>{name}</h2>
-        <section>
-          <h3 class="small muted">Semantic colors</h3>
-          <ul class="swatches tiny">
+        <Heading level={2} id={`${theme}Title`}>{name}</Heading>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Semantic colors</Heading>
+          <ul class="swatches">
             <li style="--swatch: var(--bg)">--bg</li>
             <li style="--swatch: var(--surface)">--surface</li>
             <li style="--swatch: var(--text)">--text</li>
@@ -35,77 +43,84 @@ import Page from '../layouts/Page.astro';
             <li style="--swatch: var(--trim)">--trim</li>
             <li style="--swatch: var(--wood)">--wood</li>
           </ul>
-        </section>
-        <section>
-          <h3 class="small muted">Button · .button</h3>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Button</Heading>
           <div class="row">
-            <button type="button" class="button"><span class="key">Button</span></button>
-            <a class="button strong" href={`#${theme}Title`}><span class="key">Strong link</span></a>
-            <button type="button" class="button small"><span class="key">Small</span></button>
+            <Button>Button</Button>
+            <Button href={`#${theme}Title`} strong>Strong link</Button>
+            <Button small>Small</Button>
           </div>
-        </section>
-        <section>
-          <h3 class="small muted">Switch · .switch</h3>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Switch</Heading>
           <div class="row">
-            <button type="button" class="switch" aria-label="Switch, off" aria-pressed="false"><span class="knob"></span></button>
-            <button type="button" class="switch" aria-label="Switch, on" aria-pressed="true"><span class="knob"></span></button>
+            <Switch label="Switch, off" />
+            <Switch label="Switch, on" pressed />
           </div>
-        </section>
-        <section>
-          <h3 class="small muted">Icon button · .iconButton</h3>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">IconButton</Heading>
           <div class="row">
-            <button type="button" class="iconButton" aria-label="Icon button, off" aria-pressed="false"><span class="icon"></span></button>
-            <button type="button" class="iconButton" aria-label="Icon button, on" aria-pressed="true"><span class="icon"></span></button>
+            <IconButton label="Icon button, off" />
+            <IconButton label="Icon button, on" pressed />
           </div>
-        </section>
-        <section>
-          <h3 class="small muted">Tag · .tag</h3>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Tag</Heading>
           <div class="row">
-            <span class="tag sideProject"><Sprite name="sprout" width={18} height={14} />side project</span>
-            <span class="tag finance"><Sprite name="coin" width={16} height={16} />finance</span>
-            <span class="tag automotive"><Sprite name="car" width={20} height={14} />automotive</span>
+            <Tag industry="sideProject" />
+            <Tag industry="finance" />
+            <Tag industry="automotive" />
           </div>
-        </section>
-        <section>
-          <h3 class="small muted">Panel · .panel</h3>
-          <div class="panel">
-            <h4 class="accent">panel title</h4>
-            <p class="muted">Parchment in a wooden frame, with a light inner trim.</p>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Heading</Heading>
+          <div class="row">
+            <Heading level={4} size="title">title</Heading>
+            <Heading level={4} size="large">large</Heading>
+            <Heading level={4}>medium</Heading>
+            <Heading level={4} size="small">small</Heading>
           </div>
-        </section>
-        <section>
-          <h3 class="small muted">Card · .panel.card</h3>
-          <div class="grid">
-            <div class="panel card">
-              <span class="tag finance"><Sprite name="coin" width={16} height={16} />finance</span>
-              <h4>Project title</h4>
-              <p class="muted">One or two sentences about the project.</p>
-              <p class="tech tiny accent">react · ts</p>
-              <a class="accent" href={`#${theme}Title`}>optional link</a>
-            </div>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Text</Heading>
+          <div class="row">
+            <Text size="medium">medium</Text>
+            <Text size="small">small</Text>
+            <Text size="tiny">tiny</Text>
+            <Text tone="muted">muted</Text>
+            <Text tone="accent">accent</Text>
           </div>
-        </section>
-        <section>
-          <h3 class="small muted">Timeline · .panel.timeline</h3>
-          <ol class="panel timeline">
-            <li><span class="when">2022–now</span><span class="what">Role <span class="muted">@ Company</span></span></li>
-            <li><span class="when">2016–2022</span><span class="what">Role <span class="muted">@ Company</span></span></li>
-          </ol>
-        </section>
-        <section>
-          <h3 class="small muted">Chips · .chips</h3>
-          <ul class="chips">
-            <li>chip</li>
-            <li>another chip</li>
-          </ul>
-        </section>
-        <section>
-          <h3 class="small muted">Sprites · src/images</h3>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Card</Heading>
+          <Card padding="large">
+            <Stack gap="tiny">
+              <Heading level={4} tone="accent">card title</Heading>
+              <Text tone="muted">Parchment in a wooden frame, with a light inner trim. The content is up to you.</Text>
+            </Stack>
+          </Card>
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">ProjectCard</Heading>
+          <ProjectCard industry="finance" title="Project title" text="One or two sentences about the project." tech="react · ts" href="https://www.manuelseemann.de/" level={4} />
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Timeline</Heading>
+          <Timeline entries={[{ period: '2022–now', role: 'Role', place: 'Company' }, { period: '2016–2022', role: 'Role', place: 'Company' }]} />
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Chips</Heading>
+          <Chips items={['chip', 'another chip']} />
+        </Stack>
+        <Stack gap="small">
+          <Heading level={3} size="small" tone="muted">Sprite</Heading>
           <div class="row">
             <Sprite name="mopsHead" width={51} height={39} />
             <Sprite name="flowerYellow" width={20} height={28} />
             <Sprite name="flowerPink" width={20} height={28} />
-            <span class="star" style="position: static; --scale: 4"></span>
+            <span class="star"></span>
             <Sprite name="fish" width={56} height={36} />
             <Sprite name="weed" width={32} height={60} />
             <Sprite name="anchor" width={52} height={56} />
@@ -116,7 +131,7 @@ import Page from '../layouts/Page.astro';
             <Sprite name="bubble" width={20} height={20} />
             <Sprite name="bubbleSmall" width={12} height={12} />
           </div>
-        </section>
+        </Stack>
       </div>
     ))}
   </main>
@@ -137,10 +152,6 @@ import Page from '../layouts/Page.astro';
     color: var(--text);
   }
 
-  .mode h3 {
-    margin-block-end: var(--space3);
-  }
-
   .row {
     display: flex;
     flex-wrap: wrap;
@@ -154,6 +165,7 @@ import Page from '../layouts/Page.astro';
     gap: var(--space2);
     padding: 0;
     list-style: none;
+    font-size: var(--textXs);
   }
 
   .swatches li::before {
@@ -162,5 +174,13 @@ import Page from '../layouts/Page.astro';
     height: 2.5rem;
     border: 2px solid var(--frame);
     background: var(--swatch);
+  }
+
+  .star {
+    display: var(--atNight);
+    width: 12px;
+    height: 12px;
+    background: var(--star);
+    mask: url('../images/star.svg') 0 0 / 100% 100%;
   }
 </style>

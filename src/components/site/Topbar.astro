@@ -1,0 +1,94 @@
+---
+// Logo, navigation, pause button and night mode switch of the home page.
+import Sprite from '../ui/Sprite.astro';
+import Motion from './Motion.astro';
+import Theme from './Theme.astro';
+---
+
+<div class="topbar">
+  <a class="logo" href="/">
+    <Sprite name="mopsHead" alt="Manuel Seemann, home" width={51} height={39} />
+  </a>
+  <div class="tools">
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#work">work</a></li>
+        <li><a href="#career">career</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+    <div class="settings">
+      <Motion />
+      <Theme />
+    </div>
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space3) var(--space6);
+    }
+
+    .logo {
+      display: block;
+      line-height: 0;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem; /* room for the focus cursor, as below */
+    }
+
+    /* Pause button and night mode switch. */
+    .settings {
+      display: flex;
+      gap: 1.75rem; /* room for the focus cursor */
+    }
+
+    .nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space6);
+      padding: 0;
+      list-style: none;
+      font-size: var(--textMd);
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--targetSize);
+      padding: 0 0.625rem;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Mobile: logo and night mode share a row, navigation goes full width below. */
+    @media (max-width: 40rem) {
+      .tools {
+        display: contents;
+      }
+
+      .nav {
+        order: 3;
+        flex: 1 1 100%;
+      }
+
+      .nav ul {
+        justify-content: space-between;
+        gap: 0;
+      }
+    }
+  }
+</style>

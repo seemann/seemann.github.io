@@ -1,0 +1,245 @@
+---
+// The sky with its content in front: clouds by day, stars by night, snow in winter, grass at the bottom.
+import Sprite from '../ui/Sprite.astro';
+import Grass from './Grass.astro';
+
+interface Props {
+  /** Which clouds, stars and flowers to show. Without a scene the sky stays plain. */
+  scene?: 'home' | 'notFound';
+}
+
+const { scene } = Astro.props;
+// The page that was not found has no other content: its sky is <main>, fills the window and stands on the grass of the footer.
+const notFound = scene === 'notFound';
+const Element = notFound ? 'main' : 'header';
+---
+
+<Element class:list={['sky', { fill: notFound }]}>
+  {/* Empty spans, drawn by the CSS below. */}
+  {scene === 'home' && (
+    <Fragment>
+      <span class="cloud" style="top: 150px; left: 84%; --scale: 8; animation-duration: 140s; animation-delay: -110s"></span>
+      <span class="cloud wide" style="top: 270px; left: 64%; --scale: 5; animation-duration: 200s; animation-delay: -150s"></span>
+      <span class="cloud wide" style="top: 110px; left: 3%; --scale: 5; animation-duration: 170s; animation-delay: -22s"></span>
+      <span class="star wide" style="top: 96px; left: 6%; --scale: 4; animation-delay: -0.4s"></span>
+      <span class="star wide" style="top: 180px; left: 38%; --scale: 3; animation-delay: -2.1s"></span>
+      <span class="star wide" style="top: 120px; left: 44%; --scale: 4; animation-delay: -3.3s"></span>
+      <span class="star" style="top: 140px; right: 6%; --scale: 3; animation-delay: -1.2s"></span>
+      <span class="star wide" style="top: 230px; right: 24%; --scale: 4; animation-delay: -4.6s"></span>
+      <span class="star wide" style="top: 300px; left: 20%; --scale: 3; animation-delay: -2.8s"></span>
+      <span class="spark wide" style="top: 130px; left: 22%; animation-delay: -1.7s"></span>
+      <span class="spark wide" style="top: 118px; right: 34%; animation-delay: -3.9s"></span>
+      <span class="spark wide" style="top: 210px; left: 47%; animation-delay: -0.9s"></span>
+      <span class="spark wide" style="top: 110px; right: 14%; animation-delay: -4.2s"></span>
+      <span class="spark wide" style="top: 260px; left: 64%; animation-delay: -2.4s"></span>
+      <span class="spark wide" style="top: 40px; left: 30%; animation-delay: -3.1s"></span>
+      <span class="spark wide" style="top: 190px; right: 3%; animation-delay: -0.2s"></span>
+      <span class="crescent"></span>
+    </Fragment>
+  )}
+  {notFound && (
+    <Fragment>
+      <span class="cloud" style="top: 120px; left: 70%; --scale: 6; animation-duration: 150s; animation-delay: -60s"></span>
+      <span class="cloud wide" style="top: 220px; left: 10%; --scale: 4; animation-duration: 190s; animation-delay: -20s"></span>
+      <span class="star" style="top: 40px; right: 8%; --scale: 3; animation-delay: -1.2s"></span>
+      <span class="star wide" style="top: 160px; right: 18%; --scale: 4; animation-delay: -3.1s"></span>
+    </Fragment>
+  )}
+  <slot />
+  {scene === 'home' && (
+    <Fragment>
+      <Sprite name="flowerYellow" class="flower" width={20} height={28} style="bottom: 10px; left: 6%" />
+      <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 10px; left: 9%" />
+      <Sprite name="flowerYellow" class="flower wide" width={20} height={28} style="bottom: 10px; left: 52%" />
+      <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 10px; right: 4%" />
+    </Fragment>
+  )}
+  {notFound && (
+    <Fragment>
+      <Sprite name="flowerYellow" class="flower" width={20} height={28} style="bottom: 0; left: 6%" />
+      <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 0; right: 4%" />
+    </Fragment>
+  )}
+  {!notFound && <Grass />}
+</Element>
+
+<style>
+  @layer components {
+    .sky {
+      position: relative;
+      isolation: isolate; /* keeps the decoration behind the content, but above the sky */
+      overflow: clip; /* hidden would let anchors scroll the sky, as the snow reaches below it */
+      container-type: inline-size; /* clouds drift in cqw, the sky's width */
+      padding-block-start: var(--space6);
+      background: linear-gradient(var(--skyTop), var(--skyBottom) 300px);
+    }
+
+    .fill {
+      display: grid; /* stretches the content to the height of the sky */
+      flex: 1;
+    }
+
+    .cloud,
+    .star,
+    .spark,
+    .crescent,
+    .flower {
+      position: absolute;
+    }
+
+    .cloud,
+    .star,
+    .spark,
+    .crescent {
+      z-index: -1;
+    }
+
+    /* Pixel sprites as masks, so their color comes from the theme. */
+    .cloud,
+    .star,
+    .crescent {
+      mask: var(--sprite) 0 0 / 100% 100%;
+    }
+
+    /*
+     * Clouds drift across the sky in visible steps and come back around.
+     * The animation moves them with transform (no layout per step) and pins
+     * left to 0; with reduced motion they stay at their inline left position.
+     */
+    .cloud {
+      --sprite: url('../../images/cloud.svg');
+      width: calc(12px * var(--scale));
+      height: calc(3px * var(--scale));
+      display: var(--byDay);
+      background: var(--cloud);
+      animation: drift 160s steps(400) infinite;
+    }
+
+    @keyframes drift {
+      from {
+        left: 0;
+        transform: translateX(-10cqw);
+      }
+
+      to {
+        left: 0;
+        transform: translateX(100cqw);
+      }
+    }
+
+    /* Stars twinkle in three hard steps, each on its own beat. */
+    .star,
+    .spark {
+      display: var(--atNight);
+      background: var(--star);
+      animation: twinkle 5s steps(3, jump-none) infinite alternate;
+    }
+
+    .star {
+      --sprite: url('../../images/star.svg');
+      width: calc(3px * var(--scale));
+      height: calc(3px * var(--scale));
+    }
+
+    .spark {
+      width: 4px;
+      height: 4px;
+    }
+
+    @keyframes twinkle {
+      60%,
+      to {
+        opacity: 1;
+      }
+
+      from {
+        opacity: 0.3;
+      }
+    }
+
+    .crescent {
+      --sprite: url('../../images/moon.svg');
+      top: 96px;
+      right: 14%;
+      width: 40px;
+      height: 40px;
+      display: var(--atNight);
+      background: var(--star);
+    }
+
+    :global([data-season='winter']) .flower {
+      display: none;
+    }
+
+    /*
+     * Snowfall: two layers of the same pixel flake tile at different sizes fall
+     * at different speeds, blown sideways by the wind (1 pixel across per 3 down).
+     * Each layer is larger than the sky by one loop's distance and moves with
+     * transform, so the compositor runs it without repainting the sky. It moves
+     * a whole number of tiles per loop, so the loop has no seam, and whole
+     * pixels per step (1 across, 3 down), so the flakes stay crisp.
+     * The snow strip covers the flakes at the bottom. No markup needed.
+     */
+    :global([data-season='winter']) .sky::before,
+    :global([data-season='winter']) .sky::after {
+      content: '';
+      position: absolute;
+      z-index: -2;
+      inset: -840px 0 0 -280px;
+      background: var(--flake);
+      mask: url('../../images/snowfall.svg') 0 0 / 280px 280px;
+      animation: snow 60s steps(280) infinite;
+      pointer-events: none;
+    }
+
+    :global([data-season='winter']) .sky::after {
+      inset: -1260px 0 0 -420px;
+      mask: url('../../images/snowfall.svg') 110px 60px / 420px 420px;
+      animation-name: snowFar;
+      animation-timing-function: steps(420);
+    }
+
+    @keyframes snow {
+      to {
+        transform: translate(280px, 840px);
+      }
+    }
+
+    @keyframes snowFar {
+      to {
+        transform: translate(420px, 1260px);
+      }
+    }
+
+    /* Still sky. After the snow and as specific, so it wins. Without JavaScript the pause button cannot work. */
+    @media (prefers-reduced-motion: reduce), (scripting: none) {
+      .cloud,
+      .star,
+      .spark,
+      :global([data-season='winter']) .sky::before,
+      :global([data-season='winter']) .sky::after {
+        animation: none;
+      }
+    }
+
+    /* The pause button (Motion.ts) freezes the sky where it is. */
+    :global([data-motion='paused']) .cloud,
+    :global([data-motion='paused']) .star,
+    :global([data-motion='paused']) .spark,
+    :global([data-motion='paused']) .sky::before,
+    :global([data-motion='paused']) .sky::after {
+      animation-play-state: paused;
+    }
+
+    @media (max-width: 40rem) {
+      .wide {
+        display: none;
+      }
+
+      .crescent {
+        top: 200px;
+        right: 10%;
+      }
+    }
+  }
+</style>

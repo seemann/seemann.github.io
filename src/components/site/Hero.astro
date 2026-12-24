@@ -1,0 +1,101 @@
+---
+// The intro in the sky: greeting, title and more text, with an optional figure next to it.
+import Motion from './Motion.astro';
+
+interface Props {
+  greeting: string;
+  title: string;
+  lead?: string;
+  /** Shorter, without the big gap above. */
+  compact?: boolean;
+  /** As tall as the sky: the text at the top, the figure at the bottom. */
+  fill?: boolean;
+  /** Adds the pause button, for pages without the Topbar. */
+  pause?: boolean;
+}
+
+const { greeting, title, lead, compact, fill, pause } = Astro.props;
+---
+
+<div class:list={['hero', { compact, fill }]}>
+  {pause && <div class="pause"><Motion /></div>}
+  <div class="intro">
+    <p class="greeting">{greeting}</p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+  <slot name="figure" />
+</div>
+
+<style>
+  @layer components {
+    .hero {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space6) 2.5rem;
+      padding-block-start: 5.5rem;
+    }
+
+    .intro {
+      flex: 999 1 28.75rem;
+      min-width: 0;
+      max-width: 48.75rem;
+      margin-block-end: 2.25rem;
+      color: var(--heroText);
+    }
+
+    /* At the same height as on the home page. */
+    .pause {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    h1 {
+      margin-block-end: 1.75rem;
+      font-family: var(--fontPixel);
+      font-size: var(--textHero);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--heroName);
+      text-shadow: 4px 4px 0 var(--heroShadow);
+    }
+
+    .greeting {
+      margin-block-end: var(--space3);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--heroName);
+    }
+
+    .lead {
+      margin-block-end: var(--space4);
+      font-size: var(--textXl);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 40rem) {
+      .hero {
+        padding-block-start: 3rem;
+      }
+    }
+
+    .compact {
+      padding-block: var(--space8) var(--space6);
+    }
+
+    .fill {
+      min-height: 100%;
+    }
+
+    .compact .intro,
+    .fill .intro {
+      align-self: flex-start;
+      margin: 0;
+    }
+  }
+</style>

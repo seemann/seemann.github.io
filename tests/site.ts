@@ -306,7 +306,7 @@ test('the cascade layers keep their order on every page', async ({ page }) => {
         rule instanceof CSSLayerStatementRule ? [...rule.nameList] : rule instanceof CSSLayerBlockRule ? [rule.name] : [],
       ),
     );
-    expect([...new Set(layers)]).toEqual(['tokens', 'theme', 'base', 'layout', 'components', 'utilities']);
+    expect([...new Set(layers)]).toEqual(['tokens', 'theme', 'base', 'components', 'utilities']);
   }
 });
 
@@ -347,7 +347,7 @@ test('skip link moves focus to the main content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
   // The sea covers the outline of <main>, so its text block shows the focus.
-  await expect(page.locator('#about > .container')).toHaveCSS('outline-style', 'solid');
+  await expect(page.locator('#about .text')).toHaveCSS('outline-style', 'solid');
 });
 
 test('the logo leads home and the header stays in place', async ({ page }) => {

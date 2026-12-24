@@ -1,14 +1,67 @@
 ---
-import Footer from '../components/Footer.astro';
-import Mops from '../components/Mops.astro';
-import Motion from '../components/Motion.astro';
-import Sprite from '../components/Sprite.astro';
-import Theme from '../components/Theme.astro';
+import type { ComponentProps } from 'astro/types';
+import About from '../components/site/About.astro';
+import Contact from '../components/site/Contact.astro';
+import Footer from '../components/site/Footer.astro';
+import Hero from '../components/site/Hero.astro';
+import Mops from '../components/site/Mops.astro';
+import ProjectCard from '../components/site/ProjectCard.astro';
+import SkipLink from '../components/site/SkipLink.astro';
+import Sky from '../components/site/Sky.astro';
+import Timeline from '../components/site/Timeline.astro';
+import Topbar from '../components/site/Topbar.astro';
+import Container from '../components/ui/Container.astro';
+import Grid from '../components/ui/Grid.astro';
+import Section from '../components/ui/Section.astro';
+import Stack from '../components/ui/Stack.astro';
 import Page from '../layouts/Page.astro';
 
 const title = 'Manuel Seemann · Senior Frontend Developer';
 const description =
   'Senior Frontend Developer in Lübeck. I build the bridge between design and code, with accessibility built in.';
+
+const projects: ComponentProps<typeof ProjectCard>[] = [
+  {
+    industry: 'sideProject',
+    title: 'princss',
+    text: 'I built a small CSS starting point with no build step, and light/dark, RTL and visible focus out of the box.',
+    href: 'https://princss.manuelseemann.de/',
+    tech: 'css · npm package',
+  },
+  {
+    industry: 'automotive',
+    title: 'Content platform & data viz',
+    text: 'I built a content-heavy site with Next.js and Contentful, with its own style guide and visualizations of large data structures.',
+    tech: 'next.js · contentful · react · ts',
+  },
+  {
+    industry: 'finance',
+    title: 'Corporate website',
+    text: 'I built a content-heavy corporate website based on Astro and Contentful, connected to financial data and with its own style guide.',
+    tech: 'astro · contentful · react · ts',
+  },
+  {
+    industry: 'finance',
+    title: 'Company-wide style guide',
+    text: "I built a comprehensive style guide that most of the company's projects are built on.",
+    tech: 'react · ts',
+  },
+  {
+    industry: 'finance',
+    title: 'Financial literacy app',
+    text: 'I built an app with Angular and TypeScript that helps people learn about their finances.',
+    tech: 'angular · ts',
+  },
+];
+
+const career: ComponentProps<typeof Timeline>['entries'] = [
+  { period: '2022–now', role: 'Product Engineer', place: 'Accenture Song' },
+  { period: '2016–2022', role: 'Product Engineer', place: 'SinnerSchrader' },
+  { period: '2014–2016', role: 'Frontend Developer', place: 'n@work' },
+  { period: '2012–2013', role: 'Frontend Developer', place: 'Lightwerk' },
+  { period: '2010–2012', role: 'Marketing Communication', place: 'AfAK Kassel' },
+  { period: 'earlier', role: 'Sociology & Computer Science', place: 'Uni Kassel' },
+];
 ---
 
 <Page title={title} description={description} indexed>
@@ -38,174 +91,44 @@ const description =
     </script>
   </Fragment>
 
-  <a class="skip button small visuallyHidden" href="#main"><span class="key">Skip to content</span></a>
+  <SkipLink />
 
-  <header class="sky">
-    <!-- Sky decoration: empty spans drawn by CSS (see layout.css). -->
-    <span class="cloud" style="top: 150px; left: 84%; --scale: 8; animation-duration: 140s; animation-delay: -110s"></span>
-    <span class="cloud wide" style="top: 270px; left: 64%; --scale: 5; animation-duration: 200s; animation-delay: -150s"></span>
-    <span class="cloud wide" style="top: 110px; left: 3%; --scale: 5; animation-duration: 170s; animation-delay: -22s"></span>
-    <span class="star wide" style="top: 96px; left: 6%; --scale: 4; animation-delay: -0.4s"></span>
-    <span class="star wide" style="top: 180px; left: 38%; --scale: 3; animation-delay: -2.1s"></span>
-    <span class="star wide" style="top: 120px; left: 44%; --scale: 4; animation-delay: -3.3s"></span>
-    <span class="star" style="top: 140px; right: 6%; --scale: 3; animation-delay: -1.2s"></span>
-    <span class="star wide" style="top: 230px; right: 24%; --scale: 4; animation-delay: -4.6s"></span>
-    <span class="star wide" style="top: 300px; left: 20%; --scale: 3; animation-delay: -2.8s"></span>
-    <span class="spark wide" style="top: 130px; left: 22%; animation-delay: -1.7s"></span>
-    <span class="spark wide" style="top: 118px; right: 34%; animation-delay: -3.9s"></span>
-    <span class="spark wide" style="top: 210px; left: 47%; animation-delay: -0.9s"></span>
-    <span class="spark wide" style="top: 110px; right: 14%; animation-delay: -4.2s"></span>
-    <span class="spark wide" style="top: 260px; left: 64%; animation-delay: -2.4s"></span>
-    <span class="spark wide" style="top: 40px; left: 30%; animation-delay: -3.1s"></span>
-    <span class="spark wide" style="top: 190px; right: 3%; animation-delay: -0.2s"></span>
-    <span class="crescent"></span>
-
-    <div class="container">
-      <div class="topbar">
-        <a class="logo" href="/">
-          <Sprite name="mopsHead" alt="Manuel Seemann, home" width={51} height={39} />
-        </a>
-        <div class="tools">
-          <nav class="nav" aria-label="Main">
-            <ul>
-              <li><a href="#about">about</a></li>
-              <li><a href="#work">work</a></li>
-              <li><a href="#career">career</a></li>
-              <li><a href="#contact">contact</a></li>
-            </ul>
-          </nav>
-          <div class="settings">
-            <Motion />
-            <Theme />
-          </div>
-        </div>
-      </div>
-
-      <div class="hero">
-        <div class="intro">
-          <p class="greeting">hi there, I'm</p>
-          <h1>Manuel Seemann</h1>
-          <p class="lead">Senior Frontend Developer in Lübeck. I build the bridge between design and code, with accessibility built in.</p>
-          <p>Over 14 years of design systems, component libraries and data-heavy sites for finance, automotive, telco and energy.</p>
-        </div>
-        <Mops />
-      </div>
-    </div>
-
-    <Sprite name="flowerYellow" class="flower" width={20} height={28} style="bottom: 10px; left: 6%" />
-    <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 10px; left: 9%" />
-    <Sprite name="flowerYellow" class="flower wide" width={20} height={28} style="bottom: 10px; left: 52%" />
-    <Sprite name="flowerPink" class="flower wide" width={20} height={28} style="bottom: 10px; right: 4%" />
-    <div class="grass"></div>
-  </header>
+  <Sky scene="home">
+    <Container>
+      <Topbar />
+      <Hero greeting="hi there, I'm" title="Manuel Seemann" lead={description}>
+        <p>Over 14 years of design systems, component libraries and data-heavy sites for finance, automotive, telco and energy.</p>
+        <Mops slot="figure" />
+      </Hero>
+    </Container>
+  </Sky>
 
   <main id="main" tabindex="-1">
-    <section id="about" class="sea" aria-labelledby="aboutTitle">
-      <!-- Sea life: decoration on the seabed, below and beside the text. Fish and bubbles move (see sea.css). -->
-      <Sprite name="bubbleSmall" class="wide bubble" width={12} height={12} style="top: 46%; left: 2.25%; animation-delay: -1s" />
-      <Sprite name="bubble" class="wide bubble" width={20} height={20} style="top: 56%; left: 1.25%; animation-delay: -6s" />
-      <Sprite name="bubbleSmall" class="wide bubble" width={12} height={12} style="top: 33%; right: 2.25%; animation-delay: -3s" />
-      <Sprite name="bubble" class="wide bubble" width={20} height={20} style="top: 42%; right: 1.25%; animation-delay: -8s" />
-      <Sprite name="bubbleSmall" class="bubble" width={12} height={12} style="bottom: 128px; right: 28%; animation-delay: -2s; --rise: 26px; animation-duration: 5s; animation-timing-function: steps(13)" />
-      <Sprite name="fishSmall" class="wide fish small" width={32} height={20} style="bottom: 112px; left: 21%; animation-delay: -21.1s, -0.4s" />
-      <Sprite name="fishSmall" class="wide fish small" width={32} height={20} style="bottom: 84px; left: 17%; animation-delay: -18.4s, -1s" />
-      <Sprite name="fish" class="fish" width={56} height={36} style="bottom: 78px; right: 32%; animation-delay: -36s, 0s" />
-      <Sprite name="weed" width={32} height={60} style="bottom: 30px; left: 4%" />
-      <Sprite name="weedSmall" class="wide" width={24} height={32} style="bottom: 26px; left: 9%" />
-      <Sprite name="starfish" class="wide" width={36} height={36} style="bottom: 14px; left: 26%" />
-      <Sprite name="anchor" width={52} height={56} style="bottom: 16px; left: 36%" />
-      <Sprite name="weedSmall" class="wide" width={24} height={32} style="bottom: 26px; left: 58%" />
-      <Sprite name="shell" width={32} height={24} style="bottom: 12px; right: 23%" />
-      <Sprite name="weedSmall" class="wide" width={24} height={32} style="bottom: 24px; right: 10.5%" />
-      <Sprite name="weed" width={32} height={60} style="bottom: 28px; right: 5%" />
-      <div class="container">
-        <h2 id="aboutTitle">About</h2>
-        <div class="grid">
-          <div>
-            <h3>design ⇄ code</h3>
-            <p>I speak both languages. From Figma tokens to Storybook, I turn designs into component libraries that teams enjoy using.</p>
-          </div>
-          <div>
-            <h3>accessibility</h3>
-            <p>Everyone should be able to use the web. I build components that work with keyboard and screen reader and meet accessibility standards.</p>
-          </div>
-        </div>
-        <h3 class="visuallyHidden">Tools I work with</h3>
-        <ul class="chips">
-          <li>React</li>
-          <li>Angular</li>
-          <li>TypeScript</li>
-          <li>Next.js</li>
-          <li>Astro</li>
-          <li>Storybook</li>
-          <li>Figma</li>
-          <li>Contentful</li>
-          <li>Playwright</li>
-          <li>Vitest</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="container content">
-      <section id="work" aria-labelledby="workTitle">
-        <h2 id="workTitle">Work</h2>
-        <div class="grid cards">
-          <div class="panel card">
-            <span class="tag sideProject"><Sprite name="sprout" width={18} height={14} />side project</span>
-            <h3>princss</h3>
-            <p class="muted">I built a small CSS starting point with no build step, and light/dark, RTL and visible focus out of the box.</p>
-            <a class="accent" href="https://princss.manuelseemann.de/">princss.manuelseemann.de</a>
-            <p class="tech tiny accent">css · npm package</p>
-          </div>
-          <div class="panel card">
-            <span class="tag automotive"><Sprite name="car" width={20} height={14} />automotive</span>
-            <h3>Content platform &amp; data viz</h3>
-            <p class="muted">I built a content-heavy site with Next.js and Contentful, with its own style guide and visualizations of large data structures.</p>
-            <p class="tech tiny accent">next.js · contentful · react · ts</p>
-          </div>
-          <div class="panel card">
-            <span class="tag finance"><Sprite name="coin" width={16} height={16} />finance</span>
-            <h3>Corporate website</h3>
-            <p class="muted">I built a content-heavy corporate website based on Astro and Contentful, connected to financial data and with its own style guide.</p>
-            <p class="tech tiny accent">astro · contentful · react · ts</p>
-          </div>
-          <div class="panel card">
-            <span class="tag finance"><Sprite name="coin" width={16} height={16} />finance</span>
-            <h3>Company-wide style guide</h3>
-            <p class="muted">I built a comprehensive style guide that most of the company's projects are built on.</p>
-            <p class="tech tiny accent">react · ts</p>
-          </div>
-          <div class="panel card">
-            <span class="tag finance"><Sprite name="coin" width={16} height={16} />finance</span>
-            <h3>Financial literacy app</h3>
-            <p class="muted">I built an app with Angular and TypeScript that helps people learn about their finances.</p>
-            <p class="tech tiny accent">angular · ts</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="career" aria-labelledby="careerTitle">
-        <h2 id="careerTitle">Career</h2>
-        <ol class="panel timeline">
-          <li><span class="when">2022–now</span><span class="what">Product Engineer <span class="muted">@ Accenture Song</span></span></li>
-          <li><span class="when">2016–2022</span><span class="what">Product Engineer <span class="muted">@ SinnerSchrader</span></span></li>
-          <li><span class="when">2014–2016</span><span class="what">Frontend Developer <span class="muted">@ n@work</span></span></li>
-          <li><span class="when">2012–2013</span><span class="what">Frontend Developer <span class="muted">@ Lightwerk</span></span></li>
-          <li><span class="when">2010–2012</span><span class="what">Marketing Communication <span class="muted">@ AfAK Kassel</span></span></li>
-          <li><span class="when">earlier</span><span class="what">Sociology &amp; Computer Science <span class="muted">@ Uni Kassel</span></span></li>
-        </ol>
-      </section>
-
-      <section id="contact" class="contact" aria-labelledby="contactTitle">
-        <h2 id="contactTitle">Say hi</h2>
-        <p class="muted">Always happy to chat about design systems, accessibility or cats. Grab a coffee and say hi.</p>
-        <div class="buttons">
-          <a class="button strong" href="mailto:hello@manuelseemann.de"><span class="key">hello@manuelseemann.de</span></a>
-          <a class="button" href="https://github.com/seemann"><span class="key">GitHub</span></a>
-        </div>
-      </section>
+    <About />
+    <div class="content">
+      <Container>
+        <Stack gap="huge">
+          <Section id="work" title="Work">
+            <Grid min="16.875rem">
+              {projects.map((project) => <ProjectCard {...project} />)}
+            </Grid>
+          </Section>
+          <Section id="career" title="Career">
+            <Timeline entries={career} />
+          </Section>
+          <Contact />
+        </Stack>
+      </Container>
     </div>
   </main>
 
   <Footer />
 </Page>
+
+<style>
+  @layer components {
+    .content {
+      padding-block-start: 2.75rem;
+    }
+  }
+</style>

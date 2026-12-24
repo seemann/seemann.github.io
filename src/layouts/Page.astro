@@ -9,10 +9,11 @@ interface Props {
   description: string;
   /** Lets search engines list the page. List it in public/sitemap.xml too. */
   indexed?: boolean;
-  bodyClass?: string;
+  /** For short pages: at least as tall as the window. <main> grows and pushes the footer to the bottom. */
+  fill?: boolean;
 }
 
-const { title, description, indexed = false, bodyClass } = Astro.props;
+const { title, description, indexed = false, fill } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +22,7 @@ const { title, description, indexed = false, bodyClass } = Astro.props;
     <meta charset="utf-8" />
     {/* Cascade order: later layers win, regardless of selector specificity.
         First in <head>, because Astro may put the CSS of a component before main.css. */}
-    <style is:inline>@layer tokens, theme, base, layout, components, utilities;</style>
+    <style is:inline>@layer tokens, theme, base, components, utilities;</style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="darkreader-lock" />
     <title>{title}</title>
@@ -37,7 +38,17 @@ const { title, description, indexed = false, bodyClass } = Astro.props;
     <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
-  <body class={bodyClass}>
+  <body class:list={{ fill }}>
     <slot />
   </body>
 </html>
+
+<style>
+  @layer components {
+    .fill {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+// <pixel-mops>: Mops on a wooden crate, next to a sunflower. The static scene image has the same size as
+// the animated SVG, so nothing moves when the script takes over. The script creates the button, svg and .zzz.
+import Sprite from '../ui/Sprite.astro';
+---
+
+<pixel-mops><Sprite name="mopsScene" class="summer" width={300} height={204} /><Sprite name="mopsSceneWinter" class="winter" width={300} height={204} /></pixel-mops>
+
+<script>
+  import './Mops.ts';
+</script>
+
+<style>
+  @layer components {
+    pixel-mops {
+      position: relative;
+      display: block;
+      flex: 0 0 auto;
+      max-width: 100%;
+      margin: 0 auto -6px;
+    }
+
+    pixel-mops :global(button) {
+      display: block;
+      max-width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* Stacked under the text (up to the width where the hero wraps): the artwork
+       sits left of the scene's center, so shift the box by 5% to center the artwork. */
+    @media (max-width: 55.5rem) {
+      pixel-mops {
+        translate: 5%;
+      }
+
+      /* The winter artwork (snowman to crate) is almost centered already. */
+      :global([data-season='winter']) pixel-mops {
+        translate: 1%;
+      }
+    }
+
+    /* Without JavaScript there is no season: the summer scene shows. */
+    pixel-mops .winter,
+    :global([data-season='winter']) pixel-mops .summer {
+      display: none;
+    }
+
+    :global([data-season='winter']) pixel-mops .winter {
+      display: block;
+    }
+
+    pixel-mops :global(svg),
+    pixel-mops img {
+      display: block;
+      width: 300px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    pixel-mops :global(.zzz) {
+      position: absolute;
+      top: -10px;
+      left: 76%;
+      font-family: var(--fontPixel);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      animation: zzz 2.4s steps(4) infinite;
+    }
+
+    /* Mops lies 5 pixels further right in winter. */
+    :global([data-season='winter']) pixel-mops :global(.zzz) {
+      left: 86%;
+    }
+
+    @keyframes zzz {
+      from {
+        transform: translate(0, 6px);
+        opacity: 0.35;
+      }
+
+      to {
+        transform: translate(10px, -18px);
+        opacity: 1;
+      }
+    }
+
+    :global([data-motion='paused']) pixel-mops :global(.zzz) {
+      animation: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      pixel-mops :global(.zzz) {
+        animation: none;
+      }
+    }
+  }
+</style>

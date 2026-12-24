@@ -1,0 +1,49 @@
+---
+// The career: period on the left, role and place on the right.
+import Card from '../ui/Card.astro';
+import Text from '../ui/Text.astro';
+
+interface Props {
+  entries: { period: string; role: string; place: string }[];
+}
+
+const { entries } = Astro.props;
+---
+
+<Card>
+  <ol class="timeline">
+    {entries.map(({ period, role, place }) => (
+      <li><span class="when">{period}</span><span class="what">{role} <Text as="span" tone="muted">@ {place}</Text></span></li>
+    ))}
+  </ol>
+</Card>
+
+<style>
+  @layer components {
+    .timeline {
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--space6);
+      padding-block: var(--space2);
+      border-bottom: 2px dashed var(--trim);
+    }
+
+    .timeline li:last-child {
+      border-bottom: 0;
+    }
+
+    .when {
+      flex: 0 0 8.125rem;
+      color: var(--accent);
+    }
+
+    .what {
+      flex: 1 1 18.75rem;
+    }
+  }
+</style>

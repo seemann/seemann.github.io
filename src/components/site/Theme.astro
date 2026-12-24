@@ -1,0 +1,19 @@
+---
+// <pixel-theme>: the night mode switch. Only visible once its script runs, as it needs JavaScript.
+import Switch from '../ui/Switch.astro';
+---
+
+<pixel-theme><Switch label="night mode" /></pixel-theme>
+
+<script>
+  import './Theme.ts';
+</script>
+
+<style>
+  @layer components {
+    /* Keeps its space so nothing shifts when the script defines it. */
+    pixel-theme:not(:defined) {
+      visibility: hidden;
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
-import { mops, type MopsFrame } from '../sprites/data';
-import { placeCat, sceneHeight, sceneWidth, summer, winter } from '../sprites/scene';
+import { mops, type MopsFrame } from '../../sprites/data';
+import { placeCat, sceneHeight, sceneWidth, summer, winter } from '../../sprites/scene';
 
 const scale = 6;
 // theme.js sets the season before this module runs.

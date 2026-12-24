@@ -1,0 +1,17 @@
+---
+// The first link of a page, visible only while it has the focus. Leads past the navigation to #main.
+import Button from '../ui/Button.astro';
+---
+
+<div class="skip visuallyHidden"><Button href="#main" small>Skip to content</Button></div>
+
+<style>
+  @layer components {
+    .skip {
+      position: absolute;
+      z-index: 1;
+      top: var(--space2);
+      left: var(--space6); /* room for the focus cursor */
+    }
+  }
+</style>

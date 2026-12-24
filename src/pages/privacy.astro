@@ -1,30 +1,38 @@
 ---
+import Section from '../components/ui/Section.astro';
 import Subpage from '../layouts/Subpage.astro';
 ---
 
 <Subpage heading="Privacy" description="Privacy policy of manuelseemann.de.">
-  <h2>Controller</h2>
-  <p>
-    Manuel Seemann, Orchideenweg 4, 23564 Lübeck, Germany<br />
-    E-mail: <a href="mailto:hello@manuelseemann.de">hello@manuelseemann.de</a>
-  </p>
+  <Section title="Controller">
+    <p>
+      Manuel Seemann, Orchideenweg 4, 23564 Lübeck, Germany<br />
+      E-mail: <a href="mailto:hello@manuelseemann.de">hello@manuelseemann.de</a>
+    </p>
+  </Section>
 
-  <h2>In short</h2>
-  <p>This site sets no cookies, uses no tracking and loads nothing from third parties. Fonts and images come from the same server as the page.</p>
+  <Section title="In short">
+    <p>This site sets no cookies, uses no tracking and loads nothing from third parties. Fonts and images come from the same server as the page.</p>
+  </Section>
 
-  <h2>Hosting and server logs</h2>
-  <p>The site is served by GitHub Pages, a service of GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit, GitHub processes technically necessary data such as your IP address, date and time, the requested page and your browser, to deliver the site and protect it from abuse. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is serving the site securely and reliably.</p>
-  <p>This data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework. More in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+  <Section title="Hosting and server logs">
+    <p>The site is served by GitHub Pages, a service of GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit, GitHub processes technically necessary data such as your IP address, date and time, the requested page and your browser, to deliver the site and protect it from abuse. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is serving the site securely and reliably.</p>
+    <p>This data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework. More in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+  </Section>
 
-  <h2>Contact by e-mail</h2>
-  <p>If you write to me, I use your details only to answer your message. The legal basis is Art. 6(1)(b) or (f) GDPR. I delete messages once they are no longer needed.</p>
+  <Section title="Contact by e-mail">
+    <p>If you write to me, I use your details only to answer your message. The legal basis is Art. 6(1)(b) or (f) GDPR. I delete messages once they are no longer needed.</p>
+  </Section>
 
-  <h2>Night mode and animations</h2>
-  <p>When you switch night mode or pause the animations, your browser stores that choice locally (local storage). It is never sent to a server and only serves the function you asked for (§ 25(2) no. 2 TDDDG).</p>
+  <Section title="Night mode and animations">
+    <p>When you switch night mode or pause the animations, your browser stores that choice locally (local storage). It is never sent to a server and only serves the function you asked for (§ 25(2) no. 2 TDDDG).</p>
+  </Section>
 
-  <h2>Links to other sites</h2>
-  <p>Links to GitHub or other sites are plain links. Only when you follow one do that site's privacy terms apply.</p>
+  <Section title="Links to other sites">
+    <p>Links to GitHub or other sites are plain links. Only when you follow one do that site's privacy terms apply.</p>
+  </Section>
 
-  <h2>Your rights</h2>
-  <p>You have the right to access, rectification, erasure and restriction of processing, to data portability and to object to processing (Art. 15 to 21 GDPR). Just send me an e-mail. You can also complain to a data protection supervisory authority, for example the Independent Centre for Privacy Protection Schleswig-Holstein (ULD).</p>
+  <Section title="Your rights">
+    <p>You have the right to access, rectification, erasure and restriction of processing, to data portability and to object to processing (Art. 15 to 21 GDPR). Just send me an e-mail. You can also complain to a data protection supervisory authority, for example the Independent Centre for Privacy Protection Schleswig-Holstein (ULD).</p>
+  </Section>
 </Subpage>

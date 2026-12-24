@@ -1,0 +1,29 @@
+---
+// Puts its content side by side, in as many equal columns as fit.
+interface Props {
+  /** The narrowest a column may get, as a CSS length. */
+  min: string;
+  gap?: 'medium' | 'large';
+}
+
+const { min, gap = 'medium' } = Astro.props;
+---
+
+<div class:list={['grid', gap]} style={`--min: ${min}`}><slot /></div>
+
+<style>
+  @layer components {
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr));
+    }
+
+    .medium {
+      gap: var(--space5);
+    }
+
+    .large {
+      gap: var(--space8) var(--space14);
+    }
+  }
+</style>

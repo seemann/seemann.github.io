@@ -1,8 +1,0 @@
-/* <pixel-theme>: only visible once its script runs, as it needs JavaScript. */
-/* Imported by Theme.astro. The switch itself is styles/components/switch.css. */
-@layer components {
-  /* Keeps its space so nothing shifts when the script defines it. */
-  pixel-theme:not(:defined) {
-    visibility: hidden;
-  }
-}
