@@ -10,7 +10,13 @@ import Page from '../layouts/Page.astro';
 <Page title="Page not found · Manuel Seemann" description="This page does not exist." fill>
   <Sky scene="notFound">
     <Container>
-      <Hero greeting="404" title="Page not found" lead="Mops looked everywhere, but this page does not exist. Then Mops went back to sleep." fill pause>
+      <Hero
+        greeting="404"
+        title="Page not found"
+        lead="Mops looked everywhere, but this page does not exist. Then Mops went back to sleep."
+        fill
+        pause
+      >
         <p><a href="/">Back to the start page</a></p>
         <Mops slot="figure" />
       </Hero>

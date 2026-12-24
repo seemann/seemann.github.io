@@ -10,6 +10,8 @@
     "build": "tsc --runExternalCode && astro build",
     "preview": "astro preview",
     "test": "playwright test",
+    "lint": "oxlint --deny-warnings && stylelint \"src/**/*.{css,astro}\" && prettier --check .",
+    "format": "prettier --write .",
     "sprites": "node scripts/sprites.ts"
   },
   "devDependencies": {
@@ -18,6 +20,13 @@
     "@playwright/test": "^1.66.0",
     "astro": "^7.5.3",
     "baseline-browser-mapping": "^2.11.46",
+    "oxlint": "^1.99.0",
+    "postcss-html": "^2.0.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "stylelint": "^18.3.0",
+    "stylelint-config-recommended": "^19.1.0",
+    "stylelint-plugin-use-baseline": "^1.5.0",
     "typescript": "^7.1.2"
   }
 }

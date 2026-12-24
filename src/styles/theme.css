@@ -6,6 +6,8 @@
  * The tokens are declared again on every [data-theme] element, because
  * browsers resolve light-dark() where the custom property is declared.
  */
+
+/* stylelint-disable no-duplicate-selectors -- grouped by topic */
 :root {
   color-scheme: light dark;
 }

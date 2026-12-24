@@ -60,6 +60,10 @@ const Element = href ? 'a' : 'button';
         3px 0 0 var(--grooveTop);
     }
 
+    .small > .key {
+      padding-inline: 15px;
+    }
+
     .button:is(:hover, :focus-visible, :active) {
       --grooveTop: var(--grooveOnShadow);
       background: var(--accent);
@@ -86,10 +90,6 @@ const Element = href ? 'a' : 'button';
 
     .strong {
       font-weight: 700;
-    }
-
-    .small > .key {
-      padding-inline: 15px;
     }
 
     @media (prefers-reduced-motion: no-preference) {

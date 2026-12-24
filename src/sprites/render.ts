@@ -7,7 +7,7 @@ import type { Sprite } from './data';
 export function spritePaths({ rows, palette }: Sprite, dx = 0, dy = 0): string {
   const byColor = new Map<string, string[]>();
   rows.forEach((row, y) => {
-    for (let x = 0; x < row.length; ) {
+    for (let x = 0; x < row.length;) {
       const char = row[x];
       let run = 1;
       while (row[x + run] === char) run++;

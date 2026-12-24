@@ -74,7 +74,10 @@ const career: ComponentProps<typeof Timeline>['entries'] = [
     <meta property="og:image" content="https://www.manuelseemann.de/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Manuel Seemann, Senior Frontend Developer. A pixel cat sleeps on a wooden crate under a blue sky." />
+    <meta
+      property="og:image:alt"
+      content="Manuel Seemann, Senior Frontend Developer. A pixel cat sleeps on a wooden crate under a blue sky."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json">
       {
@@ -97,7 +100,10 @@ const career: ComponentProps<typeof Timeline>['entries'] = [
     <Container>
       <Topbar />
       <Hero greeting="hi there, I'm" title="Manuel Seemann" lead={description}>
-        <p>Over 14 years of design systems, component libraries and data-heavy sites for finance, automotive, telco and energy.</p>
+        <p>
+          Over 14 years of design systems, component libraries and data-heavy sites for finance, automotive, telco and
+          energy.
+        </p>
         <Mops slot="figure" />
       </Hero>
     </Container>
@@ -110,7 +116,9 @@ const career: ComponentProps<typeof Timeline>['entries'] = [
         <Stack gap="huge">
           <Section id="work" title="Work">
             <Grid min="16.875rem">
-              {projects.map((project) => <ProjectCard {...project} />)}
+              {projects.map((project) => (
+                <ProjectCard {...project} />
+              ))}
             </Grid>
           </Section>
           <Section id="career" title="Career">

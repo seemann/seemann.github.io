@@ -15,6 +15,7 @@ const { min, gap = 'medium' } = Astro.props;
   @layer components {
     .grid {
       display: grid;
+      /* stylelint-disable-next-line no-unknown-custom-properties -- set in the markup */
       grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr));
     }
 

@@ -179,3 +179,13 @@ with the site owner, and a script keeps `automerge` off workflows, rules and dep
 tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
 Layout shift is measured in Chromium only, as the other two do not report it.
 **Trade-off:** `npm test` takes about three times as long.
+
+## Oxlint, Stylelint and Prettier check the code
+
+**Why:** `tsc` finds wrong types, but nothing noticed a mistyped CSS property, an unknown token
+or a CSS feature that is not yet Widely available. Prettier settles the format, so no review has to.
+Oxlint instead of ESLint, because typescript-eslint does not support TypeScript 7 yet.
+The large backgrounds are marked `prettier-ignore`: one layer per line is easier to read.
+**Trade-off:** Seven more dev dependencies. The content of `src/sprites/data.ts` is not formatted,
+as it is drawn by hand. Stylelint gives up on checking the value of the longest background and prints
+`[csstree-match] BREAK`; that is not an error.
