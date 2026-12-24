@@ -21,7 +21,9 @@ const { heading, description } = Astro.props;
   <Sky>
     <Container>
       <Hero greeting="manuelseemann.de" title={heading} compact pause>
-        <p><a href="/">Back to the start page</a></p>
+        <p>
+          <a href="/">Back to the start page</a>
+        </p>
       </Hero>
     </Container>
   </Sky>
@@ -30,7 +32,9 @@ const { heading, description } = Astro.props;
     <Container>
       <Card padding="large">
         <Text as="div" size="medium">
-          <Stack gap="large"><slot /></Stack>
+          <Stack gap="large">
+            <slot />
+          </Stack>
         </Text>
       </Card>
     </Container>

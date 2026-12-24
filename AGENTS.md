@@ -75,6 +75,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
     (`ProjectCard`, `Sky`, `About`).
   - Components are adjusted only by props, never by CSS from outside. If an option is missing, add a prop.
     `Sprite` is the exception: like a plain `<img>`, it takes `class` and `style` from the component that places it.
+- **Spaces:** Astro drops a line break between text and an element. Where a space belongs there, write `{' '}`.
 - **Images** from `src/images/` go through `<Sprite name="fish" … />`.
 - **Lists** (`ul`, `ol`) are for real lists, such as the navigation, the career or the
   tools. Components side by side, such as cards or buttons, are not a list.

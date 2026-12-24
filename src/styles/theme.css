@@ -7,9 +7,40 @@
  * browsers resolve light-dark() where the custom property is declared.
  */
 
-/* stylelint-disable no-duplicate-selectors -- grouped by topic */
 :root {
   color-scheme: light dark;
+
+  /*
+   * Sky decoration that shows only by day (clouds) or only at night (stars,
+   * moon), as a display value: hidden, its animation stops too. light-dark()
+   * only picks colors, so this follows the same choice by hand: the system
+   * setting, overridden by data-theme.
+   */
+  --byDay: block;
+  --atNight: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --byDay: none;
+    --atNight: block;
+  }
+}
+
+[data-theme='day'] {
+  /* "only" keeps Safari's adaptive dark mode from darkening the chosen day theme
+     when the system is dark; plain "light" does not opt out. */
+  color-scheme: only light;
+
+  --byDay: block;
+  --atNight: none;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+
+  --byDay: none;
+  --atNight: block;
 }
 
 :root,
@@ -81,34 +112,6 @@
 }
 
 /*
- * Sky decoration that shows only by day (clouds) or only at night (stars,
- * moon), as a display value: hidden, its animation stops too. light-dark()
- * only picks colors, so this follows the same choice by hand: the system
- * setting, overridden by data-theme.
- */
-:root {
-  --byDay: block;
-  --atNight: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --byDay: none;
-    --atNight: block;
-  }
-}
-
-[data-theme='day'] {
-  --byDay: block;
-  --atNight: none;
-}
-
-[data-theme='night'] {
-  --byDay: none;
-  --atNight: block;
-}
-
-/*
  * Winter, set by theme.js from December to February: snow instead of grass.
  * The top of the sky stays, so the browser bar colors still match.
  */
@@ -119,14 +122,4 @@
   --grassBottom: light-dark(var(--colorSnow300), var(--colorSnowNight500));
   --foam: light-dark(var(--colorSnow50), var(--colorSnowNight300));
   --flake: light-dark(var(--colorCloud), var(--colorSnowNight200));
-}
-
-/* "only" keeps Safari's adaptive dark mode from darkening the chosen day theme
-   when the system is dark; plain "light" does not opt out. */
-[data-theme='day'] {
-  color-scheme: only light;
-}
-
-[data-theme='night'] {
-  color-scheme: dark;
 }

@@ -9,13 +9,15 @@ interface Props {
 const { min, gap = 'medium' } = Astro.props;
 ---
 
-<div class:list={['grid', gap]} style={`--min: ${min}`}><slot /></div>
+<div class:list={['grid', gap]} style={`--min: ${min}`}>
+  <slot />
+</div>
 
 <style>
   @layer components {
     .grid {
       display: grid;
-      /* stylelint-disable-next-line no-unknown-custom-properties -- set in the markup */
+      /* stylelint-disable-next-line no-unknown-custom-properties -- set in the style attribute */
       grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr));
     }
 

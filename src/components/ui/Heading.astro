@@ -12,7 +12,9 @@ const { level, id, size = level === 2 ? 'title' : 'medium', tone } = Astro.props
 const Element = `h${level}` as const;
 ---
 
-<Element id={id} class:list={['heading', size, tone]}><slot /></Element>
+<Element id={id} class:list={['heading', size, tone]}>
+  <slot />
+</Element>
 
 <style>
   @layer components {

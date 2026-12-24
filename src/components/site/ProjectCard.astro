@@ -22,9 +22,19 @@ const { industry, title, text, tech, href, level = 3 } = Astro.props;
   <Stack gap="tiny">
     <Tag industry={industry} />
     <Heading level={level}>{title}</Heading>
-    <Text size="small" tone="muted">{text}</Text>
-    {href && <Text size="small" tone="accent"><a href={href}>{new URL(href).host}</a></Text>}
-    <div class="bottom"><Text size="tiny" tone="accent">{tech}</Text></div>
+    <Text size="small" tone="muted">
+      {text}
+    </Text>
+    {href && (
+      <Text size="small" tone="accent">
+        <a href={href}>{new URL(href).host}</a>
+      </Text>
+    )}
+    <div class="bottom">
+      <Text size="tiny" tone="accent">
+        {tech}
+      </Text>
+    </div>
   </Stack>
 </Card>
 

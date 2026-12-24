@@ -12,9 +12,17 @@ const { entries } = Astro.props;
 
 <Card>
   <ol class="timeline">
-    {entries.map(({ period, role, place }) => <li>
-      <span class="when">{period}</span><span class="what">{role} <Text as="span" tone="muted">@ {place}</Text></span>
-    </li>)}
+    {entries.map(({ period, role, place }) => (
+      <li>
+        <span class="when">{period}</span>
+        <span class="what">
+          {role}{' '}
+          <Text as="span" tone="muted">
+            @ {place}
+          </Text>
+        </span>
+      </li>
+    ))}
   </ol>
 </Card>
 

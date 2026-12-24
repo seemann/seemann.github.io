@@ -14,7 +14,11 @@ const titleId = id && `${id}Title`;
 
 <section id={id} aria-labelledby={titleId}>
   <Stack gap="medium">
-    <Heading level={2} id={titleId}>{title}</Heading>
-    <div><slot /></div>
+    <Heading level={2} id={titleId}>
+      {title}
+    </Heading>
+    <div>
+      <slot />
+    </div>
   </Stack>
 </section>
