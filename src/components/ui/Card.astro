@@ -7,15 +7,25 @@ interface Props {
 const { padding = 'medium' } = Astro.props;
 ---
 
-<div class:list={['card', padding]}><slot /></div>
+<div class="card">
+  <div class:list={['sheet', padding]}><slot /></div>
+</div>
 
 <style>
   @layer components {
-    /* The frame is four shadows, so the corners stay free like pixel steps. */
-    .card {
-      display: grid; /* stretches the content to the height of the card */
+    /* Both are grids, so the content stretches to the height of the card. */
+    .card,
+    .sheet {
+      display: grid;
       grid-template-columns: minmax(0, 1fr);
-      margin: 4px;
+    }
+
+    .card {
+      padding: 4px; /* room for the frame */
+    }
+
+    /* The frame is four shadows, so the corners stay free like pixel steps. */
+    .sheet {
       background: var(--surface);
       color: var(--text);
       box-shadow:

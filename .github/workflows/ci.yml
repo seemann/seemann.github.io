@@ -49,7 +49,7 @@ jobs:
         run: npx playwright install --with-deps
       - if: steps.playwrightCache.outputs.cache-hit == 'true'
         run: npx playwright install-deps
-      # Builds dist/ (tsc + vite) and tests it; see webServer in playwright.config.ts.
+      # Builds dist/ (tsc + astro) and tests it; see webServer in playwright.config.ts.
       - run: npm test
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -83,6 +83,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   colors overrides its tokens (`About` sets `--chip`), background and text color together.
 - **No collapsing margins.** Components bring no outer space for their neighbors; the parent spaces
   them with `gap`, mostly through `Stack` or `Grid`. Inside a component `margin-block-end` is fine.
+  Exceptions: the buttons keep room for their frame and target area, so they stand in a flex or grid
+  parent; `Grass` and `Mops` overlap what is next to them.
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
   file in `src/components/site/`. The `.astro` file of the same name holds the static HTML and CSS and loads the script.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
