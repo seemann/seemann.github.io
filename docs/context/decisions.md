@@ -8,11 +8,34 @@ changes, edit its entry and say what it replaced.
 Each entry has a **Why:**, and a **Trade-off:** where the decision costs
 something.
 
-## No framework: Vite, vanilla TypeScript, native web components (#3)
+## Astro builds static HTML, native web components do the rest
 
-**Why:** The content is static and must be complete without JavaScript; only the
-night mode toggle, the pause button and Mops need script. A framework would add
-dependencies and hydration for three small widgets.
+**Why:** Head, footer and pause button stood in every page as copies that had to be kept in
+sync by hand. Astro turns them into components and still ships plain HTML and CSS. The
+content must be complete without JavaScript; only the night mode toggle, the pause button
+and Mops need script, so they stay native web components, and no UI framework is added.
+This replaced plain HTML files built with Vite (#3).
+**Trade-off:** About four times as many packages to install. `astro check` does not support
+TypeScript 7 yet, so `tsc` checks `.astro` files with Astro's content mapper, which is
+still experimental and needs `--runExternalCode`.
+
+## Astro builds CSS for the browsers of Vite's default target
+
+**Why:** By default, Astro targets newer browsers and drops fallbacks, for example for
+`light-dark()` and masks. `astro.config.ts` names the browsers, so that they do not
+change with an update of Astro.
+
+## The order of the cascade layers stands first in `<head>`
+
+**Why:** Astro writes small CSS files into the HTML, even before `main.css`. The first
+mention of a layer sets its rank, so that would put `components` below `base`. No other test
+notices the missing spacing, so one checks the order on every page.
+
+## Cards and buttons side by side are not a list
+
+**Why:** A list is content that is a list. Every card has its own heading, which is how
+people with a screen reader find it.
+**Trade-off:** Screen readers no longer announce the number of projects.
 
 ## Naming: camelCase everywhere
 
@@ -67,7 +90,7 @@ The choice is stored and applies to all pages, so nobody has to pause twice.
 
 **Why:** Applying the stored night mode, the pause choice and the season before
 the first paint avoids a flash of the wrong theme. It is a shared file, not inline: one source
-for every HTML page, `Theme.ts` (`applyTheme`) and `Motion.ts` (`applyMotion`), cached across pages, and
+for every page, `Theme.ts` (`applyTheme`) and `Motion.ts` (`applyMotion`), cached across pages, and
 compatible with a CSP without `unsafe-inline`.
 **Trade-off:** One small render-blocking request.
 

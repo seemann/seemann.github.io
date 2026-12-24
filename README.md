@@ -2,7 +2,7 @@
 
 My personal website: a short introduction, my career and a few projects.
 
-Built with [Vite](https://vite.dev), vanilla TypeScript and a few native web components.
+Built with [Astro](https://astro.build), vanilla TypeScript and a few native web components.
 Deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
 
 ```sh

@@ -1,0 +1,43 @@
+---
+// The frame of every page: head, styles and <body>.
+import '../styles/main.css';
+import pixelifySans from '../fonts/pixelifySans.woff2?url';
+import jetbrainsMono from '../fonts/jetbrainsMono.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Lets search engines list the page. List it in public/sitemap.xml too. */
+  indexed?: boolean;
+  bodyClass?: string;
+}
+
+const { title, description, indexed = false, bodyClass } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {/* Cascade order: later layers win, regardless of selector specificity.
+        First in <head>, because Astro may put the CSS of a component before main.css. */}
+    <style is:inline>@layer tokens, theme, base, layout, components, utilities;</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="darkreader-lock" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!indexed && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#5aaee6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14182a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline src="/theme.js"></script>
+    <link rel="preload" href={pixelifySans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jetbrainsMono} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

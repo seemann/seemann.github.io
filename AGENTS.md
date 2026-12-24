@@ -35,8 +35,10 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 
 ## Stack and commands
 
-- Vite + vanilla TypeScript + native web components. No framework, no CSS
-  preprocessor. Dev dependencies stay Vite, TypeScript and Playwright with axe.
+- Astro + vanilla TypeScript + native web components. Astro only builds static HTML:
+  no UI framework, no `client:*` directives, no integrations, no CSS preprocessor.
+  Dev dependencies stay Astro, TypeScript with Astro's content mapper (type checks
+  `.astro` files) and Playwright with axe.
 - `npm run dev`, `npm run build` (`tsc` + `dist/`), `npm test` (Playwright: axe on
   every page in both themes, page without JS, layout shift, focus, Mops, night mode)
   in Chromium, Firefox and WebKit. Missing browsers: `npx playwright install --with-deps`.
@@ -46,19 +48,25 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 ## Naming
 
 - camelCase everywhere: files, CSS classes, custom properties (`--colorMeadow700`),
-  ids, sprite names, TS constants. Class files in PascalCase.
+  ids, sprite names, TS constants. Class files, components and layouts in PascalCase.
 - No `-`, `_` or `.` to join words. CSS stays flat: no BEM, variants are extra
   classes (`.button.small`).
 - Exceptions only where the platform or a tool requires them: custom element tags
   (`pixel-` prefix), `data-*`/`aria-*`, `<meta name>` values, file extensions,
-  `vite.config.ts`, `playwright.config.ts`, `package-lock.json`, `apple-touch-icon.png`.
+  `astro.config.ts`, `playwright.config.ts`, `package-lock.json`, `apple-touch-icon.png`.
 
 ## Rules for the code
 
 - **All content is semantic HTML** and the page stays readable without JavaScript.
   JS only adds extras (night mode toggle, pause button, Mops). Nothing may shift when it loads.
+- **Pages** are `src/pages/*.astro`, one file per URL. Each uses `src/layouts/Page.astro`
+  (head, styles) or `Subpage.astro` (a text page). Markup that repeats becomes an
+  `.astro` component in `src/components/`, adjusted by props.
+- **Images** from `src/images/` go through `<Sprite name="fish" … />`.
+- **Lists** (`ul`, `ol`) are for real lists, such as the navigation, the career or the
+  tools. Components side by side, such as cards or buttons, are not a list.
 - **CSS** lives in `src/styles/` in layers `tokens, theme, base, layout, components,
-  utilities` (order in `main.css`). Every page links `main.css` in `<head>`.
+  utilities`. `Page.astro` sets their order at the top of `<head>` and imports `main.css`.
   `tokens.css` holds raw values, `theme.css` holds meaning (`--accent`, `--frame`)
   via `light-dark()`. **Components use only semantic tokens.** One file per
   component in `components/`, flat classes on plain HTML.
@@ -67,7 +75,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - **No collapsing margins.** Space elements with `margin-block-end` (or `gap`),
   so that no margin meets a neighbor's or a parent's margin.
 - **Web components** only where JS is needed (`Mops.ts`, `Motion.ts`, `Theme.ts`), one class per
-  file, CSS next to it, scoped to the element and wrapped in `@layer components`.
+  file. The `.astro` file of the same name holds the static HTML and loads script and CSS;
+  the CSS is scoped to the element and wrapped in `@layer components`.
 - **Sprites** are character grids in `src/sprites/data.ts`. `npm run sprites` writes
   the static SVGs in `src/images/` and the favicons in `public/` (SVG, ICO, Apple touch
   icon) from their own 16-pixel grid `favicon`; commit the result, CI fails if
@@ -123,15 +132,12 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 ## Recipes
 
 - **New CSS component:** `src/styles/components/<name>.css`, import it in
-  `main.css` with `layer(components)`, add it to `components.html` in the day and
-  the night section, on its own and not inside another component. Scenes (`.sky`,
+  `main.css` with `layer(components)`, add it to `src/pages/components.astro`, on its own and not inside another component. Scenes (`.sky`,
   `.sea`) are parts of a page, not building blocks: they get no entry there.
-- **New page:** include `<pixel-motion>` and `<meta name="darkreader-lock" />`
-  (copy both from `imprint.html`), add it to `input` in `vite.config.ts` and to `subpages` in
-  `tests/site.ts` (axe and `noindex` checks), and give it
-  `<meta name="robots" content="noindex" />`. To have it indexed instead, ask
-  the site owner, then list it in `sitemap.xml` and in the expected list of the
-  "search engine files" test.
+- **New page:** `src/pages/<name>.astro` with the layout `Subpage`, or with `Page` and
+  `<Motion />`. Add it to `subpages` in `tests/site.ts` (axe and `noindex` checks). Pages are
+  `noindex` by default. To have one indexed, ask the site owner, then set `indexed` on
+  `Page`, list it in `sitemap.xml` and in the expected list of the "search engine files" test.
 - **Sprite change:** edit `src/sprites/data.ts`, run `npm run sprites`, commit the
   generated SVGs.
 - **Hero change:** tell the site owner that `public/og.png` needs a new screenshot.
@@ -141,7 +147,7 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 - The change does what was asked, and new behavior has a test.
 - `npm test` passes. If only Markdown files change, leave it to CI.
 - Visible changes were checked in the browser, by day and night, on mobile and desktop.
-- Generated sprites are committed, and `components.html` shows any changed component.
+- Generated sprites are committed, and `components.astro` shows any changed component.
 - This file and `docs/context/decisions.md` are updated if the change affects a rule or decision.
 - The final message is short: the result with a link to the pull request, what the site
   owner should check or decide, the `npm test` summary if it ran (otherwise why not), and

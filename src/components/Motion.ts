@@ -1,5 +1,3 @@
-import './Motion.css';
-
 /**
  * <pixel-motion> wraps a <button>. Pauses and resumes all animations by setting
  * data-motion on <html> (WCAG 2.2.2) and remembers the choice for every page.

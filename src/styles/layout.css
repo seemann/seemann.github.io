@@ -300,8 +300,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(var(--gridMin, 16.25rem), 100%), 1fr));
   gap: var(--space5);
-  padding: 0;
-  list-style: none;
 }
 
 .contact {
@@ -320,8 +318,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space4) var(--space8);
-  padding: 0;
-  list-style: none;
 }
 
 /* Subpages: short content still pushes the footer to the bottom of the window. */

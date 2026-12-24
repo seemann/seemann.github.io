@@ -1,0 +1,35 @@
+---
+// A text page: a short sky with the title, one panel with the content, the footer.
+import Footer from '../components/Footer.astro';
+import Motion from '../components/Motion.astro';
+import Page from './Page.astro';
+
+interface Props {
+  heading: string;
+  description: string;
+}
+
+const { heading, description } = Astro.props;
+---
+
+<Page title={`${heading} · Manuel Seemann`} description={description} bodyClass="subpage">
+  <header class="sky">
+    <div class="container hero compact">
+      <Motion />
+      <div class="intro">
+        <p class="greeting">manuelseemann.de</p>
+        <h1>{heading}</h1>
+        <p><a href="/">Back to the start page</a></p>
+      </div>
+    </div>
+    <div class="grass"></div>
+  </header>
+
+  <main class="container content">
+    <div class="panel prose">
+      <slot />
+    </div>
+  </main>
+
+  <Footer />
+</Page>

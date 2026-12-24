@@ -1,0 +1,17 @@
+---
+// A sprite from src/images, decorative unless it gets an alt text. An unknown name fails the build.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src'> {
+  name: string;
+  width: number;
+  height: number;
+}
+
+const files = import.meta.glob<string>('../images/*.svg', { query: '?url', import: 'default', eager: true });
+const { name, alt = '', ...attributes } = Astro.props;
+const src = files[`../images/${name}.svg`];
+if (!src) throw new Error(`There is no sprite named "${name}" in src/images.`);
+---
+
+<img src={src} alt={alt} {...attributes} />

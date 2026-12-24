@@ -6,16 +6,17 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
+    "dev": "astro dev",
+    "build": "tsc --runExternalCode && astro build",
+    "preview": "astro preview",
     "test": "playwright test",
     "sprites": "node scripts/sprites.ts"
   },
   "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.4"
+    "astro": "^7.5.3",
+    "typescript": "^7.1.2"
   }
 }
