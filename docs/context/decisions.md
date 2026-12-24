@@ -133,7 +133,10 @@ blurred fish. A new session does not share the author's assumptions. It runs as 
 GitHub Action, so it works the same for cloud and local sessions. Its job is red while
 blocking findings are open, so it can be a required check. Design, texts and rules stay
 with the site owner, and a script keeps `automerge` off workflows, rules and dependencies.
+Only what harms visitors, breaks a working agreement or leaves tests or docs wrong is blocking.
+Small things and bugs from before the pull request are notes, so they do not cost another round.
 **Trade-off:** Each review costs usage and takes about a minute. A merge goes live at once.
+A note can reach `master` unfixed.
 
 ## Tests run in three browsers
 

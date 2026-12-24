@@ -130,8 +130,9 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
    `docs/context/`, `AGENTS.md`, `CLAUDE.md`, `package.json` or `package-lock.json`.
    To switch labels, remove the old one before you add the new one.
 
-3. **Review:** fix what the reviewer finds, or reply to the comment why not and rerun the
-   review. Resolve a comment once it is settled. After three rounds with blocking
+3. **Review:** fix each blocking finding, or reply to the comment why not and rerun the
+   review. Notes do not block: fix the useful ones in the same push, or leave them.
+   Resolve a comment once it is settled. After three rounds with blocking
    findings, stop, switch the label to `needs review` and ask the site owner.
 4. **Merge:** with `automerge` and only after the review of the last commit is green, turn on
    GitHub's auto-merge (squash). GitHub refuses that once all checks are green; then
