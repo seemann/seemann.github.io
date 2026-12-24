@@ -20,20 +20,127 @@ TypeScript 7 yet, so `tsc` checks `.astro` files with Astro's content mapper, wh
 still experimental and needs `--runExternalCode`. It is set up in `tsconfig.build.json` and not in
 `tsconfig.json`, because Oxlint reads that one and cannot run it.
 
-## Building blocks and parts of the site are separate components
+## Naming: camelCase everywhere
 
-**Why:** A building block that knows its content fits only one place. `Card` is only the
-frame, so projects, career and legal texts share it, and each decides what goes inside. Props
-are the only way to adjust a component: with CSS from outside, the winner depended on the
-order in which Astro wrote the styles, which differed from page to page.
-**Trade-off:** More files, and a new option needs a prop.
+**Why:** One naming style across CSS and code, so names can be searched and
+reused without translating between conventions.
+**Trade-off:** kebab-case is the CSS norm. `data-*` attributes stay kebab-case,
+as HTML requires.
 
-## CSS lives in its component
+## CSS: flat, no BEM
 
-**Why:** Markup and CSS that change together are in one file, and Astro limits the CSS to that
-file, so a change cannot reach other components. Only what applies everywhere stays in
-`src/styles/`. This replaced one global CSS file per component and `layout.css` for the page regions.
-**Trade-off:** Elements that a script creates and states set on `<html>` need `:global()`.
+**Why:** Astro scopes the CSS of each component, and cascade layers settle the order. BEM's long names would add noise to a small site.
+
+## Two token levels with `light-dark()`
+
+**Why:** `tokens.css` holds raw values and `theme.css` gives them meaning for day
+and night, so components never pick a color per theme.
+**Trade-off:** The semantic tokens are declared again on every `[data-theme]`
+element, because browsers resolve `light-dark()` where the custom property is
+declared, not where it is used.
+
+## `public/theme.js` runs before first paint
+
+**Why:** Applying the stored night mode, the pause choice and the season before
+the first paint avoids a flash of the wrong theme. It is a shared file, not inline: one source
+for every page, `Theme.ts` (`applyTheme`) and `Motion.ts` (`applyMotion`), cached across pages, and
+compatible with a CSP without `unsafe-inline`.
+**Trade-off:** One small render-blocking request.
+
+## Sprites are character grids, generated SVGs are committed
+
+**Why:** One source in `src/sprites/data.ts` feeds both the static SVGs and Mops,
+who is drawn at runtime. The static scene shows Mops asleep, so the page is
+complete without JavaScript.
+**Trade-off:** Generated files live in the repo. CI regenerates them and fails on
+a diff, so they never drift from the grids.
+
+## Winter theme from December to February (#6)
+
+**Why:** The season follows the date; `?season=winter` or `?season=summer`
+overrides it so the theme can be previewed and tested on any day.
+
+## The day theme uses `color-scheme: only light` (#7)
+
+**Why:** Plain `light` does not stop Safari's adaptive dark mode from darkening
+the chosen day theme when the system is dark; `only light` does.
+
+## CI and deploy are separate workflows (#9)
+
+**Why:** `ci.yml` builds and tests every pull request; `deploy.yml` calls it on
+`master` and then deploys. That way pull requests show no skipped deploy job.
+
+## No agent attribution in commits (#12)
+
+**Why:** Agent use is visible from `AGENTS.md` in the repo. The site owner
+answers for every commit, whoever wrote it, so per-commit attribution adds nothing. CI checks only for agent attribution, not for authors, so other people
+can still contribute.
+Pull request descriptions are not covered: some tools add their line on every edit, and
+squash merges take only the title, so it never reaches the history.
+**Trade-off:** It is not visible in the history which commits an agent helped with.
+
+## Buttons slide a key instead of underlining
+
+**Why:** Buttons share the look of the night mode switch: a raised key in a
+sunken groove. Hover and focus slide the key and turn the groove green, which
+is easier to notice than an underline. Focus still shows the pixel cursor.
+**Trade-off:** Every button needs a `.key` element around its label.
+
+## A pause button on every page
+
+**Why:** WCAG 2.2.2 asks for a way to stop motion that starts by itself and runs
+for more than five seconds. `prefers-reduced-motion` alone only helps people who
+know that setting. With that setting the button is hidden, as nothing moves.
+The choice is stored and applies to all pages, so nobody has to pause twice.
+**Trade-off:** One more value in local storage, named in the privacy policy.
+
+## Three favicon files with their own grid
+
+**Why:** Browsers use the SVG. `favicon.ico` serves Safari before version 26 and tools
+that request that path directly, `apple-touch-icon.png` serves the iOS home screen.
+No manifest, as the site is not an installable app. The logo's head is 17 pixels
+wide, which gives uneven pixels at 16 and 32 px, so the favicons use a 16-pixel version.
+**Trade-off:** A change to the head has to be made in both grids.
+
+## Every page opts out of Dark Reader with `darkreader-lock`
+
+**Why:** Firefox for iOS showed both themes in wrong colors with its website dark
+mode on. The colors match what the Dark Reader library does to the page: it
+rewrites them by script, so `color-scheme: only light` does not stop it. The site
+has its own night mode, and Dark Reader leaves pages with this meta tag alone.
+**Trade-off:** People who use Dark Reader elsewhere, such as the desktop
+extension, get the site's own themes too.
+
+## The about section is a sea
+
+**Why:** Work and Career are parchment panels, so About stands apart as a band
+across the page. The water plays on the name Seemann (German for sailor). A bank
+of earth joins it to the meadow above, and by day the sand of the seabed has the page color,
+so the next section continues on it.
+**Trade-off:** Eleven more color tokens, ten more sprites and a taller section.
+
+## Fish cross the sea, bubbles rise
+
+**Why:** They move like the clouds in the sky, so both scenes belong together, and
+slowly enough not to distract from the text. Fish stay below the text, bubbles
+beside or below it. They stop with the pause button, with reduced motion and
+without JavaScript, like the sky.
+
+## A fresh agent reviews every pull request, small ones merge by themselves
+
+**Why:** Reviews found bugs that all tests had missed, such as an invisible focus and
+blurred fish. A new session does not share the author's assumptions. It runs as a
+GitHub Action, so it works the same for cloud and local sessions. Its job is red while
+blocking findings are open, so it can be a required check. Design, texts and rules stay
+with the site owner, and a script keeps `automerge` off workflows, rules and dependencies.
+**Trade-off:** Each review costs usage and takes about a minute. A merge goes live at once.
+
+## Tests run in three browsers
+
+**Why:** Some bugs showed only in Safari (#7) or Firefox for iOS, and only Chromium was
+tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
+Layout shift is measured in Chromium only, as the other two do not report it.
+**Trade-off:** `npm test` takes about three times as long.
 
 ## Browser support follows Baseline Widely available
 
@@ -59,127 +166,20 @@ notices the missing spacing, so one checks the order on every page.
 people with a screen reader find it.
 **Trade-off:** Screen readers no longer announce the number of projects.
 
-## Naming: camelCase everywhere
+## Building blocks and parts of the site are separate components
 
-**Why:** One naming style across CSS and code, so names can be searched and
-reused without translating between conventions.
-**Trade-off:** kebab-case is the CSS norm. `data-*` attributes stay kebab-case,
-as HTML requires.
+**Why:** A building block that knows its content fits only one place. `Card` is only the
+frame, so projects, career and legal texts share it, and each decides what goes inside. Props
+are the only way to adjust a component: with CSS from outside, the winner depended on the
+order in which Astro wrote the styles, which differed from page to page.
+**Trade-off:** More files, and a new option needs a prop.
 
-## CSS: flat, no BEM
+## CSS lives in its component
 
-**Why:** Astro scopes the CSS of each component, and cascade layers settle the order. BEM's long names would add noise to a small site.
-
-## Two token levels with `light-dark()`
-
-**Why:** `tokens.css` holds raw values and `theme.css` gives them meaning for day
-and night, so components never pick a color per theme.
-**Trade-off:** The semantic tokens are declared again on every `[data-theme]`
-element, because browsers resolve `light-dark()` where the custom property is
-declared, not where it is used.
-
-## The day theme uses `color-scheme: only light` (#7)
-
-**Why:** Plain `light` does not stop Safari's adaptive dark mode from darkening
-the chosen day theme when the system is dark; `only light` does.
-
-## Every page opts out of Dark Reader with `darkreader-lock`
-
-**Why:** Firefox for iOS showed both themes in wrong colors with its website dark
-mode on. The colors match what the Dark Reader library does to the page: it
-rewrites them by script, so `color-scheme: only light` does not stop it. The site
-has its own night mode, and Dark Reader leaves pages with this meta tag alone.
-**Trade-off:** People who use Dark Reader elsewhere, such as the desktop
-extension, get the site's own themes too.
-
-## Buttons slide a key instead of underlining
-
-**Why:** Buttons share the look of the night mode switch: a raised key in a
-sunken groove. Hover and focus slide the key and turn the groove green, which
-is easier to notice than an underline. Focus still shows the pixel cursor.
-**Trade-off:** Every button needs a `.key` element around its label.
-
-## A pause button on every page
-
-**Why:** WCAG 2.2.2 asks for a way to stop motion that starts by itself and runs
-for more than five seconds. `prefers-reduced-motion` alone only helps people who
-know that setting. With that setting the button is hidden, as nothing moves.
-The choice is stored and applies to all pages, so nobody has to pause twice.
-**Trade-off:** One more value in local storage, named in the privacy policy.
-
-## `public/theme.js` runs before first paint
-
-**Why:** Applying the stored night mode, the pause choice and the season before
-the first paint avoids a flash of the wrong theme. It is a shared file, not inline: one source
-for every page, `Theme.ts` (`applyTheme`) and `Motion.ts` (`applyMotion`), cached across pages, and
-compatible with a CSP without `unsafe-inline`.
-**Trade-off:** One small render-blocking request.
-
-## Sprites are character grids, generated SVGs are committed
-
-**Why:** One source in `src/sprites/data.ts` feeds both the static SVGs and Mops,
-who is drawn at runtime. The static scene shows Mops asleep, so the page is
-complete without JavaScript.
-**Trade-off:** Generated files live in the repo. CI regenerates them and fails on
-a diff, so they never drift from the grids.
-
-## Three favicon files with their own grid
-
-**Why:** Browsers use the SVG. `favicon.ico` serves Safari before version 26 and tools
-that request that path directly, `apple-touch-icon.png` serves the iOS home screen.
-No manifest, as the site is not an installable app. The logo's head is 17 pixels
-wide, which gives uneven pixels at 16 and 32 px, so the favicons use a 16-pixel version.
-**Trade-off:** A change to the head has to be made in both grids.
-
-## Winter theme from December to February (#6)
-
-**Why:** The season follows the date; `?season=winter` or `?season=summer`
-overrides it so the theme can be previewed and tested on any day.
-
-## The about section is a sea
-
-**Why:** Work and Career are parchment panels, so About stands apart as a band
-across the page. The water plays on the name Seemann (German for sailor). A bank
-of earth joins it to the meadow above, and by day the sand of the seabed has the page color,
-so the next section continues on it.
-**Trade-off:** Eleven more color tokens, ten more sprites and a taller section.
-
-## Fish cross the sea, bubbles rise
-
-**Why:** They move like the clouds in the sky, so both scenes belong together, and
-slowly enough not to distract from the text. Fish stay below the text, bubbles
-beside or below it. They stop with the pause button, with reduced motion and
-without JavaScript, like the sky.
-
-## CI and deploy are separate workflows (#9)
-
-**Why:** `ci.yml` builds and tests every pull request; `deploy.yml` calls it on
-`master` and then deploys. That way pull requests show no skipped deploy job.
-
-## No agent attribution in commits (#12)
-
-**Why:** Agent use is visible from `AGENTS.md` in the repo. The site owner
-answers for every commit, whoever wrote it, so per-commit attribution adds nothing. CI checks only for agent attribution, not for authors, so other people
-can still contribute.
-Pull request descriptions are not covered: some tools add their line on every edit, and
-squash merges take only the title, so it never reaches the history.
-**Trade-off:** It is not visible in the history which commits an agent helped with.
-
-## A fresh agent reviews every pull request, small ones merge by themselves
-
-**Why:** Reviews found bugs that all tests had missed, such as an invisible focus and
-blurred fish. A new session does not share the author's assumptions. It runs as a
-GitHub Action, so it works the same for cloud and local sessions. Its job is red while
-blocking findings are open, so it can be a required check. Design, texts and rules stay
-with the site owner, and a script keeps `automerge` off workflows, rules and dependencies.
-**Trade-off:** Each review costs usage and takes about a minute. A merge goes live at once.
-
-## Tests run in three browsers
-
-**Why:** Some bugs showed only in Safari (#7) or Firefox for iOS, and only Chromium was
-tested. WebKit in Playwright is close to Safari, but does not replace a real iPhone.
-Layout shift is measured in Chromium only, as the other two do not report it.
-**Trade-off:** `npm test` takes about three times as long.
+**Why:** Markup and CSS that change together are in one file, and Astro limits the CSS to that
+file, so a change cannot reach other components. Only what applies everywhere stays in
+`src/styles/`. This replaced one global CSS file per component and `layout.css` for the page regions.
+**Trade-off:** Elements that a script creates and states set on `<html>` need `:global()`.
 
 ## Oxlint, Stylelint and Prettier check the code
 

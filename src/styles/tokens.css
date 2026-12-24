@@ -1,7 +1,7 @@
 /*
  * Design tokens, level 1: raw values.
  * Named by what they are, not where they are used. Components never read
- * these directly; they use the semantic tokens from theme.css.
+ * the colors directly; they use the semantic tokens from theme.css.
  */
 @font-face {
   font-family: 'Pixelify Sans';

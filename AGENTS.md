@@ -61,7 +61,7 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - Exceptions only where the platform or a tool requires them: custom element tags
   (`pixel-` prefix), `data-*`/`aria-*`, `<meta name>` values, file extensions,
   `astro.config.ts`, `playwright.config.ts`, `prettier.config.js`, `stylelint.config.js`,
-  `package-lock.json`, `apple-touch-icon.png`.
+  `tsconfig.build.json`, `package-lock.json`, `apple-touch-icon.png`.
 
 ## Rules for the code
 
@@ -88,8 +88,9 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
   `theme.css` holds meaning (`--accent`, `--frame`) via `light-dark()`, `base.css` styles plain
   elements, `utilities.css` holds the focus cursor and `.visuallyHidden`. The layers are
   `tokens, theme, base, components, utilities`; `Page.astro` sets their order at the top of `<head>`.
-- **Components use only semantic tokens** and never know where they stand: a region that needs other
-  colors overrides its tokens (`About` sets `--chip`), background and text color together.
+- **Components use only semantic tokens for colors** and never know where they stand: a region that needs
+  other colors overrides its tokens (`About` sets `--chip`), background and text color together. Spacing,
+  text sizes and fonts have no second level: use `--space…`, `--text…` and `--font…` from `tokens.css`.
 - **No collapsing margins.** Components bring no outer space for their neighbors; the parent spaces
   them with `gap`, mostly through `Stack` or `Grid`. Inside a component `margin-block-end` is fine.
   Exceptions: the buttons keep room for their frame and target area, so they stand in a flex or grid
