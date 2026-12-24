@@ -192,3 +192,11 @@ count as spaces, so tags can be put on their own lines. This replaced `compressH
 **Trade-off:** Nine more dev dependencies. The content of `src/sprites/data.ts` is not formatted,
 as it is drawn by hand. Stylelint gives up on checking the value of the longest background and prints
 `[csstree-match] BREAK`; that is not an error.
+
+## Dependabot brings all updates in one pull request a month
+
+**Why:** The supported browsers follow the installed `baseline-browser-mapping` data, so without updates
+the limit in `astro.config.ts` falls behind. One pull request for packages and GitHub Actions
+together means one check and one merge. The agent review skips it: lint, build and tests in three browsers
+say more about an update than its version numbers. The site owner merges.
+**Trade-off:** If one update breaks something, the others wait until it is fixed or left out.

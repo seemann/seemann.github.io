@@ -1,6 +1,6 @@
 name: Review
 
-# A fresh Claude session reviews every pull request that is ready, and again after every push.
+# A fresh Claude session reviews every pull request that is ready, except Dependabot's, and again after every push.
 # The job is red while blocking findings are open. See AGENTS.md, From task to merge.
 on:
   pull_request:
@@ -18,8 +18,11 @@ concurrency:
 
 jobs:
   review:
-    # Forks get no secrets, so the review cannot run there.
-    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    # Forks and Dependabot get no secrets, so the review cannot run there. For updates, CI is the check.
+    if: >-
+      ${{ !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.event.pull_request.user.login != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
