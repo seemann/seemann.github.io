@@ -19,11 +19,14 @@ This replaced plain HTML files built with Vite (#3).
 TypeScript 7 yet, so `tsc` checks `.astro` files with Astro's content mapper, which is
 still experimental and needs `--runExternalCode`.
 
-## Astro builds CSS for the browsers of Vite's default target
+## Browser support starts with `light-dark()`
 
-**Why:** By default, Astro targets newer browsers and drops fallbacks, for example for
-`light-dark()` and masks. `astro.config.ts` names the browsers, so that they do not
-change with an update of Astro.
+**Why:** All colors depend on `light-dark()`. Chrome and Edge 123, Firefox 120 and Safari 17.5
+are the first versions that know it (all by May 2024), so the CSS needs no fallbacks for it.
+`astro.config.ts` names the browsers, so that they do not change with an update of Astro.
+This replaced Vite's default target, which started at Safari 16.4.
+**Trade-off:** Devices that stop at iOS 16, such as the iPhone 8 and X, show the page
+without its colors.
 
 ## The order of the cascade layers stands first in `<head>`
 

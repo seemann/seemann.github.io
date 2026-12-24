@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// The browsers of Vite's default target, spelled out: Astro would build the CSS for newer ones.
-const browsers = ['chrome111', 'edge111', 'firefox114', 'safari16.4'];
+// The oldest browsers the site supports: the first versions with light-dark().
+const browsers = ['chrome123', 'edge123', 'firefox120', 'safari17.5'];
 
 export default defineConfig({
   build: { format: 'file' }, // imprint.astro becomes /imprint.html
