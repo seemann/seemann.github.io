@@ -34,12 +34,14 @@ file, so a change cannot reach other components. Only what applies everywhere st
 `src/styles/`. This replaced one global CSS file per component and `layout.css` for the page regions.
 **Trade-off:** Elements that a script creates and states set on `<html>` need `:global()`.
 
-## Browser support starts with `light-dark()`
+## Browser support follows Baseline Widely available
 
-**Why:** All colors depend on `light-dark()`. Chrome and Edge 123, Firefox 120 and Safari 17.5
-are the first versions that know it (all by May 2024), so the CSS needs no fallbacks for it.
-`astro.config.ts` names the browsers, so that they do not change with an update of Astro.
-This replaced Vite's default target, which started at Safari 16.4.
+**Why:** Chrome and Edge 125, Firefox 127 and Safari 17.5 (May and June 2024) are the versions
+that Baseline calls "Widely available" in December 2026. They know everything the CSS uses, such as
+`light-dark()` for all colors and `round()` for the fish, so it needs no fallbacks.
+`astro.config.ts` names the browsers, so that they do not change with an update of Astro; raise
+them there by hand. This replaced the first versions with `light-dark()`, where Chrome and Edge 123
+and 124 did not know `round()` and the fish stayed at the edge.
 **Trade-off:** Devices that stop at iOS 16, such as the iPhone 8 and X, show the page
 without its colors.
 

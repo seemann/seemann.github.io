@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// The oldest browsers the site supports: the first versions with light-dark().
-const browsers = ['chrome123', 'edge123', 'firefox120', 'safari17.5'];
+// The oldest browsers the site supports: Baseline Widely available in December 2026 (see decisions.md).
+const browsers = ['chrome125', 'edge125', 'firefox127', 'safari17.5'];
 
 export default defineConfig({
   build: { format: 'file' }, // imprint.astro becomes /imprint.html
