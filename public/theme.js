@@ -10,10 +10,17 @@ function applyTheme(theme) {
   }
 }
 
-try {
-  const theme = localStorage.getItem('theme');
-  if (theme === 'day' || theme === 'night') applyTheme(theme);
-} catch {}
+function applyStoredTheme() {
+  try {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'day' || theme === 'night') applyTheme(theme);
+  } catch {}
+}
+applyStoredTheme();
+// The choice may change in another tab, or before the back button brings this page back from memory.
+// Here and not in Theme.ts, because pages without the night mode switch follow too.
+addEventListener('storage', applyStoredTheme);
+addEventListener('pageshow', applyStoredTheme);
 
 // The pause button's choice. If storage is blocked, the page keeps its current state.
 function applyMotion() {

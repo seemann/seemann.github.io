@@ -289,6 +289,28 @@ test('night mode toggle switches to day when the system is dark', async ({ page 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'day');
 });
 
+test('the night mode choice reaches pages that are already open', async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const legal = await context.newPage();
+  await legal.goto('/imprint.html');
+  const home = await context.newPage();
+  await home.emulateMedia({ colorScheme: 'light' });
+  await home.goto('/');
+  await home.getByRole('button', { name: 'night mode' }).click();
+  const toggle = page.getByRole('button', { name: 'night mode' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  for (const open of [page, legal]) await expect(open.locator('html')).toHaveAttribute('data-theme', 'night');
+
+  // Back button: the page returns from memory with its old state and only gets "pageshow".
+  await page.evaluate(() => {
+    localStorage.setItem('theme', 'day');
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'day');
+});
+
 // Firefox for iOS recolors pages in its website dark mode; this tag opts out (see decisions.md).
 test('every page opts out of Dark Reader', async ({ page }) => {
   for (const path of ['/', ...subpages]) {
