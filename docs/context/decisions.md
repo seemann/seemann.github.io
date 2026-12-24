@@ -187,7 +187,6 @@ Layout shift is measured in Chromium only, as the other two do not report it.
 or a CSS feature that is not yet Widely available. Prettier settles the format, so no review has to.
 Oxlint instead of ESLint, because typescript-eslint does not support TypeScript 7 yet. It also finds
 a missing `await`, which can let a test pass that checks nothing.
-The large backgrounds are marked `prettier-ignore`: one layer per line is easier to read.
 Astro's `compressHTML` stays at its default, which Prettier's plugin expects too: line breaks do not
 count as spaces, so tags can be put on their own lines. This replaced `compressHTML: false`.
 **Trade-off:** Nine more dev dependencies. The content of `src/sprites/data.ts` is not formatted,

@@ -1,0 +1,8 @@
+{
+  "format_on_save": "on",
+  "formatter": "prettier",
+  "lsp": {
+    "oxlint": { "initialization_options": { "settings": { "typeAware": true } } },
+    "stylelint-lsp": { "settings": { "stylelint": { "validate": ["css", "astro"] } } }
+  }
+}

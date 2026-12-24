@@ -134,18 +134,56 @@ const tools = [
       color: var(--onSea);
 
       /* From top to bottom: earth with crumbs, foam between its teeth, shallow, deep and middle water. */
-      /* prettier-ignore */
       background:
         linear-gradient(var(--soilShadow) 0 0) 0 0 / 100% 8px no-repeat,
-        repeating-linear-gradient(90deg, var(--soilShadow) 0 28px, transparent 28px 44px, var(--soilShadow) 44px 52px, transparent 52px 96px) 0 8px / 100% 8px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            var(--soilShadow) 0 28px,
+            transparent 28px 44px,
+            var(--soilShadow) 44px 52px,
+            transparent 52px 96px
+          )
+          0 8px / 100% 8px no-repeat,
         linear-gradient(var(--soil) 0 0) 0 0 / 100% 24px no-repeat,
-        repeating-linear-gradient(90deg, var(--soil) 0 40px, transparent 40px 72px, var(--soil) 72px 120px, transparent 120px 144px) 0 24px / 100% 8px no-repeat,
-        repeating-linear-gradient(90deg, var(--soil) 0 24px, transparent 24px 84px, var(--soil) 84px 108px, transparent 108px 144px) 0 32px / 100% 8px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            var(--soil) 0 40px,
+            transparent 40px 72px,
+            var(--soil) 72px 120px,
+            transparent 120px 144px
+          )
+          0 24px / 100% 8px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            var(--soil) 0 24px,
+            transparent 24px 84px,
+            var(--soil) 84px 108px,
+            transparent 108px 144px
+          )
+          0 32px / 100% 8px no-repeat,
         linear-gradient(var(--foam) 0 0) 0 24px / 100% 4px no-repeat,
-        repeating-linear-gradient(90deg, var(--sea) 0 32px, transparent 32px 72px, var(--sea) 72px 112px, transparent 112px 160px) 0 68px / 100% 8px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            var(--sea) 0 32px,
+            transparent 32px 72px,
+            var(--sea) 72px 112px,
+            transparent 112px 160px
+          )
+          0 68px / 100% 8px no-repeat,
         linear-gradient(var(--seaTop) 0 0) 0 0 / 100% 76px no-repeat,
-        repeating-linear-gradient(90deg, var(--seaDeep) 0 48px, transparent 48px 88px, var(--seaDeep) 88px 112px, transparent 112px 176px) 0 calc(100% - 136px) / 100% 8px no-repeat,
-        linear-gradient(transparent calc(100% - 136px), var(--seaDeep) calc(100% - 136px) calc(100% - 8px), transparent calc(100% - 8px)),
+        repeating-linear-gradient(
+            90deg,
+            var(--seaDeep) 0 48px,
+            transparent 48px 88px,
+            var(--seaDeep) 88px 112px,
+            transparent 112px 176px
+          )
+          0 calc(100% - 136px) / 100% 8px no-repeat,
+        linear-gradient(
+          transparent calc(100% - 136px),
+          var(--seaDeep) calc(100% - 136px) calc(100% - 8px),
+          transparent calc(100% - 8px)
+        ),
         linear-gradient(var(--sea) calc(100% - 8px), var(--bg) calc(100% - 8px));
     }
 
