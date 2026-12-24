@@ -5,14 +5,12 @@ import Grass from './Grass.astro';
 interface Props {
   /** The space between the content and the grass. */
   gap?: boolean;
-  /** Without it, the footer continues a sky, which brings its own grass. */
-  grass?: boolean;
 }
 
-const { gap = true, grass = true } = Astro.props;
+const { gap = true } = Astro.props;
 ---
 
-<div class={gap ? 'gap' : 'tight'}>{grass && <Grass />}</div>
+<div class={gap ? 'gap' : 'tight'}><Grass /></div>
 <footer class="footer">
   <Container>
     <div class="row">
