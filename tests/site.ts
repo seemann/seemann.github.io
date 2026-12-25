@@ -488,3 +488,18 @@ for (const [season, left, right] of [
     expect(Math.abs(middle - 195)).toBeLessThan(3);
   });
 }
+
+test('the moon keeps clear of the navigation and the headline', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  for (const width of [320, 402, 640, 641, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const moon = (await page.locator('.crescent').boundingBox())!;
+    for (const text of await page.locator('.nav a, h1').all()) {
+      const box = (await text.boundingBox())!;
+      const apartX = moon.x + moon.width <= box.x || box.x + box.width <= moon.x;
+      const apartY = moon.y + moon.height <= box.y || box.y + box.height <= moon.y;
+      expect(apartX || apartY, `${await text.innerText()} at ${width}px`).toBe(true);
+    }
+  }
+});
