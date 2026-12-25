@@ -176,7 +176,7 @@ const Element = notFound ? 'main' : 'header';
 
     .crescent {
       --sprite: url('../../images/moon.svg');
-      top: 96px;
+      top: 132px; /* between navigation and headline on every viewport */
       right: 14%;
       width: 40px;
       height: 40px;
@@ -251,11 +251,6 @@ const Element = notFound ? 'main' : 'header';
     @media (max-width: 40rem) {
       .wide {
         display: none;
-      }
-
-      .crescent {
-        top: 200px;
-        right: 10%;
       }
     }
   }
