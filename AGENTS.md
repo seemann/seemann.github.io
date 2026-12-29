@@ -148,8 +148,8 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 ## Commits and pull requests
 
 - No agent attribution: no `Co-Authored-By`, `Assisted-by` or similar trailers,
-  session links or "Generated with …" lines in commits. CI fails a pull request that
-  has one; human co-authors are fine. In PR descriptions such a line may stay.
+  session links or "Generated with …" lines in commits. Human co-authors are fine.
+  In PR descriptions such a line may stay.
 - Branch names without a tool prefix such as `claude/`.
 
 ## Recipes

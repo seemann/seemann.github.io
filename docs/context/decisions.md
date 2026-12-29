@@ -73,8 +73,8 @@ the chosen day theme when the system is dark; `only light` does.
 ## No agent attribution in commits (#12)
 
 **Why:** Agent use is visible from `AGENTS.md` in the repo. The site owner
-answers for every commit, whoever wrote it, so per-commit attribution adds nothing. CI checks only for agent attribution, not for authors, so other people
-can still contribute.
+answers for every commit, whoever wrote it, so per-commit attribution adds nothing.
+`.claude/settings.json` turns it off, so the check that CI had for it is gone.
 Pull request descriptions are not covered: some tools add their line on every edit, and
 squash merges take only the title, so it never reaches the history.
 **Trade-off:** It is not visible in the history which commits an agent helped with.
