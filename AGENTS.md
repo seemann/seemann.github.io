@@ -147,9 +147,6 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 
 ## Commits and pull requests
 
-- Commits an agent makes for the site owner: author and committer
-  Manuel Seemann <265428+seemann@users.noreply.github.com>, never the agent's
-  identity. Contributions from other people keep their own authors.
 - No agent attribution: no `Co-Authored-By`, `Assisted-by` or similar trailers,
   session links or "Generated with …" lines in commits. CI fails a pull request that
   has one; human co-authors are fine. In PR descriptions such a line may stay.
