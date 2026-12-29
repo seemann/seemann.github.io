@@ -47,6 +47,8 @@ Why things are the way they are: [`docs/context/decisions.md`](docs/context/deci
 - `npm run lint` checks TypeScript and JavaScript (Oxlint, also for a missing `await`), CSS (Stylelint) and the format (Prettier),
   `npm run format` formats all files. An exception to a lint rule stands next to the code and says why.
   `.vscode/` and `.zed/` turn the same checks on in the editor; keep them in line.
+- `node scripts/screenshots.ts` takes screenshots by day and night, on mobile and desktop.
+  How to use it: `.claude/skills/screenshots/SKILL.md`.
 - `.github/workflows/ci.yml` lints, builds and tests every PR; `deploy.yml` runs it on
   push to `master` and then deploys `dist/`. `review.yml` has a fresh agent review every PR
   except those of Dependabot (`.github/dependabot.yml`), which bring all updates once a month
@@ -145,12 +147,9 @@ is wrong, correct it, explain why in the PR and label it `needs review`.
 
 ## Commits and pull requests
 
-- Commits an agent makes for the site owner: author and committer
-  Manuel Seemann <265428+seemann@users.noreply.github.com>, never the agent's
-  identity. Contributions from other people keep their own authors.
 - No agent attribution: no `Co-Authored-By`, `Assisted-by` or similar trailers,
-  session links or "Generated with …" lines in commits. CI fails a pull request that
-  has one; human co-authors are fine. In PR descriptions such a line may stay.
+  session links or "Generated with …" lines in commits. Human co-authors are fine.
+  In PR descriptions such a line may stay.
 - Branch names without a tool prefix such as `claude/`.
 
 ## Recipes
